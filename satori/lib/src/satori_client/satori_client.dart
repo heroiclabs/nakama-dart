@@ -131,4 +131,34 @@ abstract class SatoriBaseClient {
   Future<void> deleteIdentity({
     required Session session,
   });
+
+  /// Join an 'explicit join' live event.
+  /// - [session] The session of the user.
+  /// - [id] The live event ID.
+  Future<void> joinLiveEvent({
+    required Session session,
+    required String id,
+  });
+
+  /// List flags with the overrides applied to their values.
+  /// - [session] The session of the user.
+  /// - [names] Flag names to return; all flags when empty.
+  /// - [labels] Only return flags with these labels.
+  Future<FlagOverrideList> getFlagOverrides({
+    required Session session,
+    List<String>? names,
+    List<String>? labels,
+  });
+
+  /// Publish events for multiple distinct identities; each event needs an
+  /// [Event.identityId]. Authenticated with the API key, not a session.
+  Future<void> serverEvents({
+    required List<Event> events,
+  });
+
+  /// Check that the server is up.
+  Future<void> healthcheck();
+
+  /// Check that the server is ready to serve requests.
+  Future<void> readycheck();
 }

@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
-import 'package:satori/src/rest/satori_api.gen.dart';
+import 'package:satori/src/rest/satori_api.gen.dart' as api;
 
 part 'session.freezed.dart';
 
@@ -26,12 +26,12 @@ abstract class Session with _$Session {
     required DateTime refreshExpiresAt,
   }) = _Session;
 
-  factory Session.fromApi(ApiSession session) {
-    final token = JwtDecoder.decode(session.token!);
+  factory Session.fromApi(api.Session session) {
+    final token = JwtDecoder.decode(session.token);
     assert(token.containsKey('iid'));
 
-    final refreshToken = session.refreshToken != null
-        ? JwtDecoder.decode(session.refreshToken!)
+    final refreshToken = session.refreshToken.isNotEmpty
+        ? JwtDecoder.decode(session.refreshToken)
         : null;
     final refreshExpiresAt = refreshToken != null
         ? DateTime.fromMillisecondsSinceEpoch(
@@ -39,8 +39,8 @@ abstract class Session with _$Session {
         : DateTime.now();
 
     return Session(
-      token: session.token!,
-      refreshToken: session.refreshToken ?? '',
+      token: session.token,
+      refreshToken: session.refreshToken,
       identityId: token['iid'] as String,
       expiresAt:
           DateTime.fromMillisecondsSinceEpoch((token['exp'] as int) * 1000),

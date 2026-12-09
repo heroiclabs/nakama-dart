@@ -16,8 +16,9 @@ import 'dart:core' as $core;
 import 'package:fixnum/fixnum.dart' as $fixnum;
 import 'package:protobuf/protobuf.dart' as $pb;
 
+import '../google/protobuf/struct.pb.dart' as $1;
 import '../google/protobuf/timestamp.pb.dart' as $0;
-import '../google/protobuf/wrappers.pb.dart' as $1;
+import '../google/protobuf/wrappers.pb.dart' as $2;
 import 'api.pbenum.dart';
 
 export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
@@ -34,6 +35,7 @@ class Account extends $pb.GeneratedMessage {
     $core.String? customId,
     $0.Timestamp? verifyTime,
     $0.Timestamp? disableTime,
+    $core.Iterable<AccountProviderIdentity>? providers,
   }) {
     final result = create();
     if (user != null) result.user = user;
@@ -43,6 +45,7 @@ class Account extends $pb.GeneratedMessage {
     if (customId != null) result.customId = customId;
     if (verifyTime != null) result.verifyTime = verifyTime;
     if (disableTime != null) result.disableTime = disableTime;
+    if (providers != null) result.providers.addAll(providers);
     return result;
   }
 
@@ -69,6 +72,8 @@ class Account extends $pb.GeneratedMessage {
         subBuilder: $0.Timestamp.create)
     ..aOM<$0.Timestamp>(7, _omitFieldNames ? '' : 'disableTime',
         subBuilder: $0.Timestamp.create)
+    ..pPM<AccountProviderIdentity>(8, _omitFieldNames ? '' : 'providers',
+        subBuilder: AccountProviderIdentity.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -158,6 +163,10 @@ class Account extends $pb.GeneratedMessage {
   void clearDisableTime() => $_clearField(7);
   @$pb.TagNumber(7)
   $0.Timestamp ensureDisableTime() => $_ensure(6);
+
+  /// The authentication provider identities linked to the user's account.
+  @$pb.TagNumber(8)
+  $pb.PbList<AccountProviderIdentity> get providers => $_getList(7);
 }
 
 /// Obtain a new authentication token using a refresh token.
@@ -843,6 +852,159 @@ class AccountGoogle extends $pb.GeneratedMessage {
   $pb.PbMap<$core.String, $core.String> get vars => $_getMap(1);
 }
 
+/// A provider identity linked to a user's account.
+class AccountProviderIdentity extends $pb.GeneratedMessage {
+  factory AccountProviderIdentity({
+    $core.String? provider,
+    $core.String? providerUserId,
+  }) {
+    final result = create();
+    if (provider != null) result.provider = provider;
+    if (providerUserId != null) result.providerUserId = providerUserId;
+    return result;
+  }
+
+  AccountProviderIdentity._();
+
+  factory AccountProviderIdentity.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory AccountProviderIdentity.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'AccountProviderIdentity',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'provider')
+    ..aOS(2, _omitFieldNames ? '' : 'providerUserId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AccountProviderIdentity clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AccountProviderIdentity copyWith(
+          void Function(AccountProviderIdentity) updates) =>
+      super.copyWith((message) => updates(message as AccountProviderIdentity))
+          as AccountProviderIdentity;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static AccountProviderIdentity create() => AccountProviderIdentity._();
+  @$core.override
+  AccountProviderIdentity createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static AccountProviderIdentity getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<AccountProviderIdentity>(create);
+  static AccountProviderIdentity? _defaultInstance;
+
+  /// The name the provider was registered under during runtime initialization.
+  @$pb.TagNumber(1)
+  $core.String get provider => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set provider($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasProvider() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearProvider() => $_clearField(1);
+
+  /// The user's ID with that provider.
+  @$pb.TagNumber(2)
+  $core.String get providerUserId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set providerUserId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasProviderUserId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearProviderUserId() => $_clearField(2);
+}
+
+/// Send credentials for a runtime-registered authentication provider. Used with authenticate/link/unlink.
+class AccountProvider extends $pb.GeneratedMessage {
+  factory AccountProvider({
+    $core.String? provider,
+    $1.Struct? payload,
+    $core.Iterable<$core.MapEntry<$core.String, $core.String>>? vars,
+  }) {
+    final result = create();
+    if (provider != null) result.provider = provider;
+    if (payload != null) result.payload = payload;
+    if (vars != null) result.vars.addEntries(vars);
+    return result;
+  }
+
+  AccountProvider._();
+
+  factory AccountProvider.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory AccountProvider.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'AccountProvider',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'provider')
+    ..aOM<$1.Struct>(2, _omitFieldNames ? '' : 'payload',
+        subBuilder: $1.Struct.create)
+    ..m<$core.String, $core.String>(3, _omitFieldNames ? '' : 'vars',
+        entryClassName: 'AccountProvider.VarsEntry',
+        keyFieldType: $pb.PbFieldType.OS,
+        valueFieldType: $pb.PbFieldType.OS,
+        packageName: const $pb.PackageName('nakama.api'))
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AccountProvider clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AccountProvider copyWith(void Function(AccountProvider) updates) =>
+      super.copyWith((message) => updates(message as AccountProvider))
+          as AccountProvider;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static AccountProvider create() => AccountProvider._();
+  @$core.override
+  AccountProvider createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static AccountProvider getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<AccountProvider>(create);
+  static AccountProvider? _defaultInstance;
+
+  /// The name the provider was registered under during runtime initialization.
+  @$pb.TagNumber(1)
+  $core.String get provider => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set provider($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasProvider() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearProvider() => $_clearField(1);
+
+  /// Opaque JSON passed through to the registered provider function.
+  @$pb.TagNumber(2)
+  $1.Struct get payload => $_getN(1);
+  @$pb.TagNumber(2)
+  set payload($1.Struct value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasPayload() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPayload() => $_clearField(2);
+  @$pb.TagNumber(2)
+  $1.Struct ensurePayload() => $_ensure(1);
+
+  /// Extra information that will be bundled in the session token.
+  @$pb.TagNumber(3)
+  $pb.PbMap<$core.String, $core.String> get vars => $_getMap(2);
+}
+
 /// Send a Steam token to the server. Used with authenticate/link/unlink.
 class AccountSteam extends $pb.GeneratedMessage {
   factory AccountSteam({
@@ -1184,13 +1346,15 @@ class SessionLogoutRequest extends $pb.GeneratedMessage {
 class AuthenticateAppleRequest extends $pb.GeneratedMessage {
   factory AuthenticateAppleRequest({
     AccountApple? account,
-    $1.BoolValue? create_2,
+    $2.BoolValue? create_2,
     $core.String? username,
+    $2.BoolValue? importEmail,
   }) {
     final result = create();
     if (account != null) result.account = account;
     if (create_2 != null) result.create_2 = create_2;
     if (username != null) result.username = username;
+    if (importEmail != null) result.importEmail = importEmail;
     return result;
   }
 
@@ -1209,9 +1373,11 @@ class AuthenticateAppleRequest extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..aOM<AccountApple>(1, _omitFieldNames ? '' : 'account',
         subBuilder: AccountApple.create)
-    ..aOM<$1.BoolValue>(2, _omitFieldNames ? '' : 'create',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.BoolValue>(2, _omitFieldNames ? '' : 'create',
+        subBuilder: $2.BoolValue.create)
     ..aOS(3, _omitFieldNames ? '' : 'username')
+    ..aOM<$2.BoolValue>(4, _omitFieldNames ? '' : 'importEmail',
+        subBuilder: $2.BoolValue.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1248,15 +1414,15 @@ class AuthenticateAppleRequest extends $pb.GeneratedMessage {
 
   /// Register the account if the user does not already exist.
   @$pb.TagNumber(2)
-  $1.BoolValue get create_2 => $_getN(1);
+  $2.BoolValue get create_2 => $_getN(1);
   @$pb.TagNumber(2)
-  set create_2($1.BoolValue value) => $_setField(2, value);
+  set create_2($2.BoolValue value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasCreate_2() => $_has(1);
   @$pb.TagNumber(2)
   void clearCreate_2() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.BoolValue ensureCreate_2() => $_ensure(1);
+  $2.BoolValue ensureCreate_2() => $_ensure(1);
 
   /// Set the username on the account at register. Must be unique.
   @$pb.TagNumber(3)
@@ -1267,13 +1433,25 @@ class AuthenticateAppleRequest extends $pb.GeneratedMessage {
   $core.bool hasUsername() => $_has(2);
   @$pb.TagNumber(3)
   void clearUsername() => $_clearField(3);
+
+  /// Import an email coming from the provider, if available, and if no other email is already set.
+  @$pb.TagNumber(4)
+  $2.BoolValue get importEmail => $_getN(3);
+  @$pb.TagNumber(4)
+  set importEmail($2.BoolValue value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasImportEmail() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearImportEmail() => $_clearField(4);
+  @$pb.TagNumber(4)
+  $2.BoolValue ensureImportEmail() => $_ensure(3);
 }
 
 /// Authenticate against the server with a custom ID.
 class AuthenticateCustomRequest extends $pb.GeneratedMessage {
   factory AuthenticateCustomRequest({
     AccountCustom? account,
-    $1.BoolValue? create_2,
+    $2.BoolValue? create_2,
     $core.String? username,
   }) {
     final result = create();
@@ -1298,8 +1476,8 @@ class AuthenticateCustomRequest extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..aOM<AccountCustom>(1, _omitFieldNames ? '' : 'account',
         subBuilder: AccountCustom.create)
-    ..aOM<$1.BoolValue>(2, _omitFieldNames ? '' : 'create',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.BoolValue>(2, _omitFieldNames ? '' : 'create',
+        subBuilder: $2.BoolValue.create)
     ..aOS(3, _omitFieldNames ? '' : 'username')
     ..hasRequiredFields = false;
 
@@ -1337,15 +1515,15 @@ class AuthenticateCustomRequest extends $pb.GeneratedMessage {
 
   /// Register the account if the user does not already exist.
   @$pb.TagNumber(2)
-  $1.BoolValue get create_2 => $_getN(1);
+  $2.BoolValue get create_2 => $_getN(1);
   @$pb.TagNumber(2)
-  set create_2($1.BoolValue value) => $_setField(2, value);
+  set create_2($2.BoolValue value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasCreate_2() => $_has(1);
   @$pb.TagNumber(2)
   void clearCreate_2() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.BoolValue ensureCreate_2() => $_ensure(1);
+  $2.BoolValue ensureCreate_2() => $_ensure(1);
 
   /// Set the username on the account at register. Must be unique.
   @$pb.TagNumber(3)
@@ -1362,7 +1540,7 @@ class AuthenticateCustomRequest extends $pb.GeneratedMessage {
 class AuthenticateDeviceRequest extends $pb.GeneratedMessage {
   factory AuthenticateDeviceRequest({
     AccountDevice? account,
-    $1.BoolValue? create_2,
+    $2.BoolValue? create_2,
     $core.String? username,
   }) {
     final result = create();
@@ -1387,8 +1565,8 @@ class AuthenticateDeviceRequest extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..aOM<AccountDevice>(1, _omitFieldNames ? '' : 'account',
         subBuilder: AccountDevice.create)
-    ..aOM<$1.BoolValue>(2, _omitFieldNames ? '' : 'create',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.BoolValue>(2, _omitFieldNames ? '' : 'create',
+        subBuilder: $2.BoolValue.create)
     ..aOS(3, _omitFieldNames ? '' : 'username')
     ..hasRequiredFields = false;
 
@@ -1426,15 +1604,15 @@ class AuthenticateDeviceRequest extends $pb.GeneratedMessage {
 
   /// Register the account if the user does not already exist.
   @$pb.TagNumber(2)
-  $1.BoolValue get create_2 => $_getN(1);
+  $2.BoolValue get create_2 => $_getN(1);
   @$pb.TagNumber(2)
-  set create_2($1.BoolValue value) => $_setField(2, value);
+  set create_2($2.BoolValue value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasCreate_2() => $_has(1);
   @$pb.TagNumber(2)
   void clearCreate_2() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.BoolValue ensureCreate_2() => $_ensure(1);
+  $2.BoolValue ensureCreate_2() => $_ensure(1);
 
   /// Set the username on the account at register. Must be unique.
   @$pb.TagNumber(3)
@@ -1451,7 +1629,7 @@ class AuthenticateDeviceRequest extends $pb.GeneratedMessage {
 class AuthenticateEmailRequest extends $pb.GeneratedMessage {
   factory AuthenticateEmailRequest({
     AccountEmail? account,
-    $1.BoolValue? create_2,
+    $2.BoolValue? create_2,
     $core.String? username,
   }) {
     final result = create();
@@ -1476,8 +1654,8 @@ class AuthenticateEmailRequest extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..aOM<AccountEmail>(1, _omitFieldNames ? '' : 'account',
         subBuilder: AccountEmail.create)
-    ..aOM<$1.BoolValue>(2, _omitFieldNames ? '' : 'create',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.BoolValue>(2, _omitFieldNames ? '' : 'create',
+        subBuilder: $2.BoolValue.create)
     ..aOS(3, _omitFieldNames ? '' : 'username')
     ..hasRequiredFields = false;
 
@@ -1515,15 +1693,15 @@ class AuthenticateEmailRequest extends $pb.GeneratedMessage {
 
   /// Register the account if the user does not already exist.
   @$pb.TagNumber(2)
-  $1.BoolValue get create_2 => $_getN(1);
+  $2.BoolValue get create_2 => $_getN(1);
   @$pb.TagNumber(2)
-  set create_2($1.BoolValue value) => $_setField(2, value);
+  set create_2($2.BoolValue value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasCreate_2() => $_has(1);
   @$pb.TagNumber(2)
   void clearCreate_2() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.BoolValue ensureCreate_2() => $_ensure(1);
+  $2.BoolValue ensureCreate_2() => $_ensure(1);
 
   /// Set the username on the account at register. Must be unique.
   @$pb.TagNumber(3)
@@ -1540,15 +1718,17 @@ class AuthenticateEmailRequest extends $pb.GeneratedMessage {
 class AuthenticateFacebookRequest extends $pb.GeneratedMessage {
   factory AuthenticateFacebookRequest({
     AccountFacebook? account,
-    $1.BoolValue? create_2,
+    $2.BoolValue? create_2,
     $core.String? username,
-    $1.BoolValue? sync,
+    $2.BoolValue? sync,
+    $2.BoolValue? importEmail,
   }) {
     final result = create();
     if (account != null) result.account = account;
     if (create_2 != null) result.create_2 = create_2;
     if (username != null) result.username = username;
     if (sync != null) result.sync = sync;
+    if (importEmail != null) result.importEmail = importEmail;
     return result;
   }
 
@@ -1567,11 +1747,13 @@ class AuthenticateFacebookRequest extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..aOM<AccountFacebook>(1, _omitFieldNames ? '' : 'account',
         subBuilder: AccountFacebook.create)
-    ..aOM<$1.BoolValue>(2, _omitFieldNames ? '' : 'create',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.BoolValue>(2, _omitFieldNames ? '' : 'create',
+        subBuilder: $2.BoolValue.create)
     ..aOS(3, _omitFieldNames ? '' : 'username')
-    ..aOM<$1.BoolValue>(4, _omitFieldNames ? '' : 'sync',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.BoolValue>(4, _omitFieldNames ? '' : 'sync',
+        subBuilder: $2.BoolValue.create)
+    ..aOM<$2.BoolValue>(5, _omitFieldNames ? '' : 'importEmail',
+        subBuilder: $2.BoolValue.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1610,15 +1792,15 @@ class AuthenticateFacebookRequest extends $pb.GeneratedMessage {
 
   /// Register the account if the user does not already exist.
   @$pb.TagNumber(2)
-  $1.BoolValue get create_2 => $_getN(1);
+  $2.BoolValue get create_2 => $_getN(1);
   @$pb.TagNumber(2)
-  set create_2($1.BoolValue value) => $_setField(2, value);
+  set create_2($2.BoolValue value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasCreate_2() => $_has(1);
   @$pb.TagNumber(2)
   void clearCreate_2() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.BoolValue ensureCreate_2() => $_ensure(1);
+  $2.BoolValue ensureCreate_2() => $_ensure(1);
 
   /// Set the username on the account at register. Must be unique.
   @$pb.TagNumber(3)
@@ -1632,22 +1814,34 @@ class AuthenticateFacebookRequest extends $pb.GeneratedMessage {
 
   /// Import Facebook friends for the user.
   @$pb.TagNumber(4)
-  $1.BoolValue get sync => $_getN(3);
+  $2.BoolValue get sync => $_getN(3);
   @$pb.TagNumber(4)
-  set sync($1.BoolValue value) => $_setField(4, value);
+  set sync($2.BoolValue value) => $_setField(4, value);
   @$pb.TagNumber(4)
   $core.bool hasSync() => $_has(3);
   @$pb.TagNumber(4)
   void clearSync() => $_clearField(4);
   @$pb.TagNumber(4)
-  $1.BoolValue ensureSync() => $_ensure(3);
+  $2.BoolValue ensureSync() => $_ensure(3);
+
+  /// Import an email coming from the provider, if available, and if no other email is already set.
+  @$pb.TagNumber(5)
+  $2.BoolValue get importEmail => $_getN(4);
+  @$pb.TagNumber(5)
+  set importEmail($2.BoolValue value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasImportEmail() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearImportEmail() => $_clearField(5);
+  @$pb.TagNumber(5)
+  $2.BoolValue ensureImportEmail() => $_ensure(4);
 }
 
 /// Authenticate against the server with Facebook Instant Game token.
 class AuthenticateFacebookInstantGameRequest extends $pb.GeneratedMessage {
   factory AuthenticateFacebookInstantGameRequest({
     AccountFacebookInstantGame? account,
-    $1.BoolValue? create_2,
+    $2.BoolValue? create_2,
     $core.String? username,
   }) {
     final result = create();
@@ -1673,8 +1867,8 @@ class AuthenticateFacebookInstantGameRequest extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..aOM<AccountFacebookInstantGame>(1, _omitFieldNames ? '' : 'account',
         subBuilder: AccountFacebookInstantGame.create)
-    ..aOM<$1.BoolValue>(2, _omitFieldNames ? '' : 'create',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.BoolValue>(2, _omitFieldNames ? '' : 'create',
+        subBuilder: $2.BoolValue.create)
     ..aOS(3, _omitFieldNames ? '' : 'username')
     ..hasRequiredFields = false;
 
@@ -1715,15 +1909,15 @@ class AuthenticateFacebookInstantGameRequest extends $pb.GeneratedMessage {
 
   /// Register the account if the user does not already exist.
   @$pb.TagNumber(2)
-  $1.BoolValue get create_2 => $_getN(1);
+  $2.BoolValue get create_2 => $_getN(1);
   @$pb.TagNumber(2)
-  set create_2($1.BoolValue value) => $_setField(2, value);
+  set create_2($2.BoolValue value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasCreate_2() => $_has(1);
   @$pb.TagNumber(2)
   void clearCreate_2() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.BoolValue ensureCreate_2() => $_ensure(1);
+  $2.BoolValue ensureCreate_2() => $_ensure(1);
 
   /// Set the username on the account at register. Must be unique.
   @$pb.TagNumber(3)
@@ -1740,7 +1934,7 @@ class AuthenticateFacebookInstantGameRequest extends $pb.GeneratedMessage {
 class AuthenticateGameCenterRequest extends $pb.GeneratedMessage {
   factory AuthenticateGameCenterRequest({
     AccountGameCenter? account,
-    $1.BoolValue? create_2,
+    $2.BoolValue? create_2,
     $core.String? username,
   }) {
     final result = create();
@@ -1765,8 +1959,8 @@ class AuthenticateGameCenterRequest extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..aOM<AccountGameCenter>(1, _omitFieldNames ? '' : 'account',
         subBuilder: AccountGameCenter.create)
-    ..aOM<$1.BoolValue>(2, _omitFieldNames ? '' : 'create',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.BoolValue>(2, _omitFieldNames ? '' : 'create',
+        subBuilder: $2.BoolValue.create)
     ..aOS(3, _omitFieldNames ? '' : 'username')
     ..hasRequiredFields = false;
 
@@ -1806,15 +2000,15 @@ class AuthenticateGameCenterRequest extends $pb.GeneratedMessage {
 
   /// Register the account if the user does not already exist.
   @$pb.TagNumber(2)
-  $1.BoolValue get create_2 => $_getN(1);
+  $2.BoolValue get create_2 => $_getN(1);
   @$pb.TagNumber(2)
-  set create_2($1.BoolValue value) => $_setField(2, value);
+  set create_2($2.BoolValue value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasCreate_2() => $_has(1);
   @$pb.TagNumber(2)
   void clearCreate_2() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.BoolValue ensureCreate_2() => $_ensure(1);
+  $2.BoolValue ensureCreate_2() => $_ensure(1);
 
   /// Set the username on the account at register. Must be unique.
   @$pb.TagNumber(3)
@@ -1831,13 +2025,15 @@ class AuthenticateGameCenterRequest extends $pb.GeneratedMessage {
 class AuthenticateGoogleRequest extends $pb.GeneratedMessage {
   factory AuthenticateGoogleRequest({
     AccountGoogle? account,
-    $1.BoolValue? create_2,
+    $2.BoolValue? create_2,
     $core.String? username,
+    $2.BoolValue? importEmail,
   }) {
     final result = create();
     if (account != null) result.account = account;
     if (create_2 != null) result.create_2 = create_2;
     if (username != null) result.username = username;
+    if (importEmail != null) result.importEmail = importEmail;
     return result;
   }
 
@@ -1856,9 +2052,11 @@ class AuthenticateGoogleRequest extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..aOM<AccountGoogle>(1, _omitFieldNames ? '' : 'account',
         subBuilder: AccountGoogle.create)
-    ..aOM<$1.BoolValue>(2, _omitFieldNames ? '' : 'create',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.BoolValue>(2, _omitFieldNames ? '' : 'create',
+        subBuilder: $2.BoolValue.create)
     ..aOS(3, _omitFieldNames ? '' : 'username')
+    ..aOM<$2.BoolValue>(4, _omitFieldNames ? '' : 'importEmail',
+        subBuilder: $2.BoolValue.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1895,15 +2093,115 @@ class AuthenticateGoogleRequest extends $pb.GeneratedMessage {
 
   /// Register the account if the user does not already exist.
   @$pb.TagNumber(2)
-  $1.BoolValue get create_2 => $_getN(1);
+  $2.BoolValue get create_2 => $_getN(1);
   @$pb.TagNumber(2)
-  set create_2($1.BoolValue value) => $_setField(2, value);
+  set create_2($2.BoolValue value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasCreate_2() => $_has(1);
   @$pb.TagNumber(2)
   void clearCreate_2() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.BoolValue ensureCreate_2() => $_ensure(1);
+  $2.BoolValue ensureCreate_2() => $_ensure(1);
+
+  /// Set the username on the account at register. Must be unique.
+  @$pb.TagNumber(3)
+  $core.String get username => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set username($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasUsername() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearUsername() => $_clearField(3);
+
+  /// Import an email coming from the provider, if available, and if no other email is already set.
+  @$pb.TagNumber(4)
+  $2.BoolValue get importEmail => $_getN(3);
+  @$pb.TagNumber(4)
+  set importEmail($2.BoolValue value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasImportEmail() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearImportEmail() => $_clearField(4);
+  @$pb.TagNumber(4)
+  $2.BoolValue ensureImportEmail() => $_ensure(3);
+}
+
+/// Authenticate against the server with a runtime-registered provider.
+class AuthenticateRequest extends $pb.GeneratedMessage {
+  factory AuthenticateRequest({
+    AccountProvider? account,
+    $2.BoolValue? create_2,
+    $core.String? username,
+  }) {
+    final result = create();
+    if (account != null) result.account = account;
+    if (create_2 != null) result.create_2 = create_2;
+    if (username != null) result.username = username;
+    return result;
+  }
+
+  AuthenticateRequest._();
+
+  factory AuthenticateRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory AuthenticateRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'AuthenticateRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
+      createEmptyInstance: create)
+    ..aOM<AccountProvider>(1, _omitFieldNames ? '' : 'account',
+        subBuilder: AccountProvider.create)
+    ..aOM<$2.BoolValue>(2, _omitFieldNames ? '' : 'create',
+        subBuilder: $2.BoolValue.create)
+    ..aOS(3, _omitFieldNames ? '' : 'username')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AuthenticateRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AuthenticateRequest copyWith(void Function(AuthenticateRequest) updates) =>
+      super.copyWith((message) => updates(message as AuthenticateRequest))
+          as AuthenticateRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static AuthenticateRequest create() => AuthenticateRequest._();
+  @$core.override
+  AuthenticateRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static AuthenticateRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<AuthenticateRequest>(create);
+  static AuthenticateRequest? _defaultInstance;
+
+  /// The provider account details.
+  @$pb.TagNumber(1)
+  AccountProvider get account => $_getN(0);
+  @$pb.TagNumber(1)
+  set account(AccountProvider value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasAccount() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearAccount() => $_clearField(1);
+  @$pb.TagNumber(1)
+  AccountProvider ensureAccount() => $_ensure(0);
+
+  /// Register the account if the user does not already exist.
+  @$pb.TagNumber(2)
+  $2.BoolValue get create_2 => $_getN(1);
+  @$pb.TagNumber(2)
+  set create_2($2.BoolValue value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasCreate_2() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearCreate_2() => $_clearField(2);
+  @$pb.TagNumber(2)
+  $2.BoolValue ensureCreate_2() => $_ensure(1);
 
   /// Set the username on the account at register. Must be unique.
   @$pb.TagNumber(3)
@@ -1920,9 +2218,9 @@ class AuthenticateGoogleRequest extends $pb.GeneratedMessage {
 class AuthenticateSteamRequest extends $pb.GeneratedMessage {
   factory AuthenticateSteamRequest({
     AccountSteam? account,
-    $1.BoolValue? create_2,
+    $2.BoolValue? create_2,
     $core.String? username,
-    $1.BoolValue? sync,
+    $2.BoolValue? sync,
   }) {
     final result = create();
     if (account != null) result.account = account;
@@ -1947,11 +2245,11 @@ class AuthenticateSteamRequest extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..aOM<AccountSteam>(1, _omitFieldNames ? '' : 'account',
         subBuilder: AccountSteam.create)
-    ..aOM<$1.BoolValue>(2, _omitFieldNames ? '' : 'create',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.BoolValue>(2, _omitFieldNames ? '' : 'create',
+        subBuilder: $2.BoolValue.create)
     ..aOS(3, _omitFieldNames ? '' : 'username')
-    ..aOM<$1.BoolValue>(4, _omitFieldNames ? '' : 'sync',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.BoolValue>(4, _omitFieldNames ? '' : 'sync',
+        subBuilder: $2.BoolValue.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1988,15 +2286,15 @@ class AuthenticateSteamRequest extends $pb.GeneratedMessage {
 
   /// Register the account if the user does not already exist.
   @$pb.TagNumber(2)
-  $1.BoolValue get create_2 => $_getN(1);
+  $2.BoolValue get create_2 => $_getN(1);
   @$pb.TagNumber(2)
-  set create_2($1.BoolValue value) => $_setField(2, value);
+  set create_2($2.BoolValue value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasCreate_2() => $_has(1);
   @$pb.TagNumber(2)
   void clearCreate_2() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.BoolValue ensureCreate_2() => $_ensure(1);
+  $2.BoolValue ensureCreate_2() => $_ensure(1);
 
   /// Set the username on the account at register. Must be unique.
   @$pb.TagNumber(3)
@@ -2010,15 +2308,15 @@ class AuthenticateSteamRequest extends $pb.GeneratedMessage {
 
   /// Import Steam friends for the user.
   @$pb.TagNumber(4)
-  $1.BoolValue get sync => $_getN(3);
+  $2.BoolValue get sync => $_getN(3);
   @$pb.TagNumber(4)
-  set sync($1.BoolValue value) => $_setField(4, value);
+  set sync($2.BoolValue value) => $_setField(4, value);
   @$pb.TagNumber(4)
   $core.bool hasSync() => $_has(3);
   @$pb.TagNumber(4)
   void clearSync() => $_clearField(4);
   @$pb.TagNumber(4)
-  $1.BoolValue ensureSync() => $_ensure(3);
+  $2.BoolValue ensureSync() => $_ensure(3);
 }
 
 /// Ban users from a group.
@@ -2146,13 +2444,13 @@ class ChannelMessage extends $pb.GeneratedMessage {
   factory ChannelMessage({
     $core.String? channelId,
     $core.String? messageId,
-    $1.Int32Value? code,
+    $2.Int32Value? code,
     $core.String? senderId,
     $core.String? username,
     $core.String? content,
     $0.Timestamp? createTime,
     $0.Timestamp? updateTime,
-    $1.BoolValue? persistent,
+    $2.BoolValue? persistent,
     $core.String? roomName,
     $core.String? groupId,
     $core.String? userIdOne,
@@ -2190,8 +2488,8 @@ class ChannelMessage extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'channelId')
     ..aOS(2, _omitFieldNames ? '' : 'messageId')
-    ..aOM<$1.Int32Value>(3, _omitFieldNames ? '' : 'code',
-        subBuilder: $1.Int32Value.create)
+    ..aOM<$2.Int32Value>(3, _omitFieldNames ? '' : 'code',
+        subBuilder: $2.Int32Value.create)
     ..aOS(4, _omitFieldNames ? '' : 'senderId')
     ..aOS(5, _omitFieldNames ? '' : 'username')
     ..aOS(6, _omitFieldNames ? '' : 'content')
@@ -2199,8 +2497,8 @@ class ChannelMessage extends $pb.GeneratedMessage {
         subBuilder: $0.Timestamp.create)
     ..aOM<$0.Timestamp>(8, _omitFieldNames ? '' : 'updateTime',
         subBuilder: $0.Timestamp.create)
-    ..aOM<$1.BoolValue>(9, _omitFieldNames ? '' : 'persistent',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.BoolValue>(9, _omitFieldNames ? '' : 'persistent',
+        subBuilder: $2.BoolValue.create)
     ..aOS(10, _omitFieldNames ? '' : 'roomName')
     ..aOS(11, _omitFieldNames ? '' : 'groupId')
     ..aOS(12, _omitFieldNames ? '' : 'userIdOne')
@@ -2248,15 +2546,15 @@ class ChannelMessage extends $pb.GeneratedMessage {
 
   /// The code representing a message type or category.
   @$pb.TagNumber(3)
-  $1.Int32Value get code => $_getN(2);
+  $2.Int32Value get code => $_getN(2);
   @$pb.TagNumber(3)
-  set code($1.Int32Value value) => $_setField(3, value);
+  set code($2.Int32Value value) => $_setField(3, value);
   @$pb.TagNumber(3)
   $core.bool hasCode() => $_has(2);
   @$pb.TagNumber(3)
   void clearCode() => $_clearField(3);
   @$pb.TagNumber(3)
-  $1.Int32Value ensureCode() => $_ensure(2);
+  $2.Int32Value ensureCode() => $_ensure(2);
 
   /// Message sender, usually a user ID.
   @$pb.TagNumber(4)
@@ -2314,15 +2612,15 @@ class ChannelMessage extends $pb.GeneratedMessage {
 
   /// True if the message was persisted to the channel's history, false otherwise.
   @$pb.TagNumber(9)
-  $1.BoolValue get persistent => $_getN(8);
+  $2.BoolValue get persistent => $_getN(8);
   @$pb.TagNumber(9)
-  set persistent($1.BoolValue value) => $_setField(9, value);
+  set persistent($2.BoolValue value) => $_setField(9, value);
   @$pb.TagNumber(9)
   $core.bool hasPersistent() => $_has(8);
   @$pb.TagNumber(9)
   void clearPersistent() => $_clearField(9);
   @$pb.TagNumber(9)
-  $1.BoolValue ensurePersistent() => $_ensure(8);
+  $2.BoolValue ensurePersistent() => $_ensure(8);
 
   /// The name of the chat room, or an empty string if this message was not sent through a chat room.
   @$pb.TagNumber(10)
@@ -3095,7 +3393,7 @@ class Event extends $pb.GeneratedMessage {
 class Friend extends $pb.GeneratedMessage {
   factory Friend({
     User? user,
-    $1.Int32Value? state,
+    $2.Int32Value? state,
     $0.Timestamp? updateTime,
     $core.String? metadata,
   }) {
@@ -3121,8 +3419,8 @@ class Friend extends $pb.GeneratedMessage {
       package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
       createEmptyInstance: create)
     ..aOM<User>(1, _omitFieldNames ? '' : 'user', subBuilder: User.create)
-    ..aOM<$1.Int32Value>(2, _omitFieldNames ? '' : 'state',
-        subBuilder: $1.Int32Value.create)
+    ..aOM<$2.Int32Value>(2, _omitFieldNames ? '' : 'state',
+        subBuilder: $2.Int32Value.create)
     ..aOM<$0.Timestamp>(3, _omitFieldNames ? '' : 'updateTime',
         subBuilder: $0.Timestamp.create)
     ..aOS(4, _omitFieldNames ? '' : 'metadata')
@@ -3160,15 +3458,15 @@ class Friend extends $pb.GeneratedMessage {
 
   /// The friend status.
   @$pb.TagNumber(2)
-  $1.Int32Value get state => $_getN(1);
+  $2.Int32Value get state => $_getN(1);
   @$pb.TagNumber(2)
-  set state($1.Int32Value value) => $_setField(2, value);
+  set state($2.Int32Value value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasState() => $_has(1);
   @$pb.TagNumber(2)
   void clearState() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.Int32Value ensureState() => $_ensure(1);
+  $2.Int32Value ensureState() => $_ensure(1);
 
   /// Time of the latest relationship update.
   @$pb.TagNumber(3)
@@ -3530,7 +3828,7 @@ class Group extends $pb.GeneratedMessage {
     $core.String? langTag,
     $core.String? metadata,
     $core.String? avatarUrl,
-    $1.BoolValue? open,
+    $2.BoolValue? open,
     $core.int? edgeCount,
     $core.int? maxCount,
     $0.Timestamp? createTime,
@@ -3572,8 +3870,8 @@ class Group extends $pb.GeneratedMessage {
     ..aOS(5, _omitFieldNames ? '' : 'langTag')
     ..aOS(6, _omitFieldNames ? '' : 'metadata')
     ..aOS(7, _omitFieldNames ? '' : 'avatarUrl')
-    ..aOM<$1.BoolValue>(8, _omitFieldNames ? '' : 'open',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.BoolValue>(8, _omitFieldNames ? '' : 'open',
+        subBuilder: $2.BoolValue.create)
     ..aI(9, _omitFieldNames ? '' : 'edgeCount')
     ..aI(10, _omitFieldNames ? '' : 'maxCount')
     ..aOM<$0.Timestamp>(11, _omitFieldNames ? '' : 'createTime',
@@ -3672,15 +3970,15 @@ class Group extends $pb.GeneratedMessage {
 
   /// Anyone can join open groups, otherwise only admins can accept members.
   @$pb.TagNumber(8)
-  $1.BoolValue get open => $_getN(7);
+  $2.BoolValue get open => $_getN(7);
   @$pb.TagNumber(8)
-  set open($1.BoolValue value) => $_setField(8, value);
+  set open($2.BoolValue value) => $_setField(8, value);
   @$pb.TagNumber(8)
   $core.bool hasOpen() => $_has(7);
   @$pb.TagNumber(8)
   void clearOpen() => $_clearField(8);
   @$pb.TagNumber(8)
-  $1.BoolValue ensureOpen() => $_ensure(7);
+  $2.BoolValue ensureOpen() => $_ensure(7);
 
   /// The current count of all members in the group.
   @$pb.TagNumber(9)
@@ -3793,7 +4091,7 @@ class GroupList extends $pb.GeneratedMessage {
 class GroupUserList_GroupUser extends $pb.GeneratedMessage {
   factory GroupUserList_GroupUser({
     User? user,
-    $1.Int32Value? state,
+    $2.Int32Value? state,
   }) {
     final result = create();
     if (user != null) result.user = user;
@@ -3815,8 +4113,8 @@ class GroupUserList_GroupUser extends $pb.GeneratedMessage {
       package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
       createEmptyInstance: create)
     ..aOM<User>(1, _omitFieldNames ? '' : 'user', subBuilder: User.create)
-    ..aOM<$1.Int32Value>(2, _omitFieldNames ? '' : 'state',
-        subBuilder: $1.Int32Value.create)
+    ..aOM<$2.Int32Value>(2, _omitFieldNames ? '' : 'state',
+        subBuilder: $2.Int32Value.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3853,15 +4151,15 @@ class GroupUserList_GroupUser extends $pb.GeneratedMessage {
 
   /// Their relationship to the group.
   @$pb.TagNumber(2)
-  $1.Int32Value get state => $_getN(1);
+  $2.Int32Value get state => $_getN(1);
   @$pb.TagNumber(2)
-  set state($1.Int32Value value) => $_setField(2, value);
+  set state($2.Int32Value value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasState() => $_has(1);
   @$pb.TagNumber(2)
   void clearState() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.Int32Value ensureState() => $_ensure(1);
+  $2.Int32Value ensureState() => $_ensure(1);
 }
 
 /// A list of users belonging to a group, along with their role.
@@ -3932,7 +4230,7 @@ class GroupUserList extends $pb.GeneratedMessage {
 class ImportFacebookFriendsRequest extends $pb.GeneratedMessage {
   factory ImportFacebookFriendsRequest({
     AccountFacebook? account,
-    $1.BoolValue? reset,
+    $2.BoolValue? reset,
   }) {
     final result = create();
     if (account != null) result.account = account;
@@ -3955,8 +4253,8 @@ class ImportFacebookFriendsRequest extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..aOM<AccountFacebook>(1, _omitFieldNames ? '' : 'account',
         subBuilder: AccountFacebook.create)
-    ..aOM<$1.BoolValue>(2, _omitFieldNames ? '' : 'reset',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.BoolValue>(2, _omitFieldNames ? '' : 'reset',
+        subBuilder: $2.BoolValue.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3995,22 +4293,22 @@ class ImportFacebookFriendsRequest extends $pb.GeneratedMessage {
 
   /// Reset the current user's friends list.
   @$pb.TagNumber(2)
-  $1.BoolValue get reset => $_getN(1);
+  $2.BoolValue get reset => $_getN(1);
   @$pb.TagNumber(2)
-  set reset($1.BoolValue value) => $_setField(2, value);
+  set reset($2.BoolValue value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasReset() => $_has(1);
   @$pb.TagNumber(2)
   void clearReset() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.BoolValue ensureReset() => $_ensure(1);
+  $2.BoolValue ensureReset() => $_ensure(1);
 }
 
 /// Import Facebook friends into the current user's account.
 class ImportSteamFriendsRequest extends $pb.GeneratedMessage {
   factory ImportSteamFriendsRequest({
     AccountSteam? account,
-    $1.BoolValue? reset,
+    $2.BoolValue? reset,
   }) {
     final result = create();
     if (account != null) result.account = account;
@@ -4033,8 +4331,8 @@ class ImportSteamFriendsRequest extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..aOM<AccountSteam>(1, _omitFieldNames ? '' : 'account',
         subBuilder: AccountSteam.create)
-    ..aOM<$1.BoolValue>(2, _omitFieldNames ? '' : 'reset',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.BoolValue>(2, _omitFieldNames ? '' : 'reset',
+        subBuilder: $2.BoolValue.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -4071,15 +4369,15 @@ class ImportSteamFriendsRequest extends $pb.GeneratedMessage {
 
   /// Reset the current user's friends list.
   @$pb.TagNumber(2)
-  $1.BoolValue get reset => $_getN(1);
+  $2.BoolValue get reset => $_getN(1);
   @$pb.TagNumber(2)
-  set reset($1.BoolValue value) => $_setField(2, value);
+  set reset($2.BoolValue value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasReset() => $_has(1);
   @$pb.TagNumber(2)
   void clearReset() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.BoolValue ensureReset() => $_ensure(1);
+  $2.BoolValue ensureReset() => $_ensure(1);
 }
 
 /// Immediately join an open group, or request to join a closed one.
@@ -4479,7 +4777,7 @@ class LeaderboardRecord extends $pb.GeneratedMessage {
   factory LeaderboardRecord({
     $core.String? leaderboardId,
     $core.String? ownerId,
-    $1.StringValue? username,
+    $2.StringValue? username,
     $fixnum.Int64? score,
     $fixnum.Int64? subscore,
     $core.int? numScore,
@@ -4521,8 +4819,8 @@ class LeaderboardRecord extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'leaderboardId')
     ..aOS(2, _omitFieldNames ? '' : 'ownerId')
-    ..aOM<$1.StringValue>(3, _omitFieldNames ? '' : 'username',
-        subBuilder: $1.StringValue.create)
+    ..aOM<$2.StringValue>(3, _omitFieldNames ? '' : 'username',
+        subBuilder: $2.StringValue.create)
     ..aInt64(4, _omitFieldNames ? '' : 'score')
     ..aInt64(5, _omitFieldNames ? '' : 'subscore')
     ..aI(6, _omitFieldNames ? '' : 'numScore')
@@ -4579,15 +4877,15 @@ class LeaderboardRecord extends $pb.GeneratedMessage {
 
   /// The username of the score owner, if the owner is a user.
   @$pb.TagNumber(3)
-  $1.StringValue get username => $_getN(2);
+  $2.StringValue get username => $_getN(2);
   @$pb.TagNumber(3)
-  set username($1.StringValue value) => $_setField(3, value);
+  set username($2.StringValue value) => $_setField(3, value);
   @$pb.TagNumber(3)
   $core.bool hasUsername() => $_has(2);
   @$pb.TagNumber(3)
   void clearUsername() => $_clearField(3);
   @$pb.TagNumber(3)
-  $1.StringValue ensureUsername() => $_ensure(2);
+  $2.StringValue ensureUsername() => $_ensure(2);
 
   /// The score value.
   @$pb.TagNumber(4)
@@ -4841,15 +5139,92 @@ class LeaveGroupRequest extends $pb.GeneratedMessage {
   void clearGroupId() => $_clearField(1);
 }
 
+/// Link Apple to the current user's account.
+class LinkAppleRequest extends $pb.GeneratedMessage {
+  factory LinkAppleRequest({
+    AccountApple? account,
+    $2.BoolValue? importEmail,
+  }) {
+    final result = create();
+    if (account != null) result.account = account;
+    if (importEmail != null) result.importEmail = importEmail;
+    return result;
+  }
+
+  LinkAppleRequest._();
+
+  factory LinkAppleRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory LinkAppleRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'LinkAppleRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
+      createEmptyInstance: create)
+    ..aOM<AccountApple>(1, _omitFieldNames ? '' : 'account',
+        subBuilder: AccountApple.create)
+    ..aOM<$2.BoolValue>(2, _omitFieldNames ? '' : 'importEmail',
+        subBuilder: $2.BoolValue.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  LinkAppleRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  LinkAppleRequest copyWith(void Function(LinkAppleRequest) updates) =>
+      super.copyWith((message) => updates(message as LinkAppleRequest))
+          as LinkAppleRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static LinkAppleRequest create() => LinkAppleRequest._();
+  @$core.override
+  LinkAppleRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static LinkAppleRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<LinkAppleRequest>(create);
+  static LinkAppleRequest? _defaultInstance;
+
+  /// The Apple account details.
+  @$pb.TagNumber(1)
+  AccountApple get account => $_getN(0);
+  @$pb.TagNumber(1)
+  set account(AccountApple value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasAccount() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearAccount() => $_clearField(1);
+  @$pb.TagNumber(1)
+  AccountApple ensureAccount() => $_ensure(0);
+
+  /// Import an email coming from the provider, if available, and if no other email is already set.
+  @$pb.TagNumber(2)
+  $2.BoolValue get importEmail => $_getN(1);
+  @$pb.TagNumber(2)
+  set importEmail($2.BoolValue value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasImportEmail() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearImportEmail() => $_clearField(2);
+  @$pb.TagNumber(2)
+  $2.BoolValue ensureImportEmail() => $_ensure(1);
+}
+
 /// Link Facebook to the current user's account.
 class LinkFacebookRequest extends $pb.GeneratedMessage {
   factory LinkFacebookRequest({
     AccountFacebook? account,
-    $1.BoolValue? sync,
+    $2.BoolValue? sync,
+    $2.BoolValue? importEmail,
   }) {
     final result = create();
     if (account != null) result.account = account;
     if (sync != null) result.sync = sync;
+    if (importEmail != null) result.importEmail = importEmail;
     return result;
   }
 
@@ -4868,8 +5243,10 @@ class LinkFacebookRequest extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..aOM<AccountFacebook>(1, _omitFieldNames ? '' : 'account',
         subBuilder: AccountFacebook.create)
-    ..aOM<$1.BoolValue>(2, _omitFieldNames ? '' : 'sync',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.BoolValue>(2, _omitFieldNames ? '' : 'sync',
+        subBuilder: $2.BoolValue.create)
+    ..aOM<$2.BoolValue>(3, _omitFieldNames ? '' : 'importEmail',
+        subBuilder: $2.BoolValue.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -4905,22 +5282,109 @@ class LinkFacebookRequest extends $pb.GeneratedMessage {
 
   /// Import Facebook friends for the user.
   @$pb.TagNumber(2)
-  $1.BoolValue get sync => $_getN(1);
+  $2.BoolValue get sync => $_getN(1);
   @$pb.TagNumber(2)
-  set sync($1.BoolValue value) => $_setField(2, value);
+  set sync($2.BoolValue value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasSync() => $_has(1);
   @$pb.TagNumber(2)
   void clearSync() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.BoolValue ensureSync() => $_ensure(1);
+  $2.BoolValue ensureSync() => $_ensure(1);
+
+  /// Import an email coming from the provider, if available, and if no other email is already set.
+  @$pb.TagNumber(3)
+  $2.BoolValue get importEmail => $_getN(2);
+  @$pb.TagNumber(3)
+  set importEmail($2.BoolValue value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasImportEmail() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearImportEmail() => $_clearField(3);
+  @$pb.TagNumber(3)
+  $2.BoolValue ensureImportEmail() => $_ensure(2);
+}
+
+/// Link Google to the current user's account.
+class LinkGoogleRequest extends $pb.GeneratedMessage {
+  factory LinkGoogleRequest({
+    AccountGoogle? account,
+    $2.BoolValue? importEmail,
+  }) {
+    final result = create();
+    if (account != null) result.account = account;
+    if (importEmail != null) result.importEmail = importEmail;
+    return result;
+  }
+
+  LinkGoogleRequest._();
+
+  factory LinkGoogleRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory LinkGoogleRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'LinkGoogleRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
+      createEmptyInstance: create)
+    ..aOM<AccountGoogle>(1, _omitFieldNames ? '' : 'account',
+        subBuilder: AccountGoogle.create)
+    ..aOM<$2.BoolValue>(2, _omitFieldNames ? '' : 'importEmail',
+        subBuilder: $2.BoolValue.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  LinkGoogleRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  LinkGoogleRequest copyWith(void Function(LinkGoogleRequest) updates) =>
+      super.copyWith((message) => updates(message as LinkGoogleRequest))
+          as LinkGoogleRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static LinkGoogleRequest create() => LinkGoogleRequest._();
+  @$core.override
+  LinkGoogleRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static LinkGoogleRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<LinkGoogleRequest>(create);
+  static LinkGoogleRequest? _defaultInstance;
+
+  /// The Google account details.
+  @$pb.TagNumber(1)
+  AccountGoogle get account => $_getN(0);
+  @$pb.TagNumber(1)
+  set account(AccountGoogle value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasAccount() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearAccount() => $_clearField(1);
+  @$pb.TagNumber(1)
+  AccountGoogle ensureAccount() => $_ensure(0);
+
+  /// Import an email coming from the provider, if available, and if no other email is already set.
+  @$pb.TagNumber(2)
+  $2.BoolValue get importEmail => $_getN(1);
+  @$pb.TagNumber(2)
+  set importEmail($2.BoolValue value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasImportEmail() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearImportEmail() => $_clearField(2);
+  @$pb.TagNumber(2)
+  $2.BoolValue ensureImportEmail() => $_ensure(1);
 }
 
 /// Link Steam to the current user's account.
 class LinkSteamRequest extends $pb.GeneratedMessage {
   factory LinkSteamRequest({
     AccountSteam? account,
-    $1.BoolValue? sync,
+    $2.BoolValue? sync,
   }) {
     final result = create();
     if (account != null) result.account = account;
@@ -4943,8 +5407,8 @@ class LinkSteamRequest extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..aOM<AccountSteam>(1, _omitFieldNames ? '' : 'account',
         subBuilder: AccountSteam.create)
-    ..aOM<$1.BoolValue>(2, _omitFieldNames ? '' : 'sync',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.BoolValue>(2, _omitFieldNames ? '' : 'sync',
+        subBuilder: $2.BoolValue.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -4980,23 +5444,23 @@ class LinkSteamRequest extends $pb.GeneratedMessage {
 
   /// Import Steam friends for the user.
   @$pb.TagNumber(2)
-  $1.BoolValue get sync => $_getN(1);
+  $2.BoolValue get sync => $_getN(1);
   @$pb.TagNumber(2)
-  set sync($1.BoolValue value) => $_setField(2, value);
+  set sync($2.BoolValue value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasSync() => $_has(1);
   @$pb.TagNumber(2)
   void clearSync() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.BoolValue ensureSync() => $_ensure(1);
+  $2.BoolValue ensureSync() => $_ensure(1);
 }
 
 /// List a channel's message history.
 class ListChannelMessagesRequest extends $pb.GeneratedMessage {
   factory ListChannelMessagesRequest({
     $core.String? channelId,
-    $1.Int32Value? limit,
-    $1.BoolValue? forward,
+    $2.Int32Value? limit,
+    $2.BoolValue? forward,
     $core.String? cursor,
   }) {
     final result = create();
@@ -5021,10 +5485,10 @@ class ListChannelMessagesRequest extends $pb.GeneratedMessage {
       package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
       createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'channelId')
-    ..aOM<$1.Int32Value>(2, _omitFieldNames ? '' : 'limit',
-        subBuilder: $1.Int32Value.create)
-    ..aOM<$1.BoolValue>(3, _omitFieldNames ? '' : 'forward',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.Int32Value>(2, _omitFieldNames ? '' : 'limit',
+        subBuilder: $2.Int32Value.create)
+    ..aOM<$2.BoolValue>(3, _omitFieldNames ? '' : 'forward',
+        subBuilder: $2.BoolValue.create)
     ..aOS(4, _omitFieldNames ? '' : 'cursor')
     ..hasRequiredFields = false;
 
@@ -5061,27 +5525,27 @@ class ListChannelMessagesRequest extends $pb.GeneratedMessage {
 
   /// Max number of records to return. Between 1 and 100.
   @$pb.TagNumber(2)
-  $1.Int32Value get limit => $_getN(1);
+  $2.Int32Value get limit => $_getN(1);
   @$pb.TagNumber(2)
-  set limit($1.Int32Value value) => $_setField(2, value);
+  set limit($2.Int32Value value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasLimit() => $_has(1);
   @$pb.TagNumber(2)
   void clearLimit() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.Int32Value ensureLimit() => $_ensure(1);
+  $2.Int32Value ensureLimit() => $_ensure(1);
 
   /// True if listing should be older messages to newer, false if reverse.
   @$pb.TagNumber(3)
-  $1.BoolValue get forward => $_getN(2);
+  $2.BoolValue get forward => $_getN(2);
   @$pb.TagNumber(3)
-  set forward($1.BoolValue value) => $_setField(3, value);
+  set forward($2.BoolValue value) => $_setField(3, value);
   @$pb.TagNumber(3)
   $core.bool hasForward() => $_has(2);
   @$pb.TagNumber(3)
   void clearForward() => $_clearField(3);
   @$pb.TagNumber(3)
-  $1.BoolValue ensureForward() => $_ensure(2);
+  $2.BoolValue ensureForward() => $_ensure(2);
 
   /// A pagination cursor, if any.
   @$pb.TagNumber(4)
@@ -5097,8 +5561,8 @@ class ListChannelMessagesRequest extends $pb.GeneratedMessage {
 /// List friends for a user.
 class ListFriendsRequest extends $pb.GeneratedMessage {
   factory ListFriendsRequest({
-    $1.Int32Value? limit,
-    $1.Int32Value? state,
+    $2.Int32Value? limit,
+    $2.Int32Value? state,
     $core.String? cursor,
   }) {
     final result = create();
@@ -5121,10 +5585,10 @@ class ListFriendsRequest extends $pb.GeneratedMessage {
       _omitMessageNames ? '' : 'ListFriendsRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
       createEmptyInstance: create)
-    ..aOM<$1.Int32Value>(1, _omitFieldNames ? '' : 'limit',
-        subBuilder: $1.Int32Value.create)
-    ..aOM<$1.Int32Value>(2, _omitFieldNames ? '' : 'state',
-        subBuilder: $1.Int32Value.create)
+    ..aOM<$2.Int32Value>(1, _omitFieldNames ? '' : 'limit',
+        subBuilder: $2.Int32Value.create)
+    ..aOM<$2.Int32Value>(2, _omitFieldNames ? '' : 'state',
+        subBuilder: $2.Int32Value.create)
     ..aOS(3, _omitFieldNames ? '' : 'cursor')
     ..hasRequiredFields = false;
 
@@ -5149,27 +5613,27 @@ class ListFriendsRequest extends $pb.GeneratedMessage {
 
   /// Max number of records to return. Between 1 and 1000.
   @$pb.TagNumber(1)
-  $1.Int32Value get limit => $_getN(0);
+  $2.Int32Value get limit => $_getN(0);
   @$pb.TagNumber(1)
-  set limit($1.Int32Value value) => $_setField(1, value);
+  set limit($2.Int32Value value) => $_setField(1, value);
   @$pb.TagNumber(1)
   $core.bool hasLimit() => $_has(0);
   @$pb.TagNumber(1)
   void clearLimit() => $_clearField(1);
   @$pb.TagNumber(1)
-  $1.Int32Value ensureLimit() => $_ensure(0);
+  $2.Int32Value ensureLimit() => $_ensure(0);
 
   /// The friend state to list.
   @$pb.TagNumber(2)
-  $1.Int32Value get state => $_getN(1);
+  $2.Int32Value get state => $_getN(1);
   @$pb.TagNumber(2)
-  set state($1.Int32Value value) => $_setField(2, value);
+  set state($2.Int32Value value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasState() => $_has(1);
   @$pb.TagNumber(2)
   void clearState() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.Int32Value ensureState() => $_ensure(1);
+  $2.Int32Value ensureState() => $_ensure(1);
 
   /// An optional next page cursor.
   @$pb.TagNumber(3)
@@ -5184,7 +5648,7 @@ class ListFriendsRequest extends $pb.GeneratedMessage {
 
 class ListFriendsOfFriendsRequest extends $pb.GeneratedMessage {
   factory ListFriendsOfFriendsRequest({
-    $1.Int32Value? limit,
+    $2.Int32Value? limit,
     $core.String? cursor,
   }) {
     final result = create();
@@ -5206,8 +5670,8 @@ class ListFriendsOfFriendsRequest extends $pb.GeneratedMessage {
       _omitMessageNames ? '' : 'ListFriendsOfFriendsRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
       createEmptyInstance: create)
-    ..aOM<$1.Int32Value>(1, _omitFieldNames ? '' : 'limit',
-        subBuilder: $1.Int32Value.create)
+    ..aOM<$2.Int32Value>(1, _omitFieldNames ? '' : 'limit',
+        subBuilder: $2.Int32Value.create)
     ..aOS(2, _omitFieldNames ? '' : 'cursor')
     ..hasRequiredFields = false;
 
@@ -5235,15 +5699,15 @@ class ListFriendsOfFriendsRequest extends $pb.GeneratedMessage {
 
   /// Max number of records to return. Between 1 and 100.
   @$pb.TagNumber(1)
-  $1.Int32Value get limit => $_getN(0);
+  $2.Int32Value get limit => $_getN(0);
   @$pb.TagNumber(1)
-  set limit($1.Int32Value value) => $_setField(1, value);
+  set limit($2.Int32Value value) => $_setField(1, value);
   @$pb.TagNumber(1)
   $core.bool hasLimit() => $_has(0);
   @$pb.TagNumber(1)
   void clearLimit() => $_clearField(1);
   @$pb.TagNumber(1)
-  $1.Int32Value ensureLimit() => $_ensure(0);
+  $2.Int32Value ensureLimit() => $_ensure(0);
 
   /// An optional next page cursor.
   @$pb.TagNumber(2)
@@ -5261,10 +5725,10 @@ class ListGroupsRequest extends $pb.GeneratedMessage {
   factory ListGroupsRequest({
     $core.String? name,
     $core.String? cursor,
-    $1.Int32Value? limit,
+    $2.Int32Value? limit,
     $core.String? langTag,
-    $1.Int32Value? members,
-    $1.BoolValue? open,
+    $2.Int32Value? members,
+    $2.BoolValue? open,
   }) {
     final result = create();
     if (name != null) result.name = name;
@@ -5291,13 +5755,13 @@ class ListGroupsRequest extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'name')
     ..aOS(2, _omitFieldNames ? '' : 'cursor')
-    ..aOM<$1.Int32Value>(3, _omitFieldNames ? '' : 'limit',
-        subBuilder: $1.Int32Value.create)
+    ..aOM<$2.Int32Value>(3, _omitFieldNames ? '' : 'limit',
+        subBuilder: $2.Int32Value.create)
     ..aOS(4, _omitFieldNames ? '' : 'langTag')
-    ..aOM<$1.Int32Value>(5, _omitFieldNames ? '' : 'members',
-        subBuilder: $1.Int32Value.create)
-    ..aOM<$1.BoolValue>(6, _omitFieldNames ? '' : 'open',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.Int32Value>(5, _omitFieldNames ? '' : 'members',
+        subBuilder: $2.Int32Value.create)
+    ..aOM<$2.BoolValue>(6, _omitFieldNames ? '' : 'open',
+        subBuilder: $2.BoolValue.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -5341,15 +5805,15 @@ class ListGroupsRequest extends $pb.GeneratedMessage {
 
   /// Max number of groups to return. Between 1 and 100.
   @$pb.TagNumber(3)
-  $1.Int32Value get limit => $_getN(2);
+  $2.Int32Value get limit => $_getN(2);
   @$pb.TagNumber(3)
-  set limit($1.Int32Value value) => $_setField(3, value);
+  set limit($2.Int32Value value) => $_setField(3, value);
   @$pb.TagNumber(3)
   $core.bool hasLimit() => $_has(2);
   @$pb.TagNumber(3)
   void clearLimit() => $_clearField(3);
   @$pb.TagNumber(3)
-  $1.Int32Value ensureLimit() => $_ensure(2);
+  $2.Int32Value ensureLimit() => $_ensure(2);
 
   /// Language tag filter
   @$pb.TagNumber(4)
@@ -5363,35 +5827,35 @@ class ListGroupsRequest extends $pb.GeneratedMessage {
 
   /// Number of group members
   @$pb.TagNumber(5)
-  $1.Int32Value get members => $_getN(4);
+  $2.Int32Value get members => $_getN(4);
   @$pb.TagNumber(5)
-  set members($1.Int32Value value) => $_setField(5, value);
+  set members($2.Int32Value value) => $_setField(5, value);
   @$pb.TagNumber(5)
   $core.bool hasMembers() => $_has(4);
   @$pb.TagNumber(5)
   void clearMembers() => $_clearField(5);
   @$pb.TagNumber(5)
-  $1.Int32Value ensureMembers() => $_ensure(4);
+  $2.Int32Value ensureMembers() => $_ensure(4);
 
   /// Optional Open/Closed filter.
   @$pb.TagNumber(6)
-  $1.BoolValue get open => $_getN(5);
+  $2.BoolValue get open => $_getN(5);
   @$pb.TagNumber(6)
-  set open($1.BoolValue value) => $_setField(6, value);
+  set open($2.BoolValue value) => $_setField(6, value);
   @$pb.TagNumber(6)
   $core.bool hasOpen() => $_has(5);
   @$pb.TagNumber(6)
   void clearOpen() => $_clearField(6);
   @$pb.TagNumber(6)
-  $1.BoolValue ensureOpen() => $_ensure(5);
+  $2.BoolValue ensureOpen() => $_ensure(5);
 }
 
 /// List all users that are part of a group.
 class ListGroupUsersRequest extends $pb.GeneratedMessage {
   factory ListGroupUsersRequest({
     $core.String? groupId,
-    $1.Int32Value? limit,
-    $1.Int32Value? state,
+    $2.Int32Value? limit,
+    $2.Int32Value? state,
     $core.String? cursor,
   }) {
     final result = create();
@@ -5416,10 +5880,10 @@ class ListGroupUsersRequest extends $pb.GeneratedMessage {
       package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
       createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'groupId')
-    ..aOM<$1.Int32Value>(2, _omitFieldNames ? '' : 'limit',
-        subBuilder: $1.Int32Value.create)
-    ..aOM<$1.Int32Value>(3, _omitFieldNames ? '' : 'state',
-        subBuilder: $1.Int32Value.create)
+    ..aOM<$2.Int32Value>(2, _omitFieldNames ? '' : 'limit',
+        subBuilder: $2.Int32Value.create)
+    ..aOM<$2.Int32Value>(3, _omitFieldNames ? '' : 'state',
+        subBuilder: $2.Int32Value.create)
     ..aOS(4, _omitFieldNames ? '' : 'cursor')
     ..hasRequiredFields = false;
 
@@ -5455,27 +5919,27 @@ class ListGroupUsersRequest extends $pb.GeneratedMessage {
 
   /// Max number of records to return. Between 1 and 100.
   @$pb.TagNumber(2)
-  $1.Int32Value get limit => $_getN(1);
+  $2.Int32Value get limit => $_getN(1);
   @$pb.TagNumber(2)
-  set limit($1.Int32Value value) => $_setField(2, value);
+  set limit($2.Int32Value value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasLimit() => $_has(1);
   @$pb.TagNumber(2)
   void clearLimit() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.Int32Value ensureLimit() => $_ensure(1);
+  $2.Int32Value ensureLimit() => $_ensure(1);
 
   /// The group user state to list.
   @$pb.TagNumber(3)
-  $1.Int32Value get state => $_getN(2);
+  $2.Int32Value get state => $_getN(2);
   @$pb.TagNumber(3)
-  set state($1.Int32Value value) => $_setField(3, value);
+  set state($2.Int32Value value) => $_setField(3, value);
   @$pb.TagNumber(3)
   $core.bool hasState() => $_has(2);
   @$pb.TagNumber(3)
   void clearState() => $_clearField(3);
   @$pb.TagNumber(3)
-  $1.Int32Value ensureState() => $_ensure(2);
+  $2.Int32Value ensureState() => $_ensure(2);
 
   /// An optional next page cursor.
   @$pb.TagNumber(4)
@@ -5492,9 +5956,9 @@ class ListGroupUsersRequest extends $pb.GeneratedMessage {
 class ListLeaderboardRecordsAroundOwnerRequest extends $pb.GeneratedMessage {
   factory ListLeaderboardRecordsAroundOwnerRequest({
     $core.String? leaderboardId,
-    $1.UInt32Value? limit,
+    $2.UInt32Value? limit,
     $core.String? ownerId,
-    $1.Int64Value? expiry,
+    $2.Int64Value? expiry,
     $core.String? cursor,
   }) {
     final result = create();
@@ -5521,11 +5985,11 @@ class ListLeaderboardRecordsAroundOwnerRequest extends $pb.GeneratedMessage {
       package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
       createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'leaderboardId')
-    ..aOM<$1.UInt32Value>(2, _omitFieldNames ? '' : 'limit',
-        subBuilder: $1.UInt32Value.create)
+    ..aOM<$2.UInt32Value>(2, _omitFieldNames ? '' : 'limit',
+        subBuilder: $2.UInt32Value.create)
     ..aOS(3, _omitFieldNames ? '' : 'ownerId')
-    ..aOM<$1.Int64Value>(4, _omitFieldNames ? '' : 'expiry',
-        subBuilder: $1.Int64Value.create)
+    ..aOM<$2.Int64Value>(4, _omitFieldNames ? '' : 'expiry',
+        subBuilder: $2.Int64Value.create)
     ..aOS(5, _omitFieldNames ? '' : 'cursor')
     ..hasRequiredFields = false;
 
@@ -5564,15 +6028,15 @@ class ListLeaderboardRecordsAroundOwnerRequest extends $pb.GeneratedMessage {
 
   /// Max number of records to return. Between 1 and 100.
   @$pb.TagNumber(2)
-  $1.UInt32Value get limit => $_getN(1);
+  $2.UInt32Value get limit => $_getN(1);
   @$pb.TagNumber(2)
-  set limit($1.UInt32Value value) => $_setField(2, value);
+  set limit($2.UInt32Value value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasLimit() => $_has(1);
   @$pb.TagNumber(2)
   void clearLimit() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.UInt32Value ensureLimit() => $_ensure(1);
+  $2.UInt32Value ensureLimit() => $_ensure(1);
 
   /// The owner to retrieve records around.
   @$pb.TagNumber(3)
@@ -5586,15 +6050,15 @@ class ListLeaderboardRecordsAroundOwnerRequest extends $pb.GeneratedMessage {
 
   /// Expiry in seconds (since epoch) to begin fetching records from.
   @$pb.TagNumber(4)
-  $1.Int64Value get expiry => $_getN(3);
+  $2.Int64Value get expiry => $_getN(3);
   @$pb.TagNumber(4)
-  set expiry($1.Int64Value value) => $_setField(4, value);
+  set expiry($2.Int64Value value) => $_setField(4, value);
   @$pb.TagNumber(4)
   $core.bool hasExpiry() => $_has(3);
   @$pb.TagNumber(4)
   void clearExpiry() => $_clearField(4);
   @$pb.TagNumber(4)
-  $1.Int64Value ensureExpiry() => $_ensure(3);
+  $2.Int64Value ensureExpiry() => $_ensure(3);
 
   /// A next or previous page cursor.
   @$pb.TagNumber(5)
@@ -5612,9 +6076,9 @@ class ListLeaderboardRecordsRequest extends $pb.GeneratedMessage {
   factory ListLeaderboardRecordsRequest({
     $core.String? leaderboardId,
     $core.Iterable<$core.String>? ownerIds,
-    $1.Int32Value? limit,
+    $2.Int32Value? limit,
     $core.String? cursor,
-    $1.Int64Value? expiry,
+    $2.Int64Value? expiry,
   }) {
     final result = create();
     if (leaderboardId != null) result.leaderboardId = leaderboardId;
@@ -5640,11 +6104,11 @@ class ListLeaderboardRecordsRequest extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'leaderboardId')
     ..pPS(2, _omitFieldNames ? '' : 'ownerIds')
-    ..aOM<$1.Int32Value>(3, _omitFieldNames ? '' : 'limit',
-        subBuilder: $1.Int32Value.create)
+    ..aOM<$2.Int32Value>(3, _omitFieldNames ? '' : 'limit',
+        subBuilder: $2.Int32Value.create)
     ..aOS(4, _omitFieldNames ? '' : 'cursor')
-    ..aOM<$1.Int64Value>(5, _omitFieldNames ? '' : 'expiry',
-        subBuilder: $1.Int64Value.create)
+    ..aOM<$2.Int64Value>(5, _omitFieldNames ? '' : 'expiry',
+        subBuilder: $2.Int64Value.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -5685,15 +6149,15 @@ class ListLeaderboardRecordsRequest extends $pb.GeneratedMessage {
 
   /// Max number of records to return. Between 1 and 100.
   @$pb.TagNumber(3)
-  $1.Int32Value get limit => $_getN(2);
+  $2.Int32Value get limit => $_getN(2);
   @$pb.TagNumber(3)
-  set limit($1.Int32Value value) => $_setField(3, value);
+  set limit($2.Int32Value value) => $_setField(3, value);
   @$pb.TagNumber(3)
   $core.bool hasLimit() => $_has(2);
   @$pb.TagNumber(3)
   void clearLimit() => $_clearField(3);
   @$pb.TagNumber(3)
-  $1.Int32Value ensureLimit() => $_ensure(2);
+  $2.Int32Value ensureLimit() => $_ensure(2);
 
   /// A next or previous page cursor.
   @$pb.TagNumber(4)
@@ -5707,26 +6171,26 @@ class ListLeaderboardRecordsRequest extends $pb.GeneratedMessage {
 
   /// Expiry in seconds (since epoch) to begin fetching records from. Optional. 0 means from current time.
   @$pb.TagNumber(5)
-  $1.Int64Value get expiry => $_getN(4);
+  $2.Int64Value get expiry => $_getN(4);
   @$pb.TagNumber(5)
-  set expiry($1.Int64Value value) => $_setField(5, value);
+  set expiry($2.Int64Value value) => $_setField(5, value);
   @$pb.TagNumber(5)
   $core.bool hasExpiry() => $_has(4);
   @$pb.TagNumber(5)
   void clearExpiry() => $_clearField(5);
   @$pb.TagNumber(5)
-  $1.Int64Value ensureExpiry() => $_ensure(4);
+  $2.Int64Value ensureExpiry() => $_ensure(4);
 }
 
 /// List realtime matches.
 class ListMatchesRequest extends $pb.GeneratedMessage {
   factory ListMatchesRequest({
-    $1.Int32Value? limit,
-    $1.BoolValue? authoritative,
-    $1.StringValue? label,
-    $1.Int32Value? minSize,
-    $1.Int32Value? maxSize,
-    $1.StringValue? query,
+    $2.Int32Value? limit,
+    $2.BoolValue? authoritative,
+    $2.StringValue? label,
+    $2.Int32Value? minSize,
+    $2.Int32Value? maxSize,
+    $2.StringValue? query,
   }) {
     final result = create();
     if (limit != null) result.limit = limit;
@@ -5751,18 +6215,18 @@ class ListMatchesRequest extends $pb.GeneratedMessage {
       _omitMessageNames ? '' : 'ListMatchesRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
       createEmptyInstance: create)
-    ..aOM<$1.Int32Value>(1, _omitFieldNames ? '' : 'limit',
-        subBuilder: $1.Int32Value.create)
-    ..aOM<$1.BoolValue>(2, _omitFieldNames ? '' : 'authoritative',
-        subBuilder: $1.BoolValue.create)
-    ..aOM<$1.StringValue>(3, _omitFieldNames ? '' : 'label',
-        subBuilder: $1.StringValue.create)
-    ..aOM<$1.Int32Value>(4, _omitFieldNames ? '' : 'minSize',
-        subBuilder: $1.Int32Value.create)
-    ..aOM<$1.Int32Value>(5, _omitFieldNames ? '' : 'maxSize',
-        subBuilder: $1.Int32Value.create)
-    ..aOM<$1.StringValue>(6, _omitFieldNames ? '' : 'query',
-        subBuilder: $1.StringValue.create)
+    ..aOM<$2.Int32Value>(1, _omitFieldNames ? '' : 'limit',
+        subBuilder: $2.Int32Value.create)
+    ..aOM<$2.BoolValue>(2, _omitFieldNames ? '' : 'authoritative',
+        subBuilder: $2.BoolValue.create)
+    ..aOM<$2.StringValue>(3, _omitFieldNames ? '' : 'label',
+        subBuilder: $2.StringValue.create)
+    ..aOM<$2.Int32Value>(4, _omitFieldNames ? '' : 'minSize',
+        subBuilder: $2.Int32Value.create)
+    ..aOM<$2.Int32Value>(5, _omitFieldNames ? '' : 'maxSize',
+        subBuilder: $2.Int32Value.create)
+    ..aOM<$2.StringValue>(6, _omitFieldNames ? '' : 'query',
+        subBuilder: $2.StringValue.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -5786,81 +6250,81 @@ class ListMatchesRequest extends $pb.GeneratedMessage {
 
   /// Limit the number of returned matches.
   @$pb.TagNumber(1)
-  $1.Int32Value get limit => $_getN(0);
+  $2.Int32Value get limit => $_getN(0);
   @$pb.TagNumber(1)
-  set limit($1.Int32Value value) => $_setField(1, value);
+  set limit($2.Int32Value value) => $_setField(1, value);
   @$pb.TagNumber(1)
   $core.bool hasLimit() => $_has(0);
   @$pb.TagNumber(1)
   void clearLimit() => $_clearField(1);
   @$pb.TagNumber(1)
-  $1.Int32Value ensureLimit() => $_ensure(0);
+  $2.Int32Value ensureLimit() => $_ensure(0);
 
   /// Authoritative or relayed matches.
   @$pb.TagNumber(2)
-  $1.BoolValue get authoritative => $_getN(1);
+  $2.BoolValue get authoritative => $_getN(1);
   @$pb.TagNumber(2)
-  set authoritative($1.BoolValue value) => $_setField(2, value);
+  set authoritative($2.BoolValue value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasAuthoritative() => $_has(1);
   @$pb.TagNumber(2)
   void clearAuthoritative() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.BoolValue ensureAuthoritative() => $_ensure(1);
+  $2.BoolValue ensureAuthoritative() => $_ensure(1);
 
   /// Label filter.
   @$pb.TagNumber(3)
-  $1.StringValue get label => $_getN(2);
+  $2.StringValue get label => $_getN(2);
   @$pb.TagNumber(3)
-  set label($1.StringValue value) => $_setField(3, value);
+  set label($2.StringValue value) => $_setField(3, value);
   @$pb.TagNumber(3)
   $core.bool hasLabel() => $_has(2);
   @$pb.TagNumber(3)
   void clearLabel() => $_clearField(3);
   @$pb.TagNumber(3)
-  $1.StringValue ensureLabel() => $_ensure(2);
+  $2.StringValue ensureLabel() => $_ensure(2);
 
   /// Minimum user count.
   @$pb.TagNumber(4)
-  $1.Int32Value get minSize => $_getN(3);
+  $2.Int32Value get minSize => $_getN(3);
   @$pb.TagNumber(4)
-  set minSize($1.Int32Value value) => $_setField(4, value);
+  set minSize($2.Int32Value value) => $_setField(4, value);
   @$pb.TagNumber(4)
   $core.bool hasMinSize() => $_has(3);
   @$pb.TagNumber(4)
   void clearMinSize() => $_clearField(4);
   @$pb.TagNumber(4)
-  $1.Int32Value ensureMinSize() => $_ensure(3);
+  $2.Int32Value ensureMinSize() => $_ensure(3);
 
   /// Maximum user count.
   @$pb.TagNumber(5)
-  $1.Int32Value get maxSize => $_getN(4);
+  $2.Int32Value get maxSize => $_getN(4);
   @$pb.TagNumber(5)
-  set maxSize($1.Int32Value value) => $_setField(5, value);
+  set maxSize($2.Int32Value value) => $_setField(5, value);
   @$pb.TagNumber(5)
   $core.bool hasMaxSize() => $_has(4);
   @$pb.TagNumber(5)
   void clearMaxSize() => $_clearField(5);
   @$pb.TagNumber(5)
-  $1.Int32Value ensureMaxSize() => $_ensure(4);
+  $2.Int32Value ensureMaxSize() => $_ensure(4);
 
   /// Arbitrary label query.
   @$pb.TagNumber(6)
-  $1.StringValue get query => $_getN(5);
+  $2.StringValue get query => $_getN(5);
   @$pb.TagNumber(6)
-  set query($1.StringValue value) => $_setField(6, value);
+  set query($2.StringValue value) => $_setField(6, value);
   @$pb.TagNumber(6)
   $core.bool hasQuery() => $_has(5);
   @$pb.TagNumber(6)
   void clearQuery() => $_clearField(6);
   @$pb.TagNumber(6)
-  $1.StringValue ensureQuery() => $_ensure(5);
+  $2.StringValue ensureQuery() => $_ensure(5);
 }
 
 /// Get a list of unexpired notifications.
 class ListNotificationsRequest extends $pb.GeneratedMessage {
   factory ListNotificationsRequest({
-    $1.Int32Value? limit,
+    $2.Int32Value? limit,
     $core.String? cacheableCursor,
   }) {
     final result = create();
@@ -5882,8 +6346,8 @@ class ListNotificationsRequest extends $pb.GeneratedMessage {
       _omitMessageNames ? '' : 'ListNotificationsRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
       createEmptyInstance: create)
-    ..aOM<$1.Int32Value>(1, _omitFieldNames ? '' : 'limit',
-        subBuilder: $1.Int32Value.create)
+    ..aOM<$2.Int32Value>(1, _omitFieldNames ? '' : 'limit',
+        subBuilder: $2.Int32Value.create)
     ..aOS(2, _omitFieldNames ? '' : 'cacheableCursor')
     ..hasRequiredFields = false;
 
@@ -5909,15 +6373,15 @@ class ListNotificationsRequest extends $pb.GeneratedMessage {
 
   /// The number of notifications to get. Between 1 and 100.
   @$pb.TagNumber(1)
-  $1.Int32Value get limit => $_getN(0);
+  $2.Int32Value get limit => $_getN(0);
   @$pb.TagNumber(1)
-  set limit($1.Int32Value value) => $_setField(1, value);
+  set limit($2.Int32Value value) => $_setField(1, value);
   @$pb.TagNumber(1)
   $core.bool hasLimit() => $_has(0);
   @$pb.TagNumber(1)
   void clearLimit() => $_clearField(1);
   @$pb.TagNumber(1)
-  $1.Int32Value ensureLimit() => $_ensure(0);
+  $2.Int32Value ensureLimit() => $_ensure(0);
 
   /// A cursor to page through notifications. May be cached by clients to get from point in time forwards.
   @$pb.TagNumber(2)
@@ -5935,7 +6399,7 @@ class ListStorageObjectsRequest extends $pb.GeneratedMessage {
   factory ListStorageObjectsRequest({
     $core.String? userId,
     $core.String? collection,
-    $1.Int32Value? limit,
+    $2.Int32Value? limit,
     $core.String? cursor,
   }) {
     final result = create();
@@ -5961,8 +6425,8 @@ class ListStorageObjectsRequest extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'userId')
     ..aOS(2, _omitFieldNames ? '' : 'collection')
-    ..aOM<$1.Int32Value>(3, _omitFieldNames ? '' : 'limit',
-        subBuilder: $1.Int32Value.create)
+    ..aOM<$2.Int32Value>(3, _omitFieldNames ? '' : 'limit',
+        subBuilder: $2.Int32Value.create)
     ..aOS(4, _omitFieldNames ? '' : 'cursor')
     ..hasRequiredFields = false;
 
@@ -6008,15 +6472,15 @@ class ListStorageObjectsRequest extends $pb.GeneratedMessage {
 
   /// The number of storage objects to list. Between 1 and 100.
   @$pb.TagNumber(3)
-  $1.Int32Value get limit => $_getN(2);
+  $2.Int32Value get limit => $_getN(2);
   @$pb.TagNumber(3)
-  set limit($1.Int32Value value) => $_setField(3, value);
+  set limit($2.Int32Value value) => $_setField(3, value);
   @$pb.TagNumber(3)
   $core.bool hasLimit() => $_has(2);
   @$pb.TagNumber(3)
   void clearLimit() => $_clearField(3);
   @$pb.TagNumber(3)
-  $1.Int32Value ensureLimit() => $_ensure(2);
+  $2.Int32Value ensureLimit() => $_ensure(2);
 
   /// The cursor to page through results from.
   @$pb.TagNumber(4)
@@ -6032,7 +6496,7 @@ class ListStorageObjectsRequest extends $pb.GeneratedMessage {
 /// List user subscriptions.
 class ListSubscriptionsRequest extends $pb.GeneratedMessage {
   factory ListSubscriptionsRequest({
-    $1.Int32Value? limit,
+    $2.Int32Value? limit,
     $core.String? cursor,
   }) {
     final result = create();
@@ -6054,8 +6518,8 @@ class ListSubscriptionsRequest extends $pb.GeneratedMessage {
       _omitMessageNames ? '' : 'ListSubscriptionsRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
       createEmptyInstance: create)
-    ..aOM<$1.Int32Value>(1, _omitFieldNames ? '' : 'limit',
-        subBuilder: $1.Int32Value.create)
+    ..aOM<$2.Int32Value>(1, _omitFieldNames ? '' : 'limit',
+        subBuilder: $2.Int32Value.create)
     ..aOS(2, _omitFieldNames ? '' : 'cursor')
     ..hasRequiredFields = false;
 
@@ -6081,15 +6545,15 @@ class ListSubscriptionsRequest extends $pb.GeneratedMessage {
 
   /// Max number of results per page
   @$pb.TagNumber(1)
-  $1.Int32Value get limit => $_getN(0);
+  $2.Int32Value get limit => $_getN(0);
   @$pb.TagNumber(1)
-  set limit($1.Int32Value value) => $_setField(1, value);
+  set limit($2.Int32Value value) => $_setField(1, value);
   @$pb.TagNumber(1)
   $core.bool hasLimit() => $_has(0);
   @$pb.TagNumber(1)
   void clearLimit() => $_clearField(1);
   @$pb.TagNumber(1)
-  $1.Int32Value ensureLimit() => $_ensure(0);
+  $2.Int32Value ensureLimit() => $_ensure(0);
 
   /// Cursor to retrieve a page of records from
   @$pb.TagNumber(2)
@@ -6106,9 +6570,9 @@ class ListSubscriptionsRequest extends $pb.GeneratedMessage {
 class ListTournamentRecordsAroundOwnerRequest extends $pb.GeneratedMessage {
   factory ListTournamentRecordsAroundOwnerRequest({
     $core.String? tournamentId,
-    $1.UInt32Value? limit,
+    $2.UInt32Value? limit,
     $core.String? ownerId,
-    $1.Int64Value? expiry,
+    $2.Int64Value? expiry,
     $core.String? cursor,
   }) {
     final result = create();
@@ -6135,11 +6599,11 @@ class ListTournamentRecordsAroundOwnerRequest extends $pb.GeneratedMessage {
       package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
       createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'tournamentId')
-    ..aOM<$1.UInt32Value>(2, _omitFieldNames ? '' : 'limit',
-        subBuilder: $1.UInt32Value.create)
+    ..aOM<$2.UInt32Value>(2, _omitFieldNames ? '' : 'limit',
+        subBuilder: $2.UInt32Value.create)
     ..aOS(3, _omitFieldNames ? '' : 'ownerId')
-    ..aOM<$1.Int64Value>(4, _omitFieldNames ? '' : 'expiry',
-        subBuilder: $1.Int64Value.create)
+    ..aOM<$2.Int64Value>(4, _omitFieldNames ? '' : 'expiry',
+        subBuilder: $2.Int64Value.create)
     ..aOS(5, _omitFieldNames ? '' : 'cursor')
     ..hasRequiredFields = false;
 
@@ -6178,15 +6642,15 @@ class ListTournamentRecordsAroundOwnerRequest extends $pb.GeneratedMessage {
 
   /// Max number of records to return. Between 1 and 100.
   @$pb.TagNumber(2)
-  $1.UInt32Value get limit => $_getN(1);
+  $2.UInt32Value get limit => $_getN(1);
   @$pb.TagNumber(2)
-  set limit($1.UInt32Value value) => $_setField(2, value);
+  set limit($2.UInt32Value value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasLimit() => $_has(1);
   @$pb.TagNumber(2)
   void clearLimit() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.UInt32Value ensureLimit() => $_ensure(1);
+  $2.UInt32Value ensureLimit() => $_ensure(1);
 
   /// The owner to retrieve records around.
   @$pb.TagNumber(3)
@@ -6200,15 +6664,15 @@ class ListTournamentRecordsAroundOwnerRequest extends $pb.GeneratedMessage {
 
   /// Expiry in seconds (since epoch) to begin fetching records from.
   @$pb.TagNumber(4)
-  $1.Int64Value get expiry => $_getN(3);
+  $2.Int64Value get expiry => $_getN(3);
   @$pb.TagNumber(4)
-  set expiry($1.Int64Value value) => $_setField(4, value);
+  set expiry($2.Int64Value value) => $_setField(4, value);
   @$pb.TagNumber(4)
   $core.bool hasExpiry() => $_has(3);
   @$pb.TagNumber(4)
   void clearExpiry() => $_clearField(4);
   @$pb.TagNumber(4)
-  $1.Int64Value ensureExpiry() => $_ensure(3);
+  $2.Int64Value ensureExpiry() => $_ensure(3);
 
   /// A next or previous page cursor.
   @$pb.TagNumber(5)
@@ -6226,9 +6690,9 @@ class ListTournamentRecordsRequest extends $pb.GeneratedMessage {
   factory ListTournamentRecordsRequest({
     $core.String? tournamentId,
     $core.Iterable<$core.String>? ownerIds,
-    $1.Int32Value? limit,
+    $2.Int32Value? limit,
     $core.String? cursor,
-    $1.Int64Value? expiry,
+    $2.Int64Value? expiry,
   }) {
     final result = create();
     if (tournamentId != null) result.tournamentId = tournamentId;
@@ -6254,11 +6718,11 @@ class ListTournamentRecordsRequest extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'tournamentId')
     ..pPS(2, _omitFieldNames ? '' : 'ownerIds')
-    ..aOM<$1.Int32Value>(3, _omitFieldNames ? '' : 'limit',
-        subBuilder: $1.Int32Value.create)
+    ..aOM<$2.Int32Value>(3, _omitFieldNames ? '' : 'limit',
+        subBuilder: $2.Int32Value.create)
     ..aOS(4, _omitFieldNames ? '' : 'cursor')
-    ..aOM<$1.Int64Value>(5, _omitFieldNames ? '' : 'expiry',
-        subBuilder: $1.Int64Value.create)
+    ..aOM<$2.Int64Value>(5, _omitFieldNames ? '' : 'expiry',
+        subBuilder: $2.Int64Value.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -6299,15 +6763,15 @@ class ListTournamentRecordsRequest extends $pb.GeneratedMessage {
 
   /// Max number of records to return. Between 1 and 100.
   @$pb.TagNumber(3)
-  $1.Int32Value get limit => $_getN(2);
+  $2.Int32Value get limit => $_getN(2);
   @$pb.TagNumber(3)
-  set limit($1.Int32Value value) => $_setField(3, value);
+  set limit($2.Int32Value value) => $_setField(3, value);
   @$pb.TagNumber(3)
   $core.bool hasLimit() => $_has(2);
   @$pb.TagNumber(3)
   void clearLimit() => $_clearField(3);
   @$pb.TagNumber(3)
-  $1.Int32Value ensureLimit() => $_ensure(2);
+  $2.Int32Value ensureLimit() => $_ensure(2);
 
   /// A next or previous page cursor.
   @$pb.TagNumber(4)
@@ -6321,25 +6785,25 @@ class ListTournamentRecordsRequest extends $pb.GeneratedMessage {
 
   /// Expiry in seconds (since epoch) to begin fetching records from.
   @$pb.TagNumber(5)
-  $1.Int64Value get expiry => $_getN(4);
+  $2.Int64Value get expiry => $_getN(4);
   @$pb.TagNumber(5)
-  set expiry($1.Int64Value value) => $_setField(5, value);
+  set expiry($2.Int64Value value) => $_setField(5, value);
   @$pb.TagNumber(5)
   $core.bool hasExpiry() => $_has(4);
   @$pb.TagNumber(5)
   void clearExpiry() => $_clearField(5);
   @$pb.TagNumber(5)
-  $1.Int64Value ensureExpiry() => $_ensure(4);
+  $2.Int64Value ensureExpiry() => $_ensure(4);
 }
 
 /// List active/upcoming tournaments based on given filters.
 class ListTournamentsRequest extends $pb.GeneratedMessage {
   factory ListTournamentsRequest({
-    $1.UInt32Value? categoryStart,
-    $1.UInt32Value? categoryEnd,
-    $1.UInt32Value? startTime,
-    $1.UInt32Value? endTime,
-    $1.Int32Value? limit,
+    $2.UInt32Value? categoryStart,
+    $2.UInt32Value? categoryEnd,
+    $2.UInt32Value? startTime,
+    $2.UInt32Value? endTime,
+    $2.Int32Value? limit,
     $core.String? cursor,
   }) {
     final result = create();
@@ -6365,16 +6829,16 @@ class ListTournamentsRequest extends $pb.GeneratedMessage {
       _omitMessageNames ? '' : 'ListTournamentsRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
       createEmptyInstance: create)
-    ..aOM<$1.UInt32Value>(1, _omitFieldNames ? '' : 'categoryStart',
-        subBuilder: $1.UInt32Value.create)
-    ..aOM<$1.UInt32Value>(2, _omitFieldNames ? '' : 'categoryEnd',
-        subBuilder: $1.UInt32Value.create)
-    ..aOM<$1.UInt32Value>(3, _omitFieldNames ? '' : 'startTime',
-        subBuilder: $1.UInt32Value.create)
-    ..aOM<$1.UInt32Value>(4, _omitFieldNames ? '' : 'endTime',
-        subBuilder: $1.UInt32Value.create)
-    ..aOM<$1.Int32Value>(6, _omitFieldNames ? '' : 'limit',
-        subBuilder: $1.Int32Value.create)
+    ..aOM<$2.UInt32Value>(1, _omitFieldNames ? '' : 'categoryStart',
+        subBuilder: $2.UInt32Value.create)
+    ..aOM<$2.UInt32Value>(2, _omitFieldNames ? '' : 'categoryEnd',
+        subBuilder: $2.UInt32Value.create)
+    ..aOM<$2.UInt32Value>(3, _omitFieldNames ? '' : 'startTime',
+        subBuilder: $2.UInt32Value.create)
+    ..aOM<$2.UInt32Value>(4, _omitFieldNames ? '' : 'endTime',
+        subBuilder: $2.UInt32Value.create)
+    ..aOM<$2.Int32Value>(6, _omitFieldNames ? '' : 'limit',
+        subBuilder: $2.Int32Value.create)
     ..aOS(8, _omitFieldNames ? '' : 'cursor')
     ..hasRequiredFields = false;
 
@@ -6400,63 +6864,63 @@ class ListTournamentsRequest extends $pb.GeneratedMessage {
 
   /// The start of the categories to include. Defaults to 0.
   @$pb.TagNumber(1)
-  $1.UInt32Value get categoryStart => $_getN(0);
+  $2.UInt32Value get categoryStart => $_getN(0);
   @$pb.TagNumber(1)
-  set categoryStart($1.UInt32Value value) => $_setField(1, value);
+  set categoryStart($2.UInt32Value value) => $_setField(1, value);
   @$pb.TagNumber(1)
   $core.bool hasCategoryStart() => $_has(0);
   @$pb.TagNumber(1)
   void clearCategoryStart() => $_clearField(1);
   @$pb.TagNumber(1)
-  $1.UInt32Value ensureCategoryStart() => $_ensure(0);
+  $2.UInt32Value ensureCategoryStart() => $_ensure(0);
 
   /// The end of the categories to include. Defaults to 128.
   @$pb.TagNumber(2)
-  $1.UInt32Value get categoryEnd => $_getN(1);
+  $2.UInt32Value get categoryEnd => $_getN(1);
   @$pb.TagNumber(2)
-  set categoryEnd($1.UInt32Value value) => $_setField(2, value);
+  set categoryEnd($2.UInt32Value value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasCategoryEnd() => $_has(1);
   @$pb.TagNumber(2)
   void clearCategoryEnd() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.UInt32Value ensureCategoryEnd() => $_ensure(1);
+  $2.UInt32Value ensureCategoryEnd() => $_ensure(1);
 
   /// The start time for tournaments. Defaults to epoch.
   @$pb.TagNumber(3)
-  $1.UInt32Value get startTime => $_getN(2);
+  $2.UInt32Value get startTime => $_getN(2);
   @$pb.TagNumber(3)
-  set startTime($1.UInt32Value value) => $_setField(3, value);
+  set startTime($2.UInt32Value value) => $_setField(3, value);
   @$pb.TagNumber(3)
   $core.bool hasStartTime() => $_has(2);
   @$pb.TagNumber(3)
   void clearStartTime() => $_clearField(3);
   @$pb.TagNumber(3)
-  $1.UInt32Value ensureStartTime() => $_ensure(2);
+  $2.UInt32Value ensureStartTime() => $_ensure(2);
 
   /// The end time for tournaments. Defaults to +1 year from current Unix time.
   @$pb.TagNumber(4)
-  $1.UInt32Value get endTime => $_getN(3);
+  $2.UInt32Value get endTime => $_getN(3);
   @$pb.TagNumber(4)
-  set endTime($1.UInt32Value value) => $_setField(4, value);
+  set endTime($2.UInt32Value value) => $_setField(4, value);
   @$pb.TagNumber(4)
   $core.bool hasEndTime() => $_has(3);
   @$pb.TagNumber(4)
   void clearEndTime() => $_clearField(4);
   @$pb.TagNumber(4)
-  $1.UInt32Value ensureEndTime() => $_ensure(3);
+  $2.UInt32Value ensureEndTime() => $_ensure(3);
 
   /// Max number of records to return. Between 1 and 100.
   @$pb.TagNumber(6)
-  $1.Int32Value get limit => $_getN(4);
+  $2.Int32Value get limit => $_getN(4);
   @$pb.TagNumber(6)
-  set limit($1.Int32Value value) => $_setField(6, value);
+  set limit($2.Int32Value value) => $_setField(6, value);
   @$pb.TagNumber(6)
   $core.bool hasLimit() => $_has(4);
   @$pb.TagNumber(6)
   void clearLimit() => $_clearField(6);
   @$pb.TagNumber(6)
-  $1.Int32Value ensureLimit() => $_ensure(4);
+  $2.Int32Value ensureLimit() => $_ensure(4);
 
   /// A next page cursor for listings (optional).
   @$pb.TagNumber(8)
@@ -6473,8 +6937,8 @@ class ListTournamentsRequest extends $pb.GeneratedMessage {
 class ListUserGroupsRequest extends $pb.GeneratedMessage {
   factory ListUserGroupsRequest({
     $core.String? userId,
-    $1.Int32Value? limit,
-    $1.Int32Value? state,
+    $2.Int32Value? limit,
+    $2.Int32Value? state,
     $core.String? cursor,
   }) {
     final result = create();
@@ -6499,10 +6963,10 @@ class ListUserGroupsRequest extends $pb.GeneratedMessage {
       package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
       createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'userId')
-    ..aOM<$1.Int32Value>(2, _omitFieldNames ? '' : 'limit',
-        subBuilder: $1.Int32Value.create)
-    ..aOM<$1.Int32Value>(3, _omitFieldNames ? '' : 'state',
-        subBuilder: $1.Int32Value.create)
+    ..aOM<$2.Int32Value>(2, _omitFieldNames ? '' : 'limit',
+        subBuilder: $2.Int32Value.create)
+    ..aOM<$2.Int32Value>(3, _omitFieldNames ? '' : 'state',
+        subBuilder: $2.Int32Value.create)
     ..aOS(4, _omitFieldNames ? '' : 'cursor')
     ..hasRequiredFields = false;
 
@@ -6538,27 +7002,27 @@ class ListUserGroupsRequest extends $pb.GeneratedMessage {
 
   /// Max number of records to return. Between 1 and 100.
   @$pb.TagNumber(2)
-  $1.Int32Value get limit => $_getN(1);
+  $2.Int32Value get limit => $_getN(1);
   @$pb.TagNumber(2)
-  set limit($1.Int32Value value) => $_setField(2, value);
+  set limit($2.Int32Value value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasLimit() => $_has(1);
   @$pb.TagNumber(2)
   void clearLimit() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.Int32Value ensureLimit() => $_ensure(1);
+  $2.Int32Value ensureLimit() => $_ensure(1);
 
   /// The user group state to list.
   @$pb.TagNumber(3)
-  $1.Int32Value get state => $_getN(2);
+  $2.Int32Value get state => $_getN(2);
   @$pb.TagNumber(3)
-  set state($1.Int32Value value) => $_setField(3, value);
+  set state($2.Int32Value value) => $_setField(3, value);
   @$pb.TagNumber(3)
   $core.bool hasState() => $_has(2);
   @$pb.TagNumber(3)
   void clearState() => $_clearField(3);
   @$pb.TagNumber(3)
-  $1.Int32Value ensureState() => $_ensure(2);
+  $2.Int32Value ensureState() => $_ensure(2);
 
   /// An optional next page cursor.
   @$pb.TagNumber(4)
@@ -6576,7 +7040,7 @@ class Match extends $pb.GeneratedMessage {
   factory Match({
     $core.String? matchId,
     $core.bool? authoritative,
-    $1.StringValue? label,
+    $2.StringValue? label,
     $core.int? size,
     $core.int? tickRate,
     $core.String? handlerName,
@@ -6606,8 +7070,8 @@ class Match extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'matchId')
     ..aOB(2, _omitFieldNames ? '' : 'authoritative')
-    ..aOM<$1.StringValue>(3, _omitFieldNames ? '' : 'label',
-        subBuilder: $1.StringValue.create)
+    ..aOM<$2.StringValue>(3, _omitFieldNames ? '' : 'label',
+        subBuilder: $2.StringValue.create)
     ..aI(4, _omitFieldNames ? '' : 'size')
     ..aI(5, _omitFieldNames ? '' : 'tickRate')
     ..aOS(6, _omitFieldNames ? '' : 'handlerName')
@@ -6653,15 +7117,15 @@ class Match extends $pb.GeneratedMessage {
 
   /// Match label, if any.
   @$pb.TagNumber(3)
-  $1.StringValue get label => $_getN(2);
+  $2.StringValue get label => $_getN(2);
   @$pb.TagNumber(3)
-  set label($1.StringValue value) => $_setField(3, value);
+  set label($2.StringValue value) => $_setField(3, value);
   @$pb.TagNumber(3)
   $core.bool hasLabel() => $_has(2);
   @$pb.TagNumber(3)
   void clearLabel() => $_clearField(3);
   @$pb.TagNumber(3)
-  $1.StringValue ensureLabel() => $_ensure(2);
+  $2.StringValue ensureLabel() => $_ensure(2);
 
   /// Current number of users in the match.
   @$pb.TagNumber(4)
@@ -8471,12 +8935,12 @@ class TournamentRecordList extends $pb.GeneratedMessage {
 /// Update a user's account details.
 class UpdateAccountRequest extends $pb.GeneratedMessage {
   factory UpdateAccountRequest({
-    $1.StringValue? username,
-    $1.StringValue? displayName,
-    $1.StringValue? avatarUrl,
-    $1.StringValue? langTag,
-    $1.StringValue? location,
-    $1.StringValue? timezone,
+    $2.StringValue? username,
+    $2.StringValue? displayName,
+    $2.StringValue? avatarUrl,
+    $2.StringValue? langTag,
+    $2.StringValue? location,
+    $2.StringValue? timezone,
   }) {
     final result = create();
     if (username != null) result.username = username;
@@ -8501,18 +8965,18 @@ class UpdateAccountRequest extends $pb.GeneratedMessage {
       _omitMessageNames ? '' : 'UpdateAccountRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
       createEmptyInstance: create)
-    ..aOM<$1.StringValue>(1, _omitFieldNames ? '' : 'username',
-        subBuilder: $1.StringValue.create)
-    ..aOM<$1.StringValue>(2, _omitFieldNames ? '' : 'displayName',
-        subBuilder: $1.StringValue.create)
-    ..aOM<$1.StringValue>(3, _omitFieldNames ? '' : 'avatarUrl',
-        subBuilder: $1.StringValue.create)
-    ..aOM<$1.StringValue>(4, _omitFieldNames ? '' : 'langTag',
-        subBuilder: $1.StringValue.create)
-    ..aOM<$1.StringValue>(5, _omitFieldNames ? '' : 'location',
-        subBuilder: $1.StringValue.create)
-    ..aOM<$1.StringValue>(6, _omitFieldNames ? '' : 'timezone',
-        subBuilder: $1.StringValue.create)
+    ..aOM<$2.StringValue>(1, _omitFieldNames ? '' : 'username',
+        subBuilder: $2.StringValue.create)
+    ..aOM<$2.StringValue>(2, _omitFieldNames ? '' : 'displayName',
+        subBuilder: $2.StringValue.create)
+    ..aOM<$2.StringValue>(3, _omitFieldNames ? '' : 'avatarUrl',
+        subBuilder: $2.StringValue.create)
+    ..aOM<$2.StringValue>(4, _omitFieldNames ? '' : 'langTag',
+        subBuilder: $2.StringValue.create)
+    ..aOM<$2.StringValue>(5, _omitFieldNames ? '' : 'location',
+        subBuilder: $2.StringValue.create)
+    ..aOM<$2.StringValue>(6, _omitFieldNames ? '' : 'timezone',
+        subBuilder: $2.StringValue.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -8536,86 +9000,86 @@ class UpdateAccountRequest extends $pb.GeneratedMessage {
 
   /// The username of the user's account.
   @$pb.TagNumber(1)
-  $1.StringValue get username => $_getN(0);
+  $2.StringValue get username => $_getN(0);
   @$pb.TagNumber(1)
-  set username($1.StringValue value) => $_setField(1, value);
+  set username($2.StringValue value) => $_setField(1, value);
   @$pb.TagNumber(1)
   $core.bool hasUsername() => $_has(0);
   @$pb.TagNumber(1)
   void clearUsername() => $_clearField(1);
   @$pb.TagNumber(1)
-  $1.StringValue ensureUsername() => $_ensure(0);
+  $2.StringValue ensureUsername() => $_ensure(0);
 
   /// The display name of the user.
   @$pb.TagNumber(2)
-  $1.StringValue get displayName => $_getN(1);
+  $2.StringValue get displayName => $_getN(1);
   @$pb.TagNumber(2)
-  set displayName($1.StringValue value) => $_setField(2, value);
+  set displayName($2.StringValue value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasDisplayName() => $_has(1);
   @$pb.TagNumber(2)
   void clearDisplayName() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.StringValue ensureDisplayName() => $_ensure(1);
+  $2.StringValue ensureDisplayName() => $_ensure(1);
 
   /// A URL for an avatar image.
   @$pb.TagNumber(3)
-  $1.StringValue get avatarUrl => $_getN(2);
+  $2.StringValue get avatarUrl => $_getN(2);
   @$pb.TagNumber(3)
-  set avatarUrl($1.StringValue value) => $_setField(3, value);
+  set avatarUrl($2.StringValue value) => $_setField(3, value);
   @$pb.TagNumber(3)
   $core.bool hasAvatarUrl() => $_has(2);
   @$pb.TagNumber(3)
   void clearAvatarUrl() => $_clearField(3);
   @$pb.TagNumber(3)
-  $1.StringValue ensureAvatarUrl() => $_ensure(2);
+  $2.StringValue ensureAvatarUrl() => $_ensure(2);
 
   /// The language expected to be a tag which follows the BCP-47 spec.
   @$pb.TagNumber(4)
-  $1.StringValue get langTag => $_getN(3);
+  $2.StringValue get langTag => $_getN(3);
   @$pb.TagNumber(4)
-  set langTag($1.StringValue value) => $_setField(4, value);
+  set langTag($2.StringValue value) => $_setField(4, value);
   @$pb.TagNumber(4)
   $core.bool hasLangTag() => $_has(3);
   @$pb.TagNumber(4)
   void clearLangTag() => $_clearField(4);
   @$pb.TagNumber(4)
-  $1.StringValue ensureLangTag() => $_ensure(3);
+  $2.StringValue ensureLangTag() => $_ensure(3);
 
   /// The location set by the user.
   @$pb.TagNumber(5)
-  $1.StringValue get location => $_getN(4);
+  $2.StringValue get location => $_getN(4);
   @$pb.TagNumber(5)
-  set location($1.StringValue value) => $_setField(5, value);
+  set location($2.StringValue value) => $_setField(5, value);
   @$pb.TagNumber(5)
   $core.bool hasLocation() => $_has(4);
   @$pb.TagNumber(5)
   void clearLocation() => $_clearField(5);
   @$pb.TagNumber(5)
-  $1.StringValue ensureLocation() => $_ensure(4);
+  $2.StringValue ensureLocation() => $_ensure(4);
 
   /// The timezone set by the user.
   @$pb.TagNumber(6)
-  $1.StringValue get timezone => $_getN(5);
+  $2.StringValue get timezone => $_getN(5);
   @$pb.TagNumber(6)
-  set timezone($1.StringValue value) => $_setField(6, value);
+  set timezone($2.StringValue value) => $_setField(6, value);
   @$pb.TagNumber(6)
   $core.bool hasTimezone() => $_has(5);
   @$pb.TagNumber(6)
   void clearTimezone() => $_clearField(6);
   @$pb.TagNumber(6)
-  $1.StringValue ensureTimezone() => $_ensure(5);
+  $2.StringValue ensureTimezone() => $_ensure(5);
 }
 
 /// Update fields in a given group.
 class UpdateGroupRequest extends $pb.GeneratedMessage {
   factory UpdateGroupRequest({
     $core.String? groupId,
-    $1.StringValue? name,
-    $1.StringValue? description,
-    $1.StringValue? langTag,
-    $1.StringValue? avatarUrl,
-    $1.BoolValue? open,
+    $2.StringValue? name,
+    $2.StringValue? description,
+    $2.StringValue? langTag,
+    $2.StringValue? avatarUrl,
+    $2.BoolValue? open,
   }) {
     final result = create();
     if (groupId != null) result.groupId = groupId;
@@ -8641,16 +9105,16 @@ class UpdateGroupRequest extends $pb.GeneratedMessage {
       package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
       createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'groupId')
-    ..aOM<$1.StringValue>(2, _omitFieldNames ? '' : 'name',
-        subBuilder: $1.StringValue.create)
-    ..aOM<$1.StringValue>(3, _omitFieldNames ? '' : 'description',
-        subBuilder: $1.StringValue.create)
-    ..aOM<$1.StringValue>(4, _omitFieldNames ? '' : 'langTag',
-        subBuilder: $1.StringValue.create)
-    ..aOM<$1.StringValue>(5, _omitFieldNames ? '' : 'avatarUrl',
-        subBuilder: $1.StringValue.create)
-    ..aOM<$1.BoolValue>(6, _omitFieldNames ? '' : 'open',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.StringValue>(2, _omitFieldNames ? '' : 'name',
+        subBuilder: $2.StringValue.create)
+    ..aOM<$2.StringValue>(3, _omitFieldNames ? '' : 'description',
+        subBuilder: $2.StringValue.create)
+    ..aOM<$2.StringValue>(4, _omitFieldNames ? '' : 'langTag',
+        subBuilder: $2.StringValue.create)
+    ..aOM<$2.StringValue>(5, _omitFieldNames ? '' : 'avatarUrl',
+        subBuilder: $2.StringValue.create)
+    ..aOM<$2.BoolValue>(6, _omitFieldNames ? '' : 'open',
+        subBuilder: $2.BoolValue.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -8684,63 +9148,63 @@ class UpdateGroupRequest extends $pb.GeneratedMessage {
 
   /// Name.
   @$pb.TagNumber(2)
-  $1.StringValue get name => $_getN(1);
+  $2.StringValue get name => $_getN(1);
   @$pb.TagNumber(2)
-  set name($1.StringValue value) => $_setField(2, value);
+  set name($2.StringValue value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasName() => $_has(1);
   @$pb.TagNumber(2)
   void clearName() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.StringValue ensureName() => $_ensure(1);
+  $2.StringValue ensureName() => $_ensure(1);
 
   /// Description string.
   @$pb.TagNumber(3)
-  $1.StringValue get description => $_getN(2);
+  $2.StringValue get description => $_getN(2);
   @$pb.TagNumber(3)
-  set description($1.StringValue value) => $_setField(3, value);
+  set description($2.StringValue value) => $_setField(3, value);
   @$pb.TagNumber(3)
   $core.bool hasDescription() => $_has(2);
   @$pb.TagNumber(3)
   void clearDescription() => $_clearField(3);
   @$pb.TagNumber(3)
-  $1.StringValue ensureDescription() => $_ensure(2);
+  $2.StringValue ensureDescription() => $_ensure(2);
 
   /// Lang tag.
   @$pb.TagNumber(4)
-  $1.StringValue get langTag => $_getN(3);
+  $2.StringValue get langTag => $_getN(3);
   @$pb.TagNumber(4)
-  set langTag($1.StringValue value) => $_setField(4, value);
+  set langTag($2.StringValue value) => $_setField(4, value);
   @$pb.TagNumber(4)
   $core.bool hasLangTag() => $_has(3);
   @$pb.TagNumber(4)
   void clearLangTag() => $_clearField(4);
   @$pb.TagNumber(4)
-  $1.StringValue ensureLangTag() => $_ensure(3);
+  $2.StringValue ensureLangTag() => $_ensure(3);
 
   /// Avatar URL.
   @$pb.TagNumber(5)
-  $1.StringValue get avatarUrl => $_getN(4);
+  $2.StringValue get avatarUrl => $_getN(4);
   @$pb.TagNumber(5)
-  set avatarUrl($1.StringValue value) => $_setField(5, value);
+  set avatarUrl($2.StringValue value) => $_setField(5, value);
   @$pb.TagNumber(5)
   $core.bool hasAvatarUrl() => $_has(4);
   @$pb.TagNumber(5)
   void clearAvatarUrl() => $_clearField(5);
   @$pb.TagNumber(5)
-  $1.StringValue ensureAvatarUrl() => $_ensure(4);
+  $2.StringValue ensureAvatarUrl() => $_ensure(4);
 
   /// Open is true if anyone should be allowed to join, or false if joins must be approved by a group admin.
   @$pb.TagNumber(6)
-  $1.BoolValue get open => $_getN(5);
+  $2.BoolValue get open => $_getN(5);
   @$pb.TagNumber(6)
-  set open($1.BoolValue value) => $_setField(6, value);
+  set open($2.BoolValue value) => $_setField(6, value);
   @$pb.TagNumber(6)
   $core.bool hasOpen() => $_has(5);
   @$pb.TagNumber(6)
   void clearOpen() => $_clearField(6);
   @$pb.TagNumber(6)
-  $1.BoolValue ensureOpen() => $_ensure(5);
+  $2.BoolValue ensureOpen() => $_ensure(5);
 }
 
 /// A user in the server.
@@ -9030,7 +9494,7 @@ class User extends $pb.GeneratedMessage {
 class UserGroupList_UserGroup extends $pb.GeneratedMessage {
   factory UserGroupList_UserGroup({
     Group? group,
-    $1.Int32Value? state,
+    $2.Int32Value? state,
   }) {
     final result = create();
     if (group != null) result.group = group;
@@ -9052,8 +9516,8 @@ class UserGroupList_UserGroup extends $pb.GeneratedMessage {
       package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
       createEmptyInstance: create)
     ..aOM<Group>(1, _omitFieldNames ? '' : 'group', subBuilder: Group.create)
-    ..aOM<$1.Int32Value>(2, _omitFieldNames ? '' : 'state',
-        subBuilder: $1.Int32Value.create)
+    ..aOM<$2.Int32Value>(2, _omitFieldNames ? '' : 'state',
+        subBuilder: $2.Int32Value.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -9090,15 +9554,15 @@ class UserGroupList_UserGroup extends $pb.GeneratedMessage {
 
   /// The user's relationship to the group.
   @$pb.TagNumber(2)
-  $1.Int32Value get state => $_getN(1);
+  $2.Int32Value get state => $_getN(1);
   @$pb.TagNumber(2)
-  set state($1.Int32Value value) => $_setField(2, value);
+  set state($2.Int32Value value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasState() => $_has(1);
   @$pb.TagNumber(2)
   void clearState() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.Int32Value ensureState() => $_ensure(1);
+  $2.Int32Value ensureState() => $_ensure(1);
 }
 
 /// A list of groups belonging to a user, along with the user's role in each group.
@@ -9218,7 +9682,7 @@ class Users extends $pb.GeneratedMessage {
 class ValidatePurchaseAppleRequest extends $pb.GeneratedMessage {
   factory ValidatePurchaseAppleRequest({
     $core.String? receipt,
-    $1.BoolValue? persist,
+    $2.BoolValue? persist,
   }) {
     final result = create();
     if (receipt != null) result.receipt = receipt;
@@ -9240,8 +9704,8 @@ class ValidatePurchaseAppleRequest extends $pb.GeneratedMessage {
       package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
       createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'receipt')
-    ..aOM<$1.BoolValue>(2, _omitFieldNames ? '' : 'persist',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.BoolValue>(2, _omitFieldNames ? '' : 'persist',
+        subBuilder: $2.BoolValue.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -9278,22 +9742,22 @@ class ValidatePurchaseAppleRequest extends $pb.GeneratedMessage {
 
   /// Persist the purchase
   @$pb.TagNumber(2)
-  $1.BoolValue get persist => $_getN(1);
+  $2.BoolValue get persist => $_getN(1);
   @$pb.TagNumber(2)
-  set persist($1.BoolValue value) => $_setField(2, value);
+  set persist($2.BoolValue value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasPersist() => $_has(1);
   @$pb.TagNumber(2)
   void clearPersist() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.BoolValue ensurePersist() => $_ensure(1);
+  $2.BoolValue ensurePersist() => $_ensure(1);
 }
 
 /// Apple Subscription validation request
 class ValidateSubscriptionAppleRequest extends $pb.GeneratedMessage {
   factory ValidateSubscriptionAppleRequest({
     $core.String? receipt,
-    $1.BoolValue? persist,
+    $2.BoolValue? persist,
   }) {
     final result = create();
     if (receipt != null) result.receipt = receipt;
@@ -9316,8 +9780,8 @@ class ValidateSubscriptionAppleRequest extends $pb.GeneratedMessage {
       package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
       createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'receipt')
-    ..aOM<$1.BoolValue>(2, _omitFieldNames ? '' : 'persist',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.BoolValue>(2, _omitFieldNames ? '' : 'persist',
+        subBuilder: $2.BoolValue.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -9355,22 +9819,22 @@ class ValidateSubscriptionAppleRequest extends $pb.GeneratedMessage {
 
   /// Persist the subscription.
   @$pb.TagNumber(2)
-  $1.BoolValue get persist => $_getN(1);
+  $2.BoolValue get persist => $_getN(1);
   @$pb.TagNumber(2)
-  set persist($1.BoolValue value) => $_setField(2, value);
+  set persist($2.BoolValue value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasPersist() => $_has(1);
   @$pb.TagNumber(2)
   void clearPersist() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.BoolValue ensurePersist() => $_ensure(1);
+  $2.BoolValue ensurePersist() => $_ensure(1);
 }
 
 /// Google IAP Purchase validation request
 class ValidatePurchaseGoogleRequest extends $pb.GeneratedMessage {
   factory ValidatePurchaseGoogleRequest({
     $core.String? purchase,
-    $1.BoolValue? persist,
+    $2.BoolValue? persist,
   }) {
     final result = create();
     if (purchase != null) result.purchase = purchase;
@@ -9392,8 +9856,8 @@ class ValidatePurchaseGoogleRequest extends $pb.GeneratedMessage {
       package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
       createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'purchase')
-    ..aOM<$1.BoolValue>(2, _omitFieldNames ? '' : 'persist',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.BoolValue>(2, _omitFieldNames ? '' : 'persist',
+        subBuilder: $2.BoolValue.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -9430,22 +9894,22 @@ class ValidatePurchaseGoogleRequest extends $pb.GeneratedMessage {
 
   /// Persist the purchase
   @$pb.TagNumber(2)
-  $1.BoolValue get persist => $_getN(1);
+  $2.BoolValue get persist => $_getN(1);
   @$pb.TagNumber(2)
-  set persist($1.BoolValue value) => $_setField(2, value);
+  set persist($2.BoolValue value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasPersist() => $_has(1);
   @$pb.TagNumber(2)
   void clearPersist() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.BoolValue ensurePersist() => $_ensure(1);
+  $2.BoolValue ensurePersist() => $_ensure(1);
 }
 
 /// Google Subscription validation request
 class ValidateSubscriptionGoogleRequest extends $pb.GeneratedMessage {
   factory ValidateSubscriptionGoogleRequest({
     $core.String? receipt,
-    $1.BoolValue? persist,
+    $2.BoolValue? persist,
   }) {
     final result = create();
     if (receipt != null) result.receipt = receipt;
@@ -9468,8 +9932,8 @@ class ValidateSubscriptionGoogleRequest extends $pb.GeneratedMessage {
       package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
       createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'receipt')
-    ..aOM<$1.BoolValue>(2, _omitFieldNames ? '' : 'persist',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.BoolValue>(2, _omitFieldNames ? '' : 'persist',
+        subBuilder: $2.BoolValue.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -9507,15 +9971,15 @@ class ValidateSubscriptionGoogleRequest extends $pb.GeneratedMessage {
 
   /// Persist the subscription.
   @$pb.TagNumber(2)
-  $1.BoolValue get persist => $_getN(1);
+  $2.BoolValue get persist => $_getN(1);
   @$pb.TagNumber(2)
-  set persist($1.BoolValue value) => $_setField(2, value);
+  set persist($2.BoolValue value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasPersist() => $_has(1);
   @$pb.TagNumber(2)
   void clearPersist() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.BoolValue ensurePersist() => $_ensure(1);
+  $2.BoolValue ensurePersist() => $_ensure(1);
 }
 
 /// Huawei IAP Purchase validation request
@@ -9523,7 +9987,7 @@ class ValidatePurchaseHuaweiRequest extends $pb.GeneratedMessage {
   factory ValidatePurchaseHuaweiRequest({
     $core.String? purchase,
     $core.String? signature,
-    $1.BoolValue? persist,
+    $2.BoolValue? persist,
   }) {
     final result = create();
     if (purchase != null) result.purchase = purchase;
@@ -9547,8 +10011,8 @@ class ValidatePurchaseHuaweiRequest extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'purchase')
     ..aOS(2, _omitFieldNames ? '' : 'signature')
-    ..aOM<$1.BoolValue>(3, _omitFieldNames ? '' : 'persist',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.BoolValue>(3, _omitFieldNames ? '' : 'persist',
+        subBuilder: $2.BoolValue.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -9595,22 +10059,22 @@ class ValidatePurchaseHuaweiRequest extends $pb.GeneratedMessage {
 
   /// Persist the purchase
   @$pb.TagNumber(3)
-  $1.BoolValue get persist => $_getN(2);
+  $2.BoolValue get persist => $_getN(2);
   @$pb.TagNumber(3)
-  set persist($1.BoolValue value) => $_setField(3, value);
+  set persist($2.BoolValue value) => $_setField(3, value);
   @$pb.TagNumber(3)
   $core.bool hasPersist() => $_has(2);
   @$pb.TagNumber(3)
   void clearPersist() => $_clearField(3);
   @$pb.TagNumber(3)
-  $1.BoolValue ensurePersist() => $_ensure(2);
+  $2.BoolValue ensurePersist() => $_ensure(2);
 }
 
 /// Facebook Instant IAP Purchase validation request
 class ValidatePurchaseFacebookInstantRequest extends $pb.GeneratedMessage {
   factory ValidatePurchaseFacebookInstantRequest({
     $core.String? signedRequest,
-    $1.BoolValue? persist,
+    $2.BoolValue? persist,
   }) {
     final result = create();
     if (signedRequest != null) result.signedRequest = signedRequest;
@@ -9633,8 +10097,8 @@ class ValidatePurchaseFacebookInstantRequest extends $pb.GeneratedMessage {
       package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
       createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'signedRequest')
-    ..aOM<$1.BoolValue>(2, _omitFieldNames ? '' : 'persist',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.BoolValue>(2, _omitFieldNames ? '' : 'persist',
+        subBuilder: $2.BoolValue.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -9672,22 +10136,22 @@ class ValidatePurchaseFacebookInstantRequest extends $pb.GeneratedMessage {
 
   /// Persist the purchase
   @$pb.TagNumber(2)
-  $1.BoolValue get persist => $_getN(1);
+  $2.BoolValue get persist => $_getN(1);
   @$pb.TagNumber(2)
-  set persist($1.BoolValue value) => $_setField(2, value);
+  set persist($2.BoolValue value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasPersist() => $_has(1);
   @$pb.TagNumber(2)
   void clearPersist() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.BoolValue ensurePersist() => $_ensure(1);
+  $2.BoolValue ensurePersist() => $_ensure(1);
 }
 
 /// Samsung IAP Purchase validation request.
 class ValidatePurchaseSamsungRequest extends $pb.GeneratedMessage {
   factory ValidatePurchaseSamsungRequest({
     $core.String? purchaseId,
-    $1.BoolValue? persist,
+    $2.BoolValue? persist,
   }) {
     final result = create();
     if (purchaseId != null) result.purchaseId = purchaseId;
@@ -9709,8 +10173,8 @@ class ValidatePurchaseSamsungRequest extends $pb.GeneratedMessage {
       package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
       createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'purchaseId')
-    ..aOM<$1.BoolValue>(2, _omitFieldNames ? '' : 'persist',
-        subBuilder: $1.BoolValue.create)
+    ..aOM<$2.BoolValue>(2, _omitFieldNames ? '' : 'persist',
+        subBuilder: $2.BoolValue.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -9747,15 +10211,196 @@ class ValidatePurchaseSamsungRequest extends $pb.GeneratedMessage {
 
   /// Persist the purchase so that seenBefore can be computed to protect against replay attacks.
   @$pb.TagNumber(2)
-  $1.BoolValue get persist => $_getN(1);
+  $2.BoolValue get persist => $_getN(1);
   @$pb.TagNumber(2)
-  set persist($1.BoolValue value) => $_setField(2, value);
+  set persist($2.BoolValue value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasPersist() => $_has(1);
   @$pb.TagNumber(2)
   void clearPersist() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.BoolValue ensurePersist() => $_ensure(1);
+  $2.BoolValue ensurePersist() => $_ensure(1);
+}
+
+/// Validate a purchase with a runtime-registered IAP provider.
+class ValidateIAPPurchaseRequest extends $pb.GeneratedMessage {
+  factory ValidateIAPPurchaseRequest({
+    $core.String? provider,
+    $1.Struct? payload,
+    $2.BoolValue? persist,
+  }) {
+    final result = create();
+    if (provider != null) result.provider = provider;
+    if (payload != null) result.payload = payload;
+    if (persist != null) result.persist = persist;
+    return result;
+  }
+
+  ValidateIAPPurchaseRequest._();
+
+  factory ValidateIAPPurchaseRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory ValidateIAPPurchaseRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ValidateIAPPurchaseRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'provider')
+    ..aOM<$1.Struct>(2, _omitFieldNames ? '' : 'payload',
+        subBuilder: $1.Struct.create)
+    ..aOM<$2.BoolValue>(3, _omitFieldNames ? '' : 'persist',
+        subBuilder: $2.BoolValue.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ValidateIAPPurchaseRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ValidateIAPPurchaseRequest copyWith(
+          void Function(ValidateIAPPurchaseRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as ValidateIAPPurchaseRequest))
+          as ValidateIAPPurchaseRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ValidateIAPPurchaseRequest create() => ValidateIAPPurchaseRequest._();
+  @$core.override
+  ValidateIAPPurchaseRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static ValidateIAPPurchaseRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ValidateIAPPurchaseRequest>(create);
+  static ValidateIAPPurchaseRequest? _defaultInstance;
+
+  /// The name the provider was registered under during runtime initialization.
+  @$pb.TagNumber(1)
+  $core.String get provider => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set provider($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasProvider() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearProvider() => $_clearField(1);
+
+  /// Opaque JSON passed through to the registered provider.
+  @$pb.TagNumber(2)
+  $1.Struct get payload => $_getN(1);
+  @$pb.TagNumber(2)
+  set payload($1.Struct value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasPayload() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPayload() => $_clearField(2);
+  @$pb.TagNumber(2)
+  $1.Struct ensurePayload() => $_ensure(1);
+
+  /// Persist the purchase so that seenBefore can be computed to protect against replay attacks.
+  @$pb.TagNumber(3)
+  $2.BoolValue get persist => $_getN(2);
+  @$pb.TagNumber(3)
+  set persist($2.BoolValue value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasPersist() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearPersist() => $_clearField(3);
+  @$pb.TagNumber(3)
+  $2.BoolValue ensurePersist() => $_ensure(2);
+}
+
+/// Validate a subscription with a runtime-registered IAP provider.
+class ValidateIAPSubscriptionRequest extends $pb.GeneratedMessage {
+  factory ValidateIAPSubscriptionRequest({
+    $core.String? provider,
+    $1.Struct? payload,
+    $2.BoolValue? persist,
+  }) {
+    final result = create();
+    if (provider != null) result.provider = provider;
+    if (payload != null) result.payload = payload;
+    if (persist != null) result.persist = persist;
+    return result;
+  }
+
+  ValidateIAPSubscriptionRequest._();
+
+  factory ValidateIAPSubscriptionRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory ValidateIAPSubscriptionRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ValidateIAPSubscriptionRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'provider')
+    ..aOM<$1.Struct>(2, _omitFieldNames ? '' : 'payload',
+        subBuilder: $1.Struct.create)
+    ..aOM<$2.BoolValue>(3, _omitFieldNames ? '' : 'persist',
+        subBuilder: $2.BoolValue.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ValidateIAPSubscriptionRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ValidateIAPSubscriptionRequest copyWith(
+          void Function(ValidateIAPSubscriptionRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as ValidateIAPSubscriptionRequest))
+          as ValidateIAPSubscriptionRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ValidateIAPSubscriptionRequest create() =>
+      ValidateIAPSubscriptionRequest._();
+  @$core.override
+  ValidateIAPSubscriptionRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static ValidateIAPSubscriptionRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ValidateIAPSubscriptionRequest>(create);
+  static ValidateIAPSubscriptionRequest? _defaultInstance;
+
+  /// The name the provider was registered under during runtime initialization.
+  @$pb.TagNumber(1)
+  $core.String get provider => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set provider($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasProvider() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearProvider() => $_clearField(1);
+
+  /// Opaque JSON passed through to the registered provider.
+  @$pb.TagNumber(2)
+  $1.Struct get payload => $_getN(1);
+  @$pb.TagNumber(2)
+  set payload($1.Struct value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasPayload() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPayload() => $_clearField(2);
+  @$pb.TagNumber(2)
+  $1.Struct ensurePayload() => $_ensure(1);
+
+  /// Persist the subscription.
+  @$pb.TagNumber(3)
+  $2.BoolValue get persist => $_getN(2);
+  @$pb.TagNumber(3)
+  set persist($2.BoolValue value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasPersist() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearPersist() => $_clearField(3);
+  @$pb.TagNumber(3)
+  $2.BoolValue ensurePersist() => $_ensure(2);
 }
 
 /// Validated Purchase stored by Nakama.
@@ -9772,6 +10417,7 @@ class ValidatedPurchase extends $pb.GeneratedMessage {
     $core.String? providerResponse,
     StoreEnvironment? environment,
     $core.bool? seenBefore,
+    $core.String? provider,
   }) {
     final result = create();
     if (userId != null) result.userId = userId;
@@ -9785,6 +10431,7 @@ class ValidatedPurchase extends $pb.GeneratedMessage {
     if (providerResponse != null) result.providerResponse = providerResponse;
     if (environment != null) result.environment = environment;
     if (seenBefore != null) result.seenBefore = seenBefore;
+    if (provider != null) result.provider = provider;
     return result;
   }
 
@@ -9818,6 +10465,7 @@ class ValidatedPurchase extends $pb.GeneratedMessage {
     ..aE<StoreEnvironment>(10, _omitFieldNames ? '' : 'environment',
         enumValues: StoreEnvironment.values)
     ..aOB(11, _omitFieldNames ? '' : 'seenBefore')
+    ..aOS(12, _omitFieldNames ? '' : 'provider')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -9956,6 +10604,16 @@ class ValidatedPurchase extends $pb.GeneratedMessage {
   $core.bool hasSeenBefore() => $_has(10);
   @$pb.TagNumber(11)
   void clearSeenBefore() => $_clearField(11);
+
+  /// Name of the IAP provider that validated the purchase, empty for a built-in store. For IAP providers, store holds the provider's code.
+  @$pb.TagNumber(12)
+  $core.String get provider => $_getSZ(11);
+  @$pb.TagNumber(12)
+  set provider($core.String value) => $_setString(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasProvider() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearProvider() => $_clearField(12);
 }
 
 /// Validate IAP response.
@@ -10075,6 +10733,114 @@ class ValidateSubscriptionResponse extends $pb.GeneratedMessage {
   ValidatedSubscription ensureValidatedSubscription() => $_ensure(0);
 }
 
+/// Purchases validated by a runtime-registered IAP provider.
+class ValidateIAPPurchaseResponse extends $pb.GeneratedMessage {
+  factory ValidateIAPPurchaseResponse({
+    $core.Iterable<ValidatedPurchase>? purchase,
+  }) {
+    final result = create();
+    if (purchase != null) result.purchase.addAll(purchase);
+    return result;
+  }
+
+  ValidateIAPPurchaseResponse._();
+
+  factory ValidateIAPPurchaseResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory ValidateIAPPurchaseResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ValidateIAPPurchaseResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
+      createEmptyInstance: create)
+    ..pPM<ValidatedPurchase>(1, _omitFieldNames ? '' : 'purchase',
+        subBuilder: ValidatedPurchase.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ValidateIAPPurchaseResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ValidateIAPPurchaseResponse copyWith(
+          void Function(ValidateIAPPurchaseResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as ValidateIAPPurchaseResponse))
+          as ValidateIAPPurchaseResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ValidateIAPPurchaseResponse create() =>
+      ValidateIAPPurchaseResponse._();
+  @$core.override
+  ValidateIAPPurchaseResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static ValidateIAPPurchaseResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ValidateIAPPurchaseResponse>(create);
+  static ValidateIAPPurchaseResponse? _defaultInstance;
+
+  /// Validated purchases.
+  @$pb.TagNumber(1)
+  $pb.PbList<ValidatedPurchase> get purchase => $_getList(0);
+}
+
+/// Subscription validated by a runtime-registered IAP provider.
+class ValidateIAPSubscriptionResponse extends $pb.GeneratedMessage {
+  factory ValidateIAPSubscriptionResponse({
+    $core.Iterable<ValidatedSubscription>? subscription,
+  }) {
+    final result = create();
+    if (subscription != null) result.subscription.addAll(subscription);
+    return result;
+  }
+
+  ValidateIAPSubscriptionResponse._();
+
+  factory ValidateIAPSubscriptionResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory ValidateIAPSubscriptionResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ValidateIAPSubscriptionResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
+      createEmptyInstance: create)
+    ..pPM<ValidatedSubscription>(1, _omitFieldNames ? '' : 'subscription',
+        subBuilder: ValidatedSubscription.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ValidateIAPSubscriptionResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ValidateIAPSubscriptionResponse copyWith(
+          void Function(ValidateIAPSubscriptionResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as ValidateIAPSubscriptionResponse))
+          as ValidateIAPSubscriptionResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ValidateIAPSubscriptionResponse create() =>
+      ValidateIAPSubscriptionResponse._();
+  @$core.override
+  ValidateIAPSubscriptionResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static ValidateIAPSubscriptionResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ValidateIAPSubscriptionResponse>(
+          create);
+  static ValidateIAPSubscriptionResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<ValidatedSubscription> get subscription => $_getList(0);
+}
+
 class ValidatedSubscription extends $pb.GeneratedMessage {
   factory ValidatedSubscription({
     $core.String? userId,
@@ -10090,6 +10856,7 @@ class ValidatedSubscription extends $pb.GeneratedMessage {
     $core.String? providerResponse,
     $core.String? providerNotification,
     $core.bool? active,
+    $core.String? provider,
   }) {
     final result = create();
     if (userId != null) result.userId = userId;
@@ -10107,6 +10874,7 @@ class ValidatedSubscription extends $pb.GeneratedMessage {
     if (providerNotification != null)
       result.providerNotification = providerNotification;
     if (active != null) result.active = active;
+    if (provider != null) result.provider = provider;
     return result;
   }
 
@@ -10143,6 +10911,7 @@ class ValidatedSubscription extends $pb.GeneratedMessage {
     ..aOS(11, _omitFieldNames ? '' : 'providerResponse')
     ..aOS(12, _omitFieldNames ? '' : 'providerNotification')
     ..aOB(13, _omitFieldNames ? '' : 'active')
+    ..aOS(14, _omitFieldNames ? '' : 'provider')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -10304,6 +11073,16 @@ class ValidatedSubscription extends $pb.GeneratedMessage {
   $core.bool hasActive() => $_has(12);
   @$pb.TagNumber(13)
   void clearActive() => $_clearField(13);
+
+  /// Name of the IAP provider that validated the subscription, empty for a built-in store. For IAP providers, store holds the provider's code.
+  @$pb.TagNumber(14)
+  $core.String get provider => $_getSZ(13);
+  @$pb.TagNumber(14)
+  set provider($core.String value) => $_setString(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasProvider() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearProvider() => $_clearField(14);
 }
 
 /// A list of validated purchases stored by Nakama.
@@ -10655,8 +11434,8 @@ class WriteStorageObject extends $pb.GeneratedMessage {
     $core.String? key,
     $core.String? value,
     $core.String? version,
-    $1.Int32Value? permissionRead,
-    $1.Int32Value? permissionWrite,
+    $2.Int32Value? permissionRead,
+    $2.Int32Value? permissionWrite,
   }) {
     final result = create();
     if (collection != null) result.collection = collection;
@@ -10685,10 +11464,10 @@ class WriteStorageObject extends $pb.GeneratedMessage {
     ..aOS(2, _omitFieldNames ? '' : 'key')
     ..aOS(3, _omitFieldNames ? '' : 'value')
     ..aOS(4, _omitFieldNames ? '' : 'version')
-    ..aOM<$1.Int32Value>(5, _omitFieldNames ? '' : 'permissionRead',
-        subBuilder: $1.Int32Value.create)
-    ..aOM<$1.Int32Value>(6, _omitFieldNames ? '' : 'permissionWrite',
-        subBuilder: $1.Int32Value.create)
+    ..aOM<$2.Int32Value>(5, _omitFieldNames ? '' : 'permissionRead',
+        subBuilder: $2.Int32Value.create)
+    ..aOM<$2.Int32Value>(6, _omitFieldNames ? '' : 'permissionWrite',
+        subBuilder: $2.Int32Value.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -10752,27 +11531,27 @@ class WriteStorageObject extends $pb.GeneratedMessage {
 
   /// The read access permissions for the object.
   @$pb.TagNumber(5)
-  $1.Int32Value get permissionRead => $_getN(4);
+  $2.Int32Value get permissionRead => $_getN(4);
   @$pb.TagNumber(5)
-  set permissionRead($1.Int32Value value) => $_setField(5, value);
+  set permissionRead($2.Int32Value value) => $_setField(5, value);
   @$pb.TagNumber(5)
   $core.bool hasPermissionRead() => $_has(4);
   @$pb.TagNumber(5)
   void clearPermissionRead() => $_clearField(5);
   @$pb.TagNumber(5)
-  $1.Int32Value ensurePermissionRead() => $_ensure(4);
+  $2.Int32Value ensurePermissionRead() => $_ensure(4);
 
   /// The write access permissions for the object.
   @$pb.TagNumber(6)
-  $1.Int32Value get permissionWrite => $_getN(5);
+  $2.Int32Value get permissionWrite => $_getN(5);
   @$pb.TagNumber(6)
-  set permissionWrite($1.Int32Value value) => $_setField(6, value);
+  set permissionWrite($2.Int32Value value) => $_setField(6, value);
   @$pb.TagNumber(6)
   $core.bool hasPermissionWrite() => $_has(5);
   @$pb.TagNumber(6)
   void clearPermissionWrite() => $_clearField(6);
   @$pb.TagNumber(6)
-  $1.Int32Value ensurePermissionWrite() => $_ensure(5);
+  $2.Int32Value ensurePermissionWrite() => $_ensure(5);
 }
 
 /// Write objects to the storage engine.
@@ -11016,10 +11795,10 @@ class WriteTournamentRecordRequest extends $pb.GeneratedMessage {
 /// A request to list parties.
 class ListPartiesRequest extends $pb.GeneratedMessage {
   factory ListPartiesRequest({
-    $1.Int32Value? limit,
-    $1.BoolValue? open,
-    $1.StringValue? query,
-    $1.StringValue? cursor,
+    $2.Int32Value? limit,
+    $2.BoolValue? open,
+    $2.StringValue? query,
+    $2.StringValue? cursor,
   }) {
     final result = create();
     if (limit != null) result.limit = limit;
@@ -11042,14 +11821,14 @@ class ListPartiesRequest extends $pb.GeneratedMessage {
       _omitMessageNames ? '' : 'ListPartiesRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'nakama.api'),
       createEmptyInstance: create)
-    ..aOM<$1.Int32Value>(1, _omitFieldNames ? '' : 'limit',
-        subBuilder: $1.Int32Value.create)
-    ..aOM<$1.BoolValue>(2, _omitFieldNames ? '' : 'open',
-        subBuilder: $1.BoolValue.create)
-    ..aOM<$1.StringValue>(3, _omitFieldNames ? '' : 'query',
-        subBuilder: $1.StringValue.create)
-    ..aOM<$1.StringValue>(4, _omitFieldNames ? '' : 'cursor',
-        subBuilder: $1.StringValue.create)
+    ..aOM<$2.Int32Value>(1, _omitFieldNames ? '' : 'limit',
+        subBuilder: $2.Int32Value.create)
+    ..aOM<$2.BoolValue>(2, _omitFieldNames ? '' : 'open',
+        subBuilder: $2.BoolValue.create)
+    ..aOM<$2.StringValue>(3, _omitFieldNames ? '' : 'query',
+        subBuilder: $2.StringValue.create)
+    ..aOM<$2.StringValue>(4, _omitFieldNames ? '' : 'cursor',
+        subBuilder: $2.StringValue.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -11073,51 +11852,51 @@ class ListPartiesRequest extends $pb.GeneratedMessage {
 
   /// Limit the number of returned parties.
   @$pb.TagNumber(1)
-  $1.Int32Value get limit => $_getN(0);
+  $2.Int32Value get limit => $_getN(0);
   @$pb.TagNumber(1)
-  set limit($1.Int32Value value) => $_setField(1, value);
+  set limit($2.Int32Value value) => $_setField(1, value);
   @$pb.TagNumber(1)
   $core.bool hasLimit() => $_has(0);
   @$pb.TagNumber(1)
   void clearLimit() => $_clearField(1);
   @$pb.TagNumber(1)
-  $1.Int32Value ensureLimit() => $_ensure(0);
+  $2.Int32Value ensureLimit() => $_ensure(0);
 
   /// Optionally filter by open/closed parties.
   @$pb.TagNumber(2)
-  $1.BoolValue get open => $_getN(1);
+  $2.BoolValue get open => $_getN(1);
   @$pb.TagNumber(2)
-  set open($1.BoolValue value) => $_setField(2, value);
+  set open($2.BoolValue value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasOpen() => $_has(1);
   @$pb.TagNumber(2)
   void clearOpen() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.BoolValue ensureOpen() => $_ensure(1);
+  $2.BoolValue ensureOpen() => $_ensure(1);
 
   /// Arbitrary label query.
   @$pb.TagNumber(3)
-  $1.StringValue get query => $_getN(2);
+  $2.StringValue get query => $_getN(2);
   @$pb.TagNumber(3)
-  set query($1.StringValue value) => $_setField(3, value);
+  set query($2.StringValue value) => $_setField(3, value);
   @$pb.TagNumber(3)
   $core.bool hasQuery() => $_has(2);
   @$pb.TagNumber(3)
   void clearQuery() => $_clearField(3);
   @$pb.TagNumber(3)
-  $1.StringValue ensureQuery() => $_ensure(2);
+  $2.StringValue ensureQuery() => $_ensure(2);
 
   /// Cursor for the next page of results, if any.
   @$pb.TagNumber(4)
-  $1.StringValue get cursor => $_getN(3);
+  $2.StringValue get cursor => $_getN(3);
   @$pb.TagNumber(4)
-  set cursor($1.StringValue value) => $_setField(4, value);
+  set cursor($2.StringValue value) => $_setField(4, value);
   @$pb.TagNumber(4)
   $core.bool hasCursor() => $_has(3);
   @$pb.TagNumber(4)
   void clearCursor() => $_clearField(4);
   @$pb.TagNumber(4)
-  $1.StringValue ensureCursor() => $_ensure(3);
+  $2.StringValue ensureCursor() => $_ensure(3);
 }
 
 /// Incoming information about a party.

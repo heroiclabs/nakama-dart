@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'purchase.dart';
@@ -9,6 +9,7 @@ part of 'purchase.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -29,16 +30,21 @@ $ValidatePurchaseResponseCopyWith<ValidatePurchaseResponse> get copyWith => _$Va
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ValidatePurchaseResponse&&const DeepCollectionEquality().equals(other.validatedPurchases, validatedPurchases));
+  final _this = this as ValidatePurchaseResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ValidatePurchaseResponse&&const DeepCollectionEquality().equals(other.validatedPurchases, _this.validatedPurchases));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(validatedPurchases));
+int get hashCode {
+  final _this = this as ValidatePurchaseResponse;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.validatedPurchases));
+}
 
 @override
 String toString() {
-  return 'ValidatePurchaseResponse(validatedPurchases: $validatedPurchases)';
+  final _this = this as ValidatePurchaseResponse;
+  return 'ValidatePurchaseResponse(validatedPurchases: ${_this.validatedPurchases})';
 }
 
 
@@ -67,7 +73,7 @@ class _$ValidatePurchaseResponseCopyWithImpl<$Res>
 /// Create a copy of ValidatePurchaseResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? validatedPurchases = null,}) {
-  return _then(_self.copyWith(
+  return _then(ValidatePurchaseResponse(
 validatedPurchases: null == validatedPurchases ? _self.validatedPurchases : validatedPurchases // ignore: cast_nullable_to_non_nullable
 as List<ValidatedPurchase>,
   ));
@@ -204,7 +210,7 @@ return $default(_that.validatedPurchases);case _:
 @JsonSerializable()
 
 class _ValidatePurchaseResponse extends ValidatePurchaseResponse {
-  const _ValidatePurchaseResponse({@JsonKey(name: 'validated_purchases') final  List<ValidatedPurchase> validatedPurchases = const <ValidatedPurchase>[]}): _validatedPurchases = validatedPurchases,super._();
+  const _ValidatePurchaseResponse({@JsonKey(name: 'validated_purchases')  List<ValidatedPurchase> validatedPurchases = const <ValidatedPurchase>[]}): _validatedPurchases = validatedPurchases,super._();
   factory _ValidatePurchaseResponse.fromJson(Map<String, dynamic> json) => _$ValidatePurchaseResponseFromJson(json);
 
 /// Newly seen validated purchases.
@@ -230,16 +236,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ValidatePurchaseResponse&&const DeepCollectionEquality().equals(other._validatedPurchases, _validatedPurchases));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ValidatePurchaseResponse&&const DeepCollectionEquality().equals(other.validatedPurchases, _validatedPurchases));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_validatedPurchases));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_validatedPurchases));
+}
 
 @override
 String toString() {
-  return 'ValidatePurchaseResponse(validatedPurchases: $validatedPurchases)';
+    return 'ValidatePurchaseResponse(validatedPurchases: $validatedPurchases)';
 }
 
 
@@ -285,12 +293,16 @@ mixin _$ValidatedPurchase {
 @JsonKey(name: 'user_id') String? get userId;/// Purchase Product ID.
 @JsonKey(name: 'product_id') String? get productId;/// Purchase Transaction ID.
 @JsonKey(name: 'transaction_id') String? get transactionId;/// The store the purchase was made on.
+///
+/// Can be null when decoding REST responses with missing fields.
 @JsonKey(name: 'store') StoreProvider? get store;/// Timestamp when the purchase was done.
 @JsonKey(name: 'purchase_time') DateTime? get purchaseTime;/// Timestamp when the receipt validation was stored in the database.
 @JsonKey(name: 'create_time') DateTime? get createTime;/// Timestamp when the receipt validation was updated in the database.
 @JsonKey(name: 'update_time') DateTime? get updateTime;/// Timestamp when the purchase was refunded, if any.
 @JsonKey(name: 'refund_time') DateTime? get refundTime;/// Raw provider validation response.
 @JsonKey(name: 'provider_response') String? get providerResponse;/// Whether the purchase was done in production or sandbox environment.
+///
+/// Can be null when decoding REST responses with missing fields.
 @JsonKey(name: 'environment') StoreEnvironment? get environment;/// Whether the purchase had already been validated by Nakama before.
 @JsonKey(name: 'seen_before') bool get seenBefore;
 /// Create a copy of ValidatedPurchase
@@ -305,16 +317,21 @@ $ValidatedPurchaseCopyWith<ValidatedPurchase> get copyWith => _$ValidatedPurchas
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ValidatedPurchase&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.transactionId, transactionId) || other.transactionId == transactionId)&&(identical(other.store, store) || other.store == store)&&(identical(other.purchaseTime, purchaseTime) || other.purchaseTime == purchaseTime)&&(identical(other.createTime, createTime) || other.createTime == createTime)&&(identical(other.updateTime, updateTime) || other.updateTime == updateTime)&&(identical(other.refundTime, refundTime) || other.refundTime == refundTime)&&(identical(other.providerResponse, providerResponse) || other.providerResponse == providerResponse)&&(identical(other.environment, environment) || other.environment == environment)&&(identical(other.seenBefore, seenBefore) || other.seenBefore == seenBefore));
+  final _this = this as ValidatedPurchase;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ValidatedPurchase&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.productId, _this.productId) || other.productId == _this.productId)&&(identical(other.transactionId, _this.transactionId) || other.transactionId == _this.transactionId)&&(identical(other.store, _this.store) || other.store == _this.store)&&(identical(other.purchaseTime, _this.purchaseTime) || other.purchaseTime == _this.purchaseTime)&&(identical(other.createTime, _this.createTime) || other.createTime == _this.createTime)&&(identical(other.updateTime, _this.updateTime) || other.updateTime == _this.updateTime)&&(identical(other.refundTime, _this.refundTime) || other.refundTime == _this.refundTime)&&(identical(other.providerResponse, _this.providerResponse) || other.providerResponse == _this.providerResponse)&&(identical(other.environment, _this.environment) || other.environment == _this.environment)&&(identical(other.seenBefore, _this.seenBefore) || other.seenBefore == _this.seenBefore));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,userId,productId,transactionId,store,purchaseTime,createTime,updateTime,refundTime,providerResponse,environment,seenBefore);
+int get hashCode {
+  final _this = this as ValidatedPurchase;
+  return Object.hash(runtimeType,_this.userId,_this.productId,_this.transactionId,_this.store,_this.purchaseTime,_this.createTime,_this.updateTime,_this.refundTime,_this.providerResponse,_this.environment,_this.seenBefore);
+}
 
 @override
 String toString() {
-  return 'ValidatedPurchase(userId: $userId, productId: $productId, transactionId: $transactionId, store: $store, purchaseTime: $purchaseTime, createTime: $createTime, updateTime: $updateTime, refundTime: $refundTime, providerResponse: $providerResponse, environment: $environment, seenBefore: $seenBefore)';
+  final _this = this as ValidatedPurchase;
+  return 'ValidatedPurchase(userId: ${_this.userId}, productId: ${_this.productId}, transactionId: ${_this.transactionId}, store: ${_this.store}, purchaseTime: ${_this.purchaseTime}, createTime: ${_this.createTime}, updateTime: ${_this.updateTime}, refundTime: ${_this.refundTime}, providerResponse: ${_this.providerResponse}, environment: ${_this.environment}, seenBefore: ${_this.seenBefore})';
 }
 
 
@@ -343,7 +360,7 @@ class _$ValidatedPurchaseCopyWithImpl<$Res>
 /// Create a copy of ValidatedPurchase
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? userId = freezed,Object? productId = freezed,Object? transactionId = freezed,Object? store = freezed,Object? purchaseTime = freezed,Object? createTime = freezed,Object? updateTime = freezed,Object? refundTime = freezed,Object? providerResponse = freezed,Object? environment = freezed,Object? seenBefore = null,}) {
-  return _then(_self.copyWith(
+  return _then(ValidatedPurchase(
 userId: freezed == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
 as String?,productId: freezed == productId ? _self.productId : productId // ignore: cast_nullable_to_non_nullable
 as String?,transactionId: freezed == transactionId ? _self.transactionId : transactionId // ignore: cast_nullable_to_non_nullable
@@ -500,6 +517,8 @@ class _ValidatedPurchase extends ValidatedPurchase {
 /// Purchase Transaction ID.
 @override@JsonKey(name: 'transaction_id') final  String? transactionId;
 /// The store the purchase was made on.
+///
+/// Can be null when decoding REST responses with missing fields.
 @override@JsonKey(name: 'store') final  StoreProvider? store;
 /// Timestamp when the purchase was done.
 @override@JsonKey(name: 'purchase_time') final  DateTime? purchaseTime;
@@ -512,6 +531,8 @@ class _ValidatedPurchase extends ValidatedPurchase {
 /// Raw provider validation response.
 @override@JsonKey(name: 'provider_response') final  String? providerResponse;
 /// Whether the purchase was done in production or sandbox environment.
+///
+/// Can be null when decoding REST responses with missing fields.
 @override@JsonKey(name: 'environment') final  StoreEnvironment? environment;
 /// Whether the purchase had already been validated by Nakama before.
 @override@JsonKey(name: 'seen_before') final  bool seenBefore;
@@ -529,16 +550,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ValidatedPurchase&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.transactionId, transactionId) || other.transactionId == transactionId)&&(identical(other.store, store) || other.store == store)&&(identical(other.purchaseTime, purchaseTime) || other.purchaseTime == purchaseTime)&&(identical(other.createTime, createTime) || other.createTime == createTime)&&(identical(other.updateTime, updateTime) || other.updateTime == updateTime)&&(identical(other.refundTime, refundTime) || other.refundTime == refundTime)&&(identical(other.providerResponse, providerResponse) || other.providerResponse == providerResponse)&&(identical(other.environment, environment) || other.environment == environment)&&(identical(other.seenBefore, seenBefore) || other.seenBefore == seenBefore));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ValidatedPurchase&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.transactionId, transactionId) || other.transactionId == transactionId)&&(identical(other.store, store) || other.store == store)&&(identical(other.purchaseTime, purchaseTime) || other.purchaseTime == purchaseTime)&&(identical(other.createTime, createTime) || other.createTime == createTime)&&(identical(other.updateTime, updateTime) || other.updateTime == updateTime)&&(identical(other.refundTime, refundTime) || other.refundTime == refundTime)&&(identical(other.providerResponse, providerResponse) || other.providerResponse == providerResponse)&&(identical(other.environment, environment) || other.environment == environment)&&(identical(other.seenBefore, seenBefore) || other.seenBefore == seenBefore));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,userId,productId,transactionId,store,purchaseTime,createTime,updateTime,refundTime,providerResponse,environment,seenBefore);
+int get hashCode {
+    return Object.hash(runtimeType,userId,productId,transactionId,store,purchaseTime,createTime,updateTime,refundTime,providerResponse,environment,seenBefore);
+}
 
 @override
 String toString() {
-  return 'ValidatedPurchase(userId: $userId, productId: $productId, transactionId: $transactionId, store: $store, purchaseTime: $purchaseTime, createTime: $createTime, updateTime: $updateTime, refundTime: $refundTime, providerResponse: $providerResponse, environment: $environment, seenBefore: $seenBefore)';
+    return 'ValidatedPurchase(userId: $userId, productId: $productId, transactionId: $transactionId, store: $store, purchaseTime: $purchaseTime, createTime: $createTime, updateTime: $updateTime, refundTime: $refundTime, providerResponse: $providerResponse, environment: $environment, seenBefore: $seenBefore)';
 }
 
 

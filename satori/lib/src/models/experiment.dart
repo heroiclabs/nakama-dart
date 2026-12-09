@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:satori/src/rest/satori_api.gen.dart';
+import 'package:satori/src/rest/satori_api.gen.dart' as api;
 
 part 'experiment.freezed.dart';
 part 'experiment.g.dart';
@@ -16,9 +16,9 @@ abstract class ExperimentList with _$ExperimentList {
   factory ExperimentList.fromJson(Map<String, dynamic> json) =>
       _$ExperimentListFromJson(json);
 
-  factory ExperimentList.fromDto(ApiExperimentList dto) => ExperimentList(
+  factory ExperimentList.fromDto(api.ExperimentList dto) => ExperimentList(
         experiments:
-            dto.experiments!.map((e) => Experiment.fromDto(e)).toList(),
+            dto.experiments.map((e) => Experiment.fromDto(e)).toList(),
       );
 }
 
@@ -38,7 +38,7 @@ abstract class Experiment with _$Experiment {
   factory Experiment.fromJson(Map<String, dynamic> json) =>
       _$ExperimentFromJson(json);
 
-  factory Experiment.fromDto(ApiExperiment dto) => Experiment(
+  factory Experiment.fromDto(api.Experiment dto) => Experiment(
         name: dto.name,
         value: dto.value,
       );

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'party.dart';
@@ -9,6 +9,7 @@ part of 'party.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -29,16 +30,21 @@ $PartyDataCopyWith<PartyData> get copyWith => _$PartyDataCopyWithImpl<PartyData>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PartyData&&(identical(other.partyId, partyId) || other.partyId == partyId)&&(identical(other.presence, presence) || other.presence == presence)&&(identical(other.opCode, opCode) || other.opCode == opCode)&&const DeepCollectionEquality().equals(other.data, data));
+  final _this = this as PartyData;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PartyData&&(identical(other.partyId, _this.partyId) || other.partyId == _this.partyId)&&(identical(other.presence, _this.presence) || other.presence == _this.presence)&&(identical(other.opCode, _this.opCode) || other.opCode == _this.opCode)&&const DeepCollectionEquality().equals(other.data, _this.data));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,partyId,presence,opCode,const DeepCollectionEquality().hash(data));
+int get hashCode {
+  final _this = this as PartyData;
+  return Object.hash(runtimeType,_this.partyId,_this.presence,_this.opCode,const DeepCollectionEquality().hash(_this.data));
+}
 
 @override
 String toString() {
-  return 'PartyData(partyId: $partyId, presence: $presence, opCode: $opCode, data: $data)';
+  final _this = this as PartyData;
+  return 'PartyData(partyId: ${_this.partyId}, presence: ${_this.presence}, opCode: ${_this.opCode}, data: ${_this.data})';
 }
 
 
@@ -67,7 +73,7 @@ class _$PartyDataCopyWithImpl<$Res>
 /// Create a copy of PartyData
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? partyId = null,Object? presence = freezed,Object? opCode = null,Object? data = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(PartyData(
 partyId: null == partyId ? _self.partyId : partyId // ignore: cast_nullable_to_non_nullable
 as String,presence: freezed == presence ? _self.presence : presence // ignore: cast_nullable_to_non_nullable
 as UserPresence?,opCode: null == opCode ? _self.opCode : opCode // ignore: cast_nullable_to_non_nullable
@@ -219,7 +225,7 @@ return $default(_that.partyId,_that.presence,_that.opCode,_that.data);case _:
 
 
 class _PartyData extends PartyData {
-  const _PartyData({@JsonKey(name: 'party_id') required this.partyId, @JsonKey(name: 'presence') this.presence, @JsonKey(name: 'op_code') required this.opCode, @JsonKey(name: 'data') final  List<int>? data}): _data = data,super._();
+  const _PartyData({@JsonKey(name: 'party_id') required this.partyId, @JsonKey(name: 'presence') this.presence, @JsonKey(name: 'op_code') required this.opCode, @JsonKey(name: 'data')  List<int>? data}): _data = data,super._();
   
 
 /// The party unique ID.
@@ -250,16 +256,18 @@ _$PartyDataCopyWith<_PartyData> get copyWith => __$PartyDataCopyWithImpl<_PartyD
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PartyData&&(identical(other.partyId, partyId) || other.partyId == partyId)&&(identical(other.presence, presence) || other.presence == presence)&&(identical(other.opCode, opCode) || other.opCode == opCode)&&const DeepCollectionEquality().equals(other._data, _data));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PartyData&&(identical(other.partyId, partyId) || other.partyId == partyId)&&(identical(other.presence, presence) || other.presence == presence)&&(identical(other.opCode, opCode) || other.opCode == opCode)&&const DeepCollectionEquality().equals(other.data, _data));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,partyId,presence,opCode,const DeepCollectionEquality().hash(_data));
+int get hashCode {
+    return Object.hash(runtimeType,partyId,presence,opCode,const DeepCollectionEquality().hash(_data));
+}
 
 @override
 String toString() {
-  return 'PartyData(partyId: $partyId, presence: $presence, opCode: $opCode, data: $data)';
+    return 'PartyData(partyId: $partyId, presence: $presence, opCode: $opCode, data: $data)';
 }
 
 
@@ -329,16 +337,21 @@ $PartyPresenceEventCopyWith<PartyPresenceEvent> get copyWith => _$PartyPresenceE
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PartyPresenceEvent&&(identical(other.partyId, partyId) || other.partyId == partyId)&&const DeepCollectionEquality().equals(other.joins, joins)&&const DeepCollectionEquality().equals(other.leaves, leaves));
+  final _this = this as PartyPresenceEvent;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PartyPresenceEvent&&(identical(other.partyId, _this.partyId) || other.partyId == _this.partyId)&&const DeepCollectionEquality().equals(other.joins, _this.joins)&&const DeepCollectionEquality().equals(other.leaves, _this.leaves));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,partyId,const DeepCollectionEquality().hash(joins),const DeepCollectionEquality().hash(leaves));
+int get hashCode {
+  final _this = this as PartyPresenceEvent;
+  return Object.hash(runtimeType,_this.partyId,const DeepCollectionEquality().hash(_this.joins),const DeepCollectionEquality().hash(_this.leaves));
+}
 
 @override
 String toString() {
-  return 'PartyPresenceEvent(partyId: $partyId, joins: $joins, leaves: $leaves)';
+  final _this = this as PartyPresenceEvent;
+  return 'PartyPresenceEvent(partyId: ${_this.partyId}, joins: ${_this.joins}, leaves: ${_this.leaves})';
 }
 
 
@@ -367,7 +380,7 @@ class _$PartyPresenceEventCopyWithImpl<$Res>
 /// Create a copy of PartyPresenceEvent
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? partyId = null,Object? joins = freezed,Object? leaves = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(PartyPresenceEvent(
 partyId: null == partyId ? _self.partyId : partyId // ignore: cast_nullable_to_non_nullable
 as String,joins: freezed == joins ? _self.joins : joins // ignore: cast_nullable_to_non_nullable
 as List<UserPresence>?,leaves: freezed == leaves ? _self.leaves : leaves // ignore: cast_nullable_to_non_nullable
@@ -506,7 +519,7 @@ return $default(_that.partyId,_that.joins,_that.leaves);case _:
 
 
 class _PartyPresenceEvent extends PartyPresenceEvent {
-  const _PartyPresenceEvent({@JsonKey(name: 'party_id') required this.partyId, @JsonKey(name: 'joins') final  List<UserPresence>? joins, @JsonKey(name: 'leaves') final  List<UserPresence>? leaves}): _joins = joins,_leaves = leaves,super._();
+  const _PartyPresenceEvent({@JsonKey(name: 'party_id') required this.partyId, @JsonKey(name: 'joins')  List<UserPresence>? joins, @JsonKey(name: 'leaves')  List<UserPresence>? leaves}): _joins = joins,_leaves = leaves,super._();
   
 
 /// The party unique ID.
@@ -544,16 +557,18 @@ _$PartyPresenceEventCopyWith<_PartyPresenceEvent> get copyWith => __$PartyPresen
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PartyPresenceEvent&&(identical(other.partyId, partyId) || other.partyId == partyId)&&const DeepCollectionEquality().equals(other._joins, _joins)&&const DeepCollectionEquality().equals(other._leaves, _leaves));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PartyPresenceEvent&&(identical(other.partyId, partyId) || other.partyId == partyId)&&const DeepCollectionEquality().equals(other.joins, _joins)&&const DeepCollectionEquality().equals(other.leaves, _leaves));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,partyId,const DeepCollectionEquality().hash(_joins),const DeepCollectionEquality().hash(_leaves));
+int get hashCode {
+    return Object.hash(runtimeType,partyId,const DeepCollectionEquality().hash(_joins),const DeepCollectionEquality().hash(_leaves));
+}
 
 @override
 String toString() {
-  return 'PartyPresenceEvent(partyId: $partyId, joins: $joins, leaves: $leaves)';
+    return 'PartyPresenceEvent(partyId: $partyId, joins: $joins, leaves: $leaves)';
 }
 
 
@@ -609,16 +624,21 @@ $PartyLeaderCopyWith<PartyLeader> get copyWith => _$PartyLeaderCopyWithImpl<Part
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PartyLeader&&(identical(other.partyId, partyId) || other.partyId == partyId)&&(identical(other.newLeader, newLeader) || other.newLeader == newLeader));
+  final _this = this as PartyLeader;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PartyLeader&&(identical(other.partyId, _this.partyId) || other.partyId == _this.partyId)&&(identical(other.newLeader, _this.newLeader) || other.newLeader == _this.newLeader));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,partyId,newLeader);
+int get hashCode {
+  final _this = this as PartyLeader;
+  return Object.hash(runtimeType,_this.partyId,_this.newLeader);
+}
 
 @override
 String toString() {
-  return 'PartyLeader(partyId: $partyId, newLeader: $newLeader)';
+  final _this = this as PartyLeader;
+  return 'PartyLeader(partyId: ${_this.partyId}, newLeader: ${_this.newLeader})';
 }
 
 
@@ -647,7 +667,7 @@ class _$PartyLeaderCopyWithImpl<$Res>
 /// Create a copy of PartyLeader
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? partyId = null,Object? newLeader = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(PartyLeader(
 partyId: null == partyId ? _self.partyId : partyId // ignore: cast_nullable_to_non_nullable
 as String,newLeader: freezed == newLeader ? _self.newLeader : newLeader // ignore: cast_nullable_to_non_nullable
 as UserPresence?,
@@ -815,16 +835,18 @@ _$PartyLeaderCopyWith<_PartyLeader> get copyWith => __$PartyLeaderCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PartyLeader&&(identical(other.partyId, partyId) || other.partyId == partyId)&&(identical(other.newLeader, newLeader) || other.newLeader == newLeader));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PartyLeader&&(identical(other.partyId, partyId) || other.partyId == partyId)&&(identical(other.newLeader, newLeader) || other.newLeader == newLeader));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,partyId,newLeader);
+int get hashCode {
+    return Object.hash(runtimeType,partyId,newLeader);
+}
 
 @override
 String toString() {
-  return 'PartyLeader(partyId: $partyId, newLeader: $newLeader)';
+    return 'PartyLeader(partyId: $partyId, newLeader: $newLeader)';
 }
 
 
@@ -890,16 +912,21 @@ $PartyCloseCopyWith<PartyClose> get copyWith => _$PartyCloseCopyWithImpl<PartyCl
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PartyClose&&(identical(other.partyId, partyId) || other.partyId == partyId));
+  final _this = this as PartyClose;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PartyClose&&(identical(other.partyId, _this.partyId) || other.partyId == _this.partyId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,partyId);
+int get hashCode {
+  final _this = this as PartyClose;
+  return Object.hash(runtimeType,_this.partyId);
+}
 
 @override
 String toString() {
-  return 'PartyClose(partyId: $partyId)';
+  final _this = this as PartyClose;
+  return 'PartyClose(partyId: ${_this.partyId})';
 }
 
 
@@ -928,7 +955,7 @@ class _$PartyCloseCopyWithImpl<$Res>
 /// Create a copy of PartyClose
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? partyId = null,}) {
-  return _then(_self.copyWith(
+  return _then(PartyClose(
 partyId: null == partyId ? _self.partyId : partyId // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -1081,16 +1108,18 @@ _$PartyCloseCopyWith<_PartyClose> get copyWith => __$PartyCloseCopyWithImpl<_Par
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PartyClose&&(identical(other.partyId, partyId) || other.partyId == partyId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PartyClose&&(identical(other.partyId, partyId) || other.partyId == partyId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,partyId);
+int get hashCode {
+    return Object.hash(runtimeType,partyId);
+}
 
 @override
 String toString() {
-  return 'PartyClose(partyId: $partyId)';
+    return 'PartyClose(partyId: $partyId)';
 }
 
 
@@ -1144,16 +1173,21 @@ $PartyJoinRequestCopyWith<PartyJoinRequest> get copyWith => _$PartyJoinRequestCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PartyJoinRequest&&(identical(other.partyId, partyId) || other.partyId == partyId)&&const DeepCollectionEquality().equals(other.presences, presences));
+  final _this = this as PartyJoinRequest;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PartyJoinRequest&&(identical(other.partyId, _this.partyId) || other.partyId == _this.partyId)&&const DeepCollectionEquality().equals(other.presences, _this.presences));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,partyId,const DeepCollectionEquality().hash(presences));
+int get hashCode {
+  final _this = this as PartyJoinRequest;
+  return Object.hash(runtimeType,_this.partyId,const DeepCollectionEquality().hash(_this.presences));
+}
 
 @override
 String toString() {
-  return 'PartyJoinRequest(partyId: $partyId, presences: $presences)';
+  final _this = this as PartyJoinRequest;
+  return 'PartyJoinRequest(partyId: ${_this.partyId}, presences: ${_this.presences})';
 }
 
 
@@ -1182,7 +1216,7 @@ class _$PartyJoinRequestCopyWithImpl<$Res>
 /// Create a copy of PartyJoinRequest
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? partyId = null,Object? presences = null,}) {
-  return _then(_self.copyWith(
+  return _then(PartyJoinRequest(
 partyId: null == partyId ? _self.partyId : partyId // ignore: cast_nullable_to_non_nullable
 as String,presences: null == presences ? _self.presences : presences // ignore: cast_nullable_to_non_nullable
 as List<UserPresence>,
@@ -1320,7 +1354,7 @@ return $default(_that.partyId,_that.presences);case _:
 
 
 class _PartyJoinRequest extends PartyJoinRequest {
-  const _PartyJoinRequest({@JsonKey(name: 'party_id') required this.partyId, @JsonKey(name: 'presences') required final  List<UserPresence> presences}): _presences = presences,super._();
+  const _PartyJoinRequest({@JsonKey(name: 'party_id') required this.partyId, @JsonKey(name: 'presences') required  List<UserPresence> presences}): _presences = presences,super._();
   
 
 /// The ID of the party these presences are attempting to join.
@@ -1345,16 +1379,18 @@ _$PartyJoinRequestCopyWith<_PartyJoinRequest> get copyWith => __$PartyJoinReques
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PartyJoinRequest&&(identical(other.partyId, partyId) || other.partyId == partyId)&&const DeepCollectionEquality().equals(other._presences, _presences));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PartyJoinRequest&&(identical(other.partyId, partyId) || other.partyId == partyId)&&const DeepCollectionEquality().equals(other.presences, _presences));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,partyId,const DeepCollectionEquality().hash(_presences));
+int get hashCode {
+    return Object.hash(runtimeType,partyId,const DeepCollectionEquality().hash(_presences));
+}
 
 @override
 String toString() {
-  return 'PartyJoinRequest(partyId: $partyId, presences: $presences)';
+    return 'PartyJoinRequest(partyId: $partyId, presences: $presences)';
 }
 
 
@@ -1412,16 +1448,21 @@ $PartyListCopyWith<PartyList> get copyWith => _$PartyListCopyWithImpl<PartyList>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PartyList&&const DeepCollectionEquality().equals(other.parties, parties)&&(identical(other.cursor, cursor) || other.cursor == cursor));
+  final _this = this as PartyList;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PartyList&&const DeepCollectionEquality().equals(other.parties, _this.parties)&&(identical(other.cursor, _this.cursor) || other.cursor == _this.cursor));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(parties),cursor);
+int get hashCode {
+  final _this = this as PartyList;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.parties),_this.cursor);
+}
 
 @override
 String toString() {
-  return 'PartyList(parties: $parties, cursor: $cursor)';
+  final _this = this as PartyList;
+  return 'PartyList(parties: ${_this.parties}, cursor: ${_this.cursor})';
 }
 
 
@@ -1450,7 +1491,7 @@ class _$PartyListCopyWithImpl<$Res>
 /// Create a copy of PartyList
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? parties = null,Object? cursor = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(PartyList(
 parties: null == parties ? _self.parties : parties // ignore: cast_nullable_to_non_nullable
 as List<PartyListItem>,cursor: freezed == cursor ? _self.cursor : cursor // ignore: cast_nullable_to_non_nullable
 as String?,
@@ -1588,7 +1629,7 @@ return $default(_that.parties,_that.cursor);case _:
 @JsonSerializable()
 
 class _PartyList extends PartyList {
-  const _PartyList({@JsonKey(name: 'parties') final  List<PartyListItem> parties = const <PartyListItem>[], @JsonKey(name: 'cursor') this.cursor}): _parties = parties,super._();
+  const _PartyList({@JsonKey(name: 'parties')  List<PartyListItem> parties = const <PartyListItem>[], @JsonKey(name: 'cursor') this.cursor}): _parties = parties,super._();
   factory _PartyList.fromJson(Map<String, dynamic> json) => _$PartyListFromJson(json);
 
 /// The parties matching the list request.
@@ -1616,16 +1657,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PartyList&&const DeepCollectionEquality().equals(other._parties, _parties)&&(identical(other.cursor, cursor) || other.cursor == cursor));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PartyList&&const DeepCollectionEquality().equals(other.parties, _parties)&&(identical(other.cursor, cursor) || other.cursor == cursor));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_parties),cursor);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_parties),cursor);
+}
 
 @override
 String toString() {
-  return 'PartyList(parties: $parties, cursor: $cursor)';
+    return 'PartyList(parties: $parties, cursor: $cursor)';
 }
 
 
@@ -1686,16 +1729,21 @@ $PartyListItemCopyWith<PartyListItem> get copyWith => _$PartyListItemCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PartyListItem&&(identical(other.partyId, partyId) || other.partyId == partyId)&&(identical(other.open, open) || other.open == open)&&(identical(other.hidden, hidden) || other.hidden == hidden)&&(identical(other.maxSize, maxSize) || other.maxSize == maxSize)&&(identical(other.label, label) || other.label == label));
+  final _this = this as PartyListItem;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PartyListItem&&(identical(other.partyId, _this.partyId) || other.partyId == _this.partyId)&&(identical(other.open, _this.open) || other.open == _this.open)&&(identical(other.hidden, _this.hidden) || other.hidden == _this.hidden)&&(identical(other.maxSize, _this.maxSize) || other.maxSize == _this.maxSize)&&(identical(other.label, _this.label) || other.label == _this.label));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,partyId,open,hidden,maxSize,label);
+int get hashCode {
+  final _this = this as PartyListItem;
+  return Object.hash(runtimeType,_this.partyId,_this.open,_this.hidden,_this.maxSize,_this.label);
+}
 
 @override
 String toString() {
-  return 'PartyListItem(partyId: $partyId, open: $open, hidden: $hidden, maxSize: $maxSize, label: $label)';
+  final _this = this as PartyListItem;
+  return 'PartyListItem(partyId: ${_this.partyId}, open: ${_this.open}, hidden: ${_this.hidden}, maxSize: ${_this.maxSize}, label: ${_this.label})';
 }
 
 
@@ -1724,7 +1772,7 @@ class _$PartyListItemCopyWithImpl<$Res>
 /// Create a copy of PartyListItem
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? partyId = null,Object? open = null,Object? hidden = null,Object? maxSize = null,Object? label = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(PartyListItem(
 partyId: null == partyId ? _self.partyId : partyId // ignore: cast_nullable_to_non_nullable
 as String,open: null == open ? _self.open : open // ignore: cast_nullable_to_non_nullable
 as bool,hidden: null == hidden ? _self.hidden : hidden // ignore: cast_nullable_to_non_nullable
@@ -1892,16 +1940,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PartyListItem&&(identical(other.partyId, partyId) || other.partyId == partyId)&&(identical(other.open, open) || other.open == open)&&(identical(other.hidden, hidden) || other.hidden == hidden)&&(identical(other.maxSize, maxSize) || other.maxSize == maxSize)&&(identical(other.label, label) || other.label == label));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PartyListItem&&(identical(other.partyId, partyId) || other.partyId == partyId)&&(identical(other.open, open) || other.open == open)&&(identical(other.hidden, hidden) || other.hidden == hidden)&&(identical(other.maxSize, maxSize) || other.maxSize == maxSize)&&(identical(other.label, label) || other.label == label));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,partyId,open,hidden,maxSize,label);
+int get hashCode {
+    return Object.hash(runtimeType,partyId,open,hidden,maxSize,label);
+}
 
 @override
 String toString() {
-  return 'PartyListItem(partyId: $partyId, open: $open, hidden: $hidden, maxSize: $maxSize, label: $label)';
+    return 'PartyListItem(partyId: $partyId, open: $open, hidden: $hidden, maxSize: $maxSize, label: $label)';
 }
 
 

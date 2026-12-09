@@ -5,6 +5,7 @@ import 'package:logging/logging.dart';
 import 'package:nakama/nakama.dart';
 import 'package:nakama/src/api/api.dart' as api;
 import 'package:nakama/src/api/rtapi.dart' as rtpb;
+import 'package:nakama/src/models/response_error.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 class NakamaWebsocketClient {
@@ -209,6 +210,15 @@ class NakamaWebsocketClient {
         // get corresponding future to complete
         final waitingFuture = _futures[int.parse(receivedEnvelope.cid)];
 
+        if (receivedEnvelope.hasError()) {
+          return waitingFuture.completeError(
+            ResponseError(
+              code: receivedEnvelope.error.code,
+              message: receivedEnvelope.error.message,
+            ),
+          );
+        }
+
         // ? Is there any chance to do this better with <T>?
         if (waitingFuture is Completer<rtpb.Match>) {
           return waitingFuture.complete(receivedEnvelope.match);
@@ -224,6 +234,8 @@ class NakamaWebsocketClient {
           return waitingFuture.complete(receivedEnvelope.party);
         } else if (waitingFuture is Completer<rtpb.PartyMatchmakerTicket>) {
           return waitingFuture.complete(receivedEnvelope.partyMatchmakerTicket);
+        } else if (waitingFuture is Completer<rtpb.PartyJoinRequest>) {
+          return waitingFuture.complete(receivedEnvelope.partyJoinRequest);
         } else if (waitingFuture is Completer<api.Rpc>) {
           return waitingFuture.complete(receivedEnvelope.rpc);
         } else {
@@ -445,6 +457,49 @@ class NakamaWebsocketClient {
     return PartyMatchmakerTicket.fromDto(res);
   }
 
+  Future<void> updateParty({
+    required String partyId,
+    required String label,
+    required bool open,
+    bool hidden = false,
+  }) async {
+    await _send<void>(
+      rtpb.Envelope(
+        partyUpdate: rtpb.PartyUpdate(
+          partyId: partyId,
+          label: label,
+          open: open,
+          hidden: hidden,
+        ),
+      ),
+    );
+  }
+
+  /// Lists pending join requests; only the party leader may call it.
+  Future<PartyJoinRequest> listPartyJoinRequests(String partyId) async {
+    final res = await _send<rtpb.PartyJoinRequest>(
+      rtpb.Envelope(
+        partyJoinRequestList: rtpb.PartyJoinRequestList(partyId: partyId),
+      ),
+    );
+
+    return PartyJoinRequest.fromDto(res);
+  }
+
+  Future<void> removeMatchmakerParty({
+    required String partyId,
+    required String ticket,
+  }) async {
+    await _send<void>(
+      rtpb.Envelope(
+        partyMatchmakerRemove: rtpb.PartyMatchmakerRemove(
+          partyId: partyId,
+          ticket: ticket,
+        ),
+      ),
+    );
+  }
+
   Future<void> closeParty(String partyId) async {
     await _send<void>(
       rtpb.Envelope(partyClose: rtpb.PartyClose(partyId: partyId)),
@@ -644,4 +699,23 @@ class NakamaWebsocketClient {
 
     return ChannelMessageAck.fromDto(res);
   }
+
+  Future<ChannelMessageAck> removeMessage({
+    required String channelId,
+    required String messageId,
+  }) async {
+    final res = await _send<rtpb.ChannelMessageAck>(
+      rtpb.Envelope(
+        channelMessageRemove: rtpb.ChannelMessageRemove(
+          channelId: channelId,
+          messageId: messageId,
+        ),
+      ),
+    );
+
+    return ChannelMessageAck.fromDto(res);
+  }
+
+  /// Completes when the server answers with a pong.
+  Future<void> ping() => _send<void>(rtpb.Envelope(ping: rtpb.Ping()));
 }

@@ -134,6 +134,14 @@ class NakamaClient extends $grpc.Client {
     return $createUnaryCall(_$authenticateGoogle, request, options: options);
   }
 
+  /// Authenticate a user with a runtime-registered provider against the server.
+  $grpc.ResponseFuture<$0.Session> authenticate(
+    $0.AuthenticateRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$authenticate, request, options: options);
+  }
+
   /// Authenticate a user with Steam against the server.
   $grpc.ResponseFuture<$0.Session> authenticateSteam(
     $0.AuthenticateSteamRequest request, {
@@ -322,7 +330,7 @@ class NakamaClient extends $grpc.Client {
 
   /// Add an Apple ID to the social profiles on the current user's account.
   $grpc.ResponseFuture<$1.Empty> linkApple(
-    $0.AccountApple request, {
+    $0.LinkAppleRequest request, {
     $grpc.CallOptions? options,
   }) {
     return $createUnaryCall(_$linkApple, request, options: options);
@@ -334,6 +342,14 @@ class NakamaClient extends $grpc.Client {
     $grpc.CallOptions? options,
   }) {
     return $createUnaryCall(_$linkCustom, request, options: options);
+  }
+
+  /// Add an authentication provider identity to the current user's account.
+  $grpc.ResponseFuture<$1.Empty> link(
+    $0.AccountProvider request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$link, request, options: options);
   }
 
   /// Add a device ID to the social profiles on the current user's account.
@@ -379,7 +395,7 @@ class NakamaClient extends $grpc.Client {
 
   /// Add Google to the social profiles on the current user's account.
   $grpc.ResponseFuture<$1.Empty> linkGoogle(
-    $0.AccountGoogle request, {
+    $0.LinkGoogleRequest request, {
     $grpc.CallOptions? options,
   }) {
     return $createUnaryCall(_$linkGoogle, request, options: options);
@@ -574,6 +590,14 @@ class NakamaClient extends $grpc.Client {
     return $createUnaryCall(_$unlinkCustom, request, options: options);
   }
 
+  /// Remove an authentication provider identity from the current user's account.
+  $grpc.ResponseFuture<$1.Empty> unlink(
+    $0.AccountProvider request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$unlink, request, options: options);
+  }
+
   /// Remove the device ID from the social profiles on the current user's account.
   $grpc.ResponseFuture<$1.Empty> unlinkDevice(
     $0.AccountDevice request, {
@@ -645,6 +669,22 @@ class NakamaClient extends $grpc.Client {
     $grpc.CallOptions? options,
   }) {
     return $createUnaryCall(_$updateGroup, request, options: options);
+  }
+
+  /// Validate a purchase with a registered IAP provider
+  $grpc.ResponseFuture<$0.ValidateIAPPurchaseResponse> validatePurchase(
+    $0.ValidateIAPPurchaseRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$validatePurchase, request, options: options);
+  }
+
+  /// Validate a subscription with a registered IAP provider
+  $grpc.ResponseFuture<$0.ValidateIAPSubscriptionResponse> validateSubscription(
+    $0.ValidateIAPSubscriptionRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$validateSubscription, request, options: options);
   }
 
   /// Validate Apple IAP Receipt
@@ -800,6 +840,11 @@ class NakamaClient extends $grpc.Client {
           '/nakama.api.Nakama/AuthenticateGoogle',
           ($0.AuthenticateGoogleRequest value) => value.writeToBuffer(),
           $0.Session.fromBuffer);
+  static final _$authenticate =
+      $grpc.ClientMethod<$0.AuthenticateRequest, $0.Session>(
+          '/nakama.api.Nakama/Authenticate',
+          ($0.AuthenticateRequest value) => value.writeToBuffer(),
+          $0.Session.fromBuffer);
   static final _$authenticateSteam =
       $grpc.ClientMethod<$0.AuthenticateSteamRequest, $0.Session>(
           '/nakama.api.Nakama/AuthenticateSteam',
@@ -909,13 +954,17 @@ class NakamaClient extends $grpc.Client {
           '/nakama.api.Nakama/LeaveGroup',
           ($0.LeaveGroupRequest value) => value.writeToBuffer(),
           $1.Empty.fromBuffer);
-  static final _$linkApple = $grpc.ClientMethod<$0.AccountApple, $1.Empty>(
+  static final _$linkApple = $grpc.ClientMethod<$0.LinkAppleRequest, $1.Empty>(
       '/nakama.api.Nakama/LinkApple',
-      ($0.AccountApple value) => value.writeToBuffer(),
+      ($0.LinkAppleRequest value) => value.writeToBuffer(),
       $1.Empty.fromBuffer);
   static final _$linkCustom = $grpc.ClientMethod<$0.AccountCustom, $1.Empty>(
       '/nakama.api.Nakama/LinkCustom',
       ($0.AccountCustom value) => value.writeToBuffer(),
+      $1.Empty.fromBuffer);
+  static final _$link = $grpc.ClientMethod<$0.AccountProvider, $1.Empty>(
+      '/nakama.api.Nakama/Link',
+      ($0.AccountProvider value) => value.writeToBuffer(),
       $1.Empty.fromBuffer);
   static final _$linkDevice = $grpc.ClientMethod<$0.AccountDevice, $1.Empty>(
       '/nakama.api.Nakama/LinkDevice',
@@ -940,10 +989,11 @@ class NakamaClient extends $grpc.Client {
           '/nakama.api.Nakama/LinkGameCenter',
           ($0.AccountGameCenter value) => value.writeToBuffer(),
           $1.Empty.fromBuffer);
-  static final _$linkGoogle = $grpc.ClientMethod<$0.AccountGoogle, $1.Empty>(
-      '/nakama.api.Nakama/LinkGoogle',
-      ($0.AccountGoogle value) => value.writeToBuffer(),
-      $1.Empty.fromBuffer);
+  static final _$linkGoogle =
+      $grpc.ClientMethod<$0.LinkGoogleRequest, $1.Empty>(
+          '/nakama.api.Nakama/LinkGoogle',
+          ($0.LinkGoogleRequest value) => value.writeToBuffer(),
+          $1.Empty.fromBuffer);
   static final _$linkSteam = $grpc.ClientMethod<$0.LinkSteamRequest, $1.Empty>(
       '/nakama.api.Nakama/LinkSteam',
       ($0.LinkSteamRequest value) => value.writeToBuffer(),
@@ -1058,6 +1108,10 @@ class NakamaClient extends $grpc.Client {
       '/nakama.api.Nakama/UnlinkCustom',
       ($0.AccountCustom value) => value.writeToBuffer(),
       $1.Empty.fromBuffer);
+  static final _$unlink = $grpc.ClientMethod<$0.AccountProvider, $1.Empty>(
+      '/nakama.api.Nakama/Unlink',
+      ($0.AccountProvider value) => value.writeToBuffer(),
+      $1.Empty.fromBuffer);
   static final _$unlinkDevice = $grpc.ClientMethod<$0.AccountDevice, $1.Empty>(
       '/nakama.api.Nakama/UnlinkDevice',
       ($0.AccountDevice value) => value.writeToBuffer(),
@@ -1099,6 +1153,17 @@ class NakamaClient extends $grpc.Client {
           '/nakama.api.Nakama/UpdateGroup',
           ($0.UpdateGroupRequest value) => value.writeToBuffer(),
           $1.Empty.fromBuffer);
+  static final _$validatePurchase = $grpc.ClientMethod<
+          $0.ValidateIAPPurchaseRequest, $0.ValidateIAPPurchaseResponse>(
+      '/nakama.api.Nakama/ValidatePurchase',
+      ($0.ValidateIAPPurchaseRequest value) => value.writeToBuffer(),
+      $0.ValidateIAPPurchaseResponse.fromBuffer);
+  static final _$validateSubscription = $grpc.ClientMethod<
+          $0.ValidateIAPSubscriptionRequest,
+          $0.ValidateIAPSubscriptionResponse>(
+      '/nakama.api.Nakama/ValidateSubscription',
+      ($0.ValidateIAPSubscriptionRequest value) => value.writeToBuffer(),
+      $0.ValidateIAPSubscriptionResponse.fromBuffer);
   static final _$validatePurchaseApple = $grpc.ClientMethod<
           $0.ValidatePurchaseAppleRequest, $0.ValidatePurchaseResponse>(
       '/nakama.api.Nakama/ValidatePurchaseApple',
@@ -1255,6 +1320,14 @@ abstract class NakamaServiceBase extends $grpc.Service {
         false,
         ($core.List<$core.int> value) =>
             $0.AuthenticateGoogleRequest.fromBuffer(value),
+        ($0.Session value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.AuthenticateRequest, $0.Session>(
+        'Authenticate',
+        authenticate_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.AuthenticateRequest.fromBuffer(value),
         ($0.Session value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.AuthenticateSteamRequest, $0.Session>(
         'AuthenticateSteam',
@@ -1433,12 +1506,12 @@ abstract class NakamaServiceBase extends $grpc.Service {
         false,
         ($core.List<$core.int> value) => $0.LeaveGroupRequest.fromBuffer(value),
         ($1.Empty value) => value.writeToBuffer()));
-    $addMethod($grpc.ServiceMethod<$0.AccountApple, $1.Empty>(
+    $addMethod($grpc.ServiceMethod<$0.LinkAppleRequest, $1.Empty>(
         'LinkApple',
         linkApple_Pre,
         false,
         false,
-        ($core.List<$core.int> value) => $0.AccountApple.fromBuffer(value),
+        ($core.List<$core.int> value) => $0.LinkAppleRequest.fromBuffer(value),
         ($1.Empty value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.AccountCustom, $1.Empty>(
         'LinkCustom',
@@ -1446,6 +1519,13 @@ abstract class NakamaServiceBase extends $grpc.Service {
         false,
         false,
         ($core.List<$core.int> value) => $0.AccountCustom.fromBuffer(value),
+        ($1.Empty value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.AccountProvider, $1.Empty>(
+        'Link',
+        link_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) => $0.AccountProvider.fromBuffer(value),
         ($1.Empty value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.AccountDevice, $1.Empty>(
         'LinkDevice',
@@ -1484,12 +1564,12 @@ abstract class NakamaServiceBase extends $grpc.Service {
         false,
         ($core.List<$core.int> value) => $0.AccountGameCenter.fromBuffer(value),
         ($1.Empty value) => value.writeToBuffer()));
-    $addMethod($grpc.ServiceMethod<$0.AccountGoogle, $1.Empty>(
+    $addMethod($grpc.ServiceMethod<$0.LinkGoogleRequest, $1.Empty>(
         'LinkGoogle',
         linkGoogle_Pre,
         false,
         false,
-        ($core.List<$core.int> value) => $0.AccountGoogle.fromBuffer(value),
+        ($core.List<$core.int> value) => $0.LinkGoogleRequest.fromBuffer(value),
         ($1.Empty value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.LinkSteamRequest, $1.Empty>(
         'LinkSteam',
@@ -1681,6 +1761,13 @@ abstract class NakamaServiceBase extends $grpc.Service {
         false,
         ($core.List<$core.int> value) => $0.AccountCustom.fromBuffer(value),
         ($1.Empty value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.AccountProvider, $1.Empty>(
+        'Unlink',
+        unlink_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) => $0.AccountProvider.fromBuffer(value),
+        ($1.Empty value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.AccountDevice, $1.Empty>(
         'UnlinkDevice',
         unlinkDevice_Pre,
@@ -1747,6 +1834,24 @@ abstract class NakamaServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.UpdateGroupRequest.fromBuffer(value),
         ($1.Empty value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ValidateIAPPurchaseRequest,
+            $0.ValidateIAPPurchaseResponse>(
+        'ValidatePurchase',
+        validatePurchase_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ValidateIAPPurchaseRequest.fromBuffer(value),
+        ($0.ValidateIAPPurchaseResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ValidateIAPSubscriptionRequest,
+            $0.ValidateIAPSubscriptionResponse>(
+        'ValidateSubscription',
+        validateSubscription_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ValidateIAPSubscriptionRequest.fromBuffer(value),
+        ($0.ValidateIAPSubscriptionResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.ValidatePurchaseAppleRequest,
             $0.ValidatePurchaseResponse>(
         'ValidatePurchaseApple',
@@ -1937,6 +2042,14 @@ abstract class NakamaServiceBase extends $grpc.Service {
   $async.Future<$0.Session> authenticateGoogle(
       $grpc.ServiceCall call, $0.AuthenticateGoogleRequest request);
 
+  $async.Future<$0.Session> authenticate_Pre($grpc.ServiceCall $call,
+      $async.Future<$0.AuthenticateRequest> $request) async {
+    return authenticate($call, await $request);
+  }
+
+  $async.Future<$0.Session> authenticate(
+      $grpc.ServiceCall call, $0.AuthenticateRequest request);
+
   $async.Future<$0.Session> authenticateSteam_Pre($grpc.ServiceCall $call,
       $async.Future<$0.AuthenticateSteamRequest> $request) async {
     return authenticateSteam($call, await $request);
@@ -2120,13 +2233,13 @@ abstract class NakamaServiceBase extends $grpc.Service {
   $async.Future<$1.Empty> leaveGroup(
       $grpc.ServiceCall call, $0.LeaveGroupRequest request);
 
-  $async.Future<$1.Empty> linkApple_Pre(
-      $grpc.ServiceCall $call, $async.Future<$0.AccountApple> $request) async {
+  $async.Future<$1.Empty> linkApple_Pre($grpc.ServiceCall $call,
+      $async.Future<$0.LinkAppleRequest> $request) async {
     return linkApple($call, await $request);
   }
 
   $async.Future<$1.Empty> linkApple(
-      $grpc.ServiceCall call, $0.AccountApple request);
+      $grpc.ServiceCall call, $0.LinkAppleRequest request);
 
   $async.Future<$1.Empty> linkCustom_Pre(
       $grpc.ServiceCall $call, $async.Future<$0.AccountCustom> $request) async {
@@ -2135,6 +2248,14 @@ abstract class NakamaServiceBase extends $grpc.Service {
 
   $async.Future<$1.Empty> linkCustom(
       $grpc.ServiceCall call, $0.AccountCustom request);
+
+  $async.Future<$1.Empty> link_Pre($grpc.ServiceCall $call,
+      $async.Future<$0.AccountProvider> $request) async {
+    return link($call, await $request);
+  }
+
+  $async.Future<$1.Empty> link(
+      $grpc.ServiceCall call, $0.AccountProvider request);
 
   $async.Future<$1.Empty> linkDevice_Pre(
       $grpc.ServiceCall $call, $async.Future<$0.AccountDevice> $request) async {
@@ -2176,13 +2297,13 @@ abstract class NakamaServiceBase extends $grpc.Service {
   $async.Future<$1.Empty> linkGameCenter(
       $grpc.ServiceCall call, $0.AccountGameCenter request);
 
-  $async.Future<$1.Empty> linkGoogle_Pre(
-      $grpc.ServiceCall $call, $async.Future<$0.AccountGoogle> $request) async {
+  $async.Future<$1.Empty> linkGoogle_Pre($grpc.ServiceCall $call,
+      $async.Future<$0.LinkGoogleRequest> $request) async {
     return linkGoogle($call, await $request);
   }
 
   $async.Future<$1.Empty> linkGoogle(
-      $grpc.ServiceCall call, $0.AccountGoogle request);
+      $grpc.ServiceCall call, $0.LinkGoogleRequest request);
 
   $async.Future<$1.Empty> linkSteam_Pre($grpc.ServiceCall $call,
       $async.Future<$0.LinkSteamRequest> $request) async {
@@ -2381,6 +2502,14 @@ abstract class NakamaServiceBase extends $grpc.Service {
   $async.Future<$1.Empty> unlinkCustom(
       $grpc.ServiceCall call, $0.AccountCustom request);
 
+  $async.Future<$1.Empty> unlink_Pre($grpc.ServiceCall $call,
+      $async.Future<$0.AccountProvider> $request) async {
+    return unlink($call, await $request);
+  }
+
+  $async.Future<$1.Empty> unlink(
+      $grpc.ServiceCall call, $0.AccountProvider request);
+
   $async.Future<$1.Empty> unlinkDevice_Pre(
       $grpc.ServiceCall $call, $async.Future<$0.AccountDevice> $request) async {
     return unlinkDevice($call, await $request);
@@ -2452,6 +2581,24 @@ abstract class NakamaServiceBase extends $grpc.Service {
 
   $async.Future<$1.Empty> updateGroup(
       $grpc.ServiceCall call, $0.UpdateGroupRequest request);
+
+  $async.Future<$0.ValidateIAPPurchaseResponse> validatePurchase_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ValidateIAPPurchaseRequest> $request) async {
+    return validatePurchase($call, await $request);
+  }
+
+  $async.Future<$0.ValidateIAPPurchaseResponse> validatePurchase(
+      $grpc.ServiceCall call, $0.ValidateIAPPurchaseRequest request);
+
+  $async.Future<$0.ValidateIAPSubscriptionResponse> validateSubscription_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ValidateIAPSubscriptionRequest> $request) async {
+    return validateSubscription($call, await $request);
+  }
+
+  $async.Future<$0.ValidateIAPSubscriptionResponse> validateSubscription(
+      $grpc.ServiceCall call, $0.ValidateIAPSubscriptionRequest request);
 
   $async.Future<$0.ValidatePurchaseResponse> validatePurchaseApple_Pre(
       $grpc.ServiceCall $call,

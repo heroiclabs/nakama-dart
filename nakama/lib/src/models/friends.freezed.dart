@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'friends.dart';
@@ -9,6 +9,7 @@ part of 'friends.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $FriendsListCopyWith<FriendsList> get copyWith => _$FriendsListCopyWithImpl<Frie
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FriendsList&&(identical(other.cursor, cursor) || other.cursor == cursor)&&const DeepCollectionEquality().equals(other.friends, friends));
+  final _this = this as FriendsList;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FriendsList&&(identical(other.cursor, _this.cursor) || other.cursor == _this.cursor)&&const DeepCollectionEquality().equals(other.friends, _this.friends));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,cursor,const DeepCollectionEquality().hash(friends));
+int get hashCode {
+  final _this = this as FriendsList;
+  return Object.hash(runtimeType,_this.cursor,const DeepCollectionEquality().hash(_this.friends));
+}
 
 @override
 String toString() {
-  return 'FriendsList(cursor: $cursor, friends: $friends)';
+  final _this = this as FriendsList;
+  return 'FriendsList(cursor: ${_this.cursor}, friends: ${_this.friends})';
 }
 
 
@@ -66,7 +72,7 @@ class _$FriendsListCopyWithImpl<$Res>
 /// Create a copy of FriendsList
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? cursor = freezed,Object? friends = null,}) {
-  return _then(_self.copyWith(
+  return _then(FriendsList(
 cursor: freezed == cursor ? _self.cursor : cursor // ignore: cast_nullable_to_non_nullable
 as String?,friends: null == friends ? _self.friends : friends // ignore: cast_nullable_to_non_nullable
 as List<Friend>,
@@ -204,7 +210,7 @@ return $default(_that.cursor,_that.friends);case _:
 @JsonSerializable()
 
 class _FriendsList extends FriendsList {
-  const _FriendsList({this.cursor, final  List<Friend> friends = const <Friend>[]}): _friends = friends,super._();
+  const _FriendsList({this.cursor,  List<Friend> friends = const <Friend>[]}): _friends = friends,super._();
   factory _FriendsList.fromJson(Map<String, dynamic> json) => _$FriendsListFromJson(json);
 
 @override final  String? cursor;
@@ -229,16 +235,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FriendsList&&(identical(other.cursor, cursor) || other.cursor == cursor)&&const DeepCollectionEquality().equals(other._friends, _friends));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FriendsList&&(identical(other.cursor, cursor) || other.cursor == cursor)&&const DeepCollectionEquality().equals(other.friends, _friends));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,cursor,const DeepCollectionEquality().hash(_friends));
+int get hashCode {
+    return Object.hash(runtimeType,cursor,const DeepCollectionEquality().hash(_friends));
+}
 
 @override
 String toString() {
-  return 'FriendsList(cursor: $cursor, friends: $friends)';
+    return 'FriendsList(cursor: $cursor, friends: $friends)';
 }
 
 
@@ -294,16 +302,21 @@ $FriendCopyWith<Friend> get copyWith => _$FriendCopyWithImpl<Friend>(this as Fri
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Friend&&(identical(other.state, state) || other.state == state)&&(identical(other.updateTime, updateTime) || other.updateTime == updateTime)&&(identical(other.user, user) || other.user == user));
+  final _this = this as Friend;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Friend&&(identical(other.state, _this.state) || other.state == _this.state)&&(identical(other.updateTime, _this.updateTime) || other.updateTime == _this.updateTime)&&(identical(other.user, _this.user) || other.user == _this.user));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,state,updateTime,user);
+int get hashCode {
+  final _this = this as Friend;
+  return Object.hash(runtimeType,_this.state,_this.updateTime,_this.user);
+}
 
 @override
 String toString() {
-  return 'Friend(state: $state, updateTime: $updateTime, user: $user)';
+  final _this = this as Friend;
+  return 'Friend(state: ${_this.state}, updateTime: ${_this.updateTime}, user: ${_this.user})';
 }
 
 
@@ -332,7 +345,7 @@ class _$FriendCopyWithImpl<$Res>
 /// Create a copy of Friend
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? state = null,Object? updateTime = null,Object? user = null,}) {
-  return _then(_self.copyWith(
+  return _then(Friend(
 state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
 as FriendshipState,updateTime: null == updateTime ? _self.updateTime : updateTime // ignore: cast_nullable_to_non_nullable
 as DateTime,user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
@@ -500,16 +513,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Friend&&(identical(other.state, state) || other.state == state)&&(identical(other.updateTime, updateTime) || other.updateTime == updateTime)&&(identical(other.user, user) || other.user == user));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Friend&&(identical(other.state, state) || other.state == state)&&(identical(other.updateTime, updateTime) || other.updateTime == updateTime)&&(identical(other.user, user) || other.user == user));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,state,updateTime,user);
+int get hashCode {
+    return Object.hash(runtimeType,state,updateTime,user);
+}
 
 @override
 String toString() {
-  return 'Friend(state: $state, updateTime: $updateTime, user: $user)';
+    return 'Friend(state: $state, updateTime: $updateTime, user: $user)';
 }
 
 
@@ -575,16 +590,21 @@ $FriendsOfFriendsListCopyWith<FriendsOfFriendsList> get copyWith => _$FriendsOfF
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FriendsOfFriendsList&&(identical(other.cursor, cursor) || other.cursor == cursor)&&const DeepCollectionEquality().equals(other.friendsOfFriends, friendsOfFriends));
+  final _this = this as FriendsOfFriendsList;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FriendsOfFriendsList&&(identical(other.cursor, _this.cursor) || other.cursor == _this.cursor)&&const DeepCollectionEquality().equals(other.friendsOfFriends, _this.friendsOfFriends));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,cursor,const DeepCollectionEquality().hash(friendsOfFriends));
+int get hashCode {
+  final _this = this as FriendsOfFriendsList;
+  return Object.hash(runtimeType,_this.cursor,const DeepCollectionEquality().hash(_this.friendsOfFriends));
+}
 
 @override
 String toString() {
-  return 'FriendsOfFriendsList(cursor: $cursor, friendsOfFriends: $friendsOfFriends)';
+  final _this = this as FriendsOfFriendsList;
+  return 'FriendsOfFriendsList(cursor: ${_this.cursor}, friendsOfFriends: ${_this.friendsOfFriends})';
 }
 
 
@@ -613,7 +633,7 @@ class _$FriendsOfFriendsListCopyWithImpl<$Res>
 /// Create a copy of FriendsOfFriendsList
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? cursor = freezed,Object? friendsOfFriends = null,}) {
-  return _then(_self.copyWith(
+  return _then(FriendsOfFriendsList(
 cursor: freezed == cursor ? _self.cursor : cursor // ignore: cast_nullable_to_non_nullable
 as String?,friendsOfFriends: null == friendsOfFriends ? _self.friendsOfFriends : friendsOfFriends // ignore: cast_nullable_to_non_nullable
 as List<FriendOfFriend>,
@@ -751,7 +771,7 @@ return $default(_that.cursor,_that.friendsOfFriends);case _:
 @JsonSerializable()
 
 class _FriendsOfFriendsList extends FriendsOfFriendsList {
-  const _FriendsOfFriendsList({@JsonKey(name: 'cursor') this.cursor, @JsonKey(name: 'friends_of_friends') final  List<FriendOfFriend> friendsOfFriends = const <FriendOfFriend>[]}): _friendsOfFriends = friendsOfFriends,super._();
+  const _FriendsOfFriendsList({@JsonKey(name: 'cursor') this.cursor, @JsonKey(name: 'friends_of_friends')  List<FriendOfFriend> friendsOfFriends = const <FriendOfFriend>[]}): _friendsOfFriends = friendsOfFriends,super._();
   factory _FriendsOfFriendsList.fromJson(Map<String, dynamic> json) => _$FriendsOfFriendsListFromJson(json);
 
 @override@JsonKey(name: 'cursor') final  String? cursor;
@@ -776,16 +796,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FriendsOfFriendsList&&(identical(other.cursor, cursor) || other.cursor == cursor)&&const DeepCollectionEquality().equals(other._friendsOfFriends, _friendsOfFriends));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FriendsOfFriendsList&&(identical(other.cursor, cursor) || other.cursor == cursor)&&const DeepCollectionEquality().equals(other.friendsOfFriends, _friendsOfFriends));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,cursor,const DeepCollectionEquality().hash(_friendsOfFriends));
+int get hashCode {
+    return Object.hash(runtimeType,cursor,const DeepCollectionEquality().hash(_friendsOfFriends));
+}
 
 @override
 String toString() {
-  return 'FriendsOfFriendsList(cursor: $cursor, friendsOfFriends: $friendsOfFriends)';
+    return 'FriendsOfFriendsList(cursor: $cursor, friendsOfFriends: $friendsOfFriends)';
 }
 
 
@@ -843,16 +865,21 @@ $FriendOfFriendCopyWith<FriendOfFriend> get copyWith => _$FriendOfFriendCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FriendOfFriend&&(identical(other.referrer, referrer) || other.referrer == referrer)&&(identical(other.user, user) || other.user == user));
+  final _this = this as FriendOfFriend;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FriendOfFriend&&(identical(other.referrer, _this.referrer) || other.referrer == _this.referrer)&&(identical(other.user, _this.user) || other.user == _this.user));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,referrer,user);
+int get hashCode {
+  final _this = this as FriendOfFriend;
+  return Object.hash(runtimeType,_this.referrer,_this.user);
+}
 
 @override
 String toString() {
-  return 'FriendOfFriend(referrer: $referrer, user: $user)';
+  final _this = this as FriendOfFriend;
+  return 'FriendOfFriend(referrer: ${_this.referrer}, user: ${_this.user})';
 }
 
 
@@ -881,7 +908,7 @@ class _$FriendOfFriendCopyWithImpl<$Res>
 /// Create a copy of FriendOfFriend
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? referrer = freezed,Object? user = null,}) {
-  return _then(_self.copyWith(
+  return _then(FriendOfFriend(
 referrer: freezed == referrer ? _self.referrer : referrer // ignore: cast_nullable_to_non_nullable
 as String?,user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
 as User,
@@ -1049,16 +1076,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FriendOfFriend&&(identical(other.referrer, referrer) || other.referrer == referrer)&&(identical(other.user, user) || other.user == user));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FriendOfFriend&&(identical(other.referrer, referrer) || other.referrer == referrer)&&(identical(other.user, user) || other.user == user));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,referrer,user);
+int get hashCode {
+    return Object.hash(runtimeType,referrer,user);
+}
 
 @override
 String toString() {
-  return 'FriendOfFriend(referrer: $referrer, user: $user)';
+    return 'FriendOfFriend(referrer: $referrer, user: $user)';
 }
 
 

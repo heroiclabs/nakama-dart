@@ -14,17 +14,10 @@ _ExperimentList _$ExperimentListFromJson(Map<String, dynamic> json) =>
     );
 
 Map<String, dynamic> _$ExperimentListToJson(_ExperimentList instance) =>
-    <String, dynamic>{
-      'experiments': instance.experiments,
-    };
+    <String, dynamic>{'experiments': instance.experiments};
 
-_Experiment _$ExperimentFromJson(Map<String, dynamic> json) => _Experiment(
-      name: json['name'] as String?,
-      value: json['value'] as String?,
-    );
+_Experiment _$ExperimentFromJson(Map<String, dynamic> json) =>
+    _Experiment(name: json['name'] as String?, value: json['value'] as String?);
 
 Map<String, dynamic> _$ExperimentToJson(_Experiment instance) =>
-    <String, dynamic>{
-      'name': instance.name,
-      'value': instance.value,
-    };
+    <String, dynamic>{'name': instance.name, 'value': instance.value};

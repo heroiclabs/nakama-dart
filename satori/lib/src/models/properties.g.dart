@@ -7,16 +7,16 @@ part of 'properties.dart';
 // **************************************************************************
 
 _Properties _$PropertiesFromJson(Map<String, dynamic> json) => _Properties(
-      $default: (json[r'$default'] as Map<String, dynamic>?)?.map(
-        (k, e) => MapEntry(k, e as String),
-      ),
-      custom: (json['custom'] as Map<String, dynamic>?)?.map(
-        (k, e) => MapEntry(k, e as String),
-      ),
-      computed: (json['computed'] as Map<String, dynamic>?)?.map(
-        (k, e) => MapEntry(k, e as String),
-      ),
-    );
+  $default: (json[r'$default'] as Map<String, dynamic>?)?.map(
+    (k, e) => MapEntry(k, e as String),
+  ),
+  custom: (json['custom'] as Map<String, dynamic>?)?.map(
+    (k, e) => MapEntry(k, e as String),
+  ),
+  computed: (json['computed'] as Map<String, dynamic>?)?.map(
+    (k, e) => MapEntry(k, e as String),
+  ),
+);
 
 Map<String, dynamic> _$PropertiesToJson(_Properties instance) =>
     <String, dynamic>{

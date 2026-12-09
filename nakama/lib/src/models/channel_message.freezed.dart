@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'channel_message.dart';
@@ -9,6 +9,7 @@ part of 'channel_message.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $ChannelMessageCopyWith<ChannelMessage> get copyWith => _$ChannelMessageCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChannelMessage&&(identical(other.channelId, channelId) || other.channelId == channelId)&&(identical(other.messageId, messageId) || other.messageId == messageId)&&(identical(other.code, code) || other.code == code)&&(identical(other.senderId, senderId) || other.senderId == senderId)&&(identical(other.username, username) || other.username == username)&&(identical(other.content, content) || other.content == content)&&(identical(other.createTime, createTime) || other.createTime == createTime)&&(identical(other.updateTime, updateTime) || other.updateTime == updateTime)&&(identical(other.persistent, persistent) || other.persistent == persistent)&&(identical(other.roomName, roomName) || other.roomName == roomName)&&(identical(other.groupId, groupId) || other.groupId == groupId)&&(identical(other.userIdOne, userIdOne) || other.userIdOne == userIdOne)&&(identical(other.userIdTwo, userIdTwo) || other.userIdTwo == userIdTwo));
+  final _this = this as ChannelMessage;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChannelMessage&&(identical(other.channelId, _this.channelId) || other.channelId == _this.channelId)&&(identical(other.messageId, _this.messageId) || other.messageId == _this.messageId)&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.senderId, _this.senderId) || other.senderId == _this.senderId)&&(identical(other.username, _this.username) || other.username == _this.username)&&(identical(other.content, _this.content) || other.content == _this.content)&&(identical(other.createTime, _this.createTime) || other.createTime == _this.createTime)&&(identical(other.updateTime, _this.updateTime) || other.updateTime == _this.updateTime)&&(identical(other.persistent, _this.persistent) || other.persistent == _this.persistent)&&(identical(other.roomName, _this.roomName) || other.roomName == _this.roomName)&&(identical(other.groupId, _this.groupId) || other.groupId == _this.groupId)&&(identical(other.userIdOne, _this.userIdOne) || other.userIdOne == _this.userIdOne)&&(identical(other.userIdTwo, _this.userIdTwo) || other.userIdTwo == _this.userIdTwo));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,channelId,messageId,code,senderId,username,content,createTime,updateTime,persistent,roomName,groupId,userIdOne,userIdTwo);
+int get hashCode {
+  final _this = this as ChannelMessage;
+  return Object.hash(runtimeType,_this.channelId,_this.messageId,_this.code,_this.senderId,_this.username,_this.content,_this.createTime,_this.updateTime,_this.persistent,_this.roomName,_this.groupId,_this.userIdOne,_this.userIdTwo);
+}
 
 @override
 String toString() {
-  return 'ChannelMessage(channelId: $channelId, messageId: $messageId, code: $code, senderId: $senderId, username: $username, content: $content, createTime: $createTime, updateTime: $updateTime, persistent: $persistent, roomName: $roomName, groupId: $groupId, userIdOne: $userIdOne, userIdTwo: $userIdTwo)';
+  final _this = this as ChannelMessage;
+  return 'ChannelMessage(channelId: ${_this.channelId}, messageId: ${_this.messageId}, code: ${_this.code}, senderId: ${_this.senderId}, username: ${_this.username}, content: ${_this.content}, createTime: ${_this.createTime}, updateTime: ${_this.updateTime}, persistent: ${_this.persistent}, roomName: ${_this.roomName}, groupId: ${_this.groupId}, userIdOne: ${_this.userIdOne}, userIdTwo: ${_this.userIdTwo})';
 }
 
 
@@ -66,7 +72,7 @@ class _$ChannelMessageCopyWithImpl<$Res>
 /// Create a copy of ChannelMessage
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? channelId = null,Object? messageId = null,Object? code = null,Object? senderId = null,Object? username = null,Object? content = null,Object? createTime = null,Object? updateTime = null,Object? persistent = null,Object? roomName = freezed,Object? groupId = freezed,Object? userIdOne = freezed,Object? userIdTwo = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ChannelMessage(
 channelId: null == channelId ? _self.channelId : channelId // ignore: cast_nullable_to_non_nullable
 as String,messageId: null == messageId ? _self.messageId : messageId // ignore: cast_nullable_to_non_nullable
 as String,code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
@@ -245,16 +251,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChannelMessage&&(identical(other.channelId, channelId) || other.channelId == channelId)&&(identical(other.messageId, messageId) || other.messageId == messageId)&&(identical(other.code, code) || other.code == code)&&(identical(other.senderId, senderId) || other.senderId == senderId)&&(identical(other.username, username) || other.username == username)&&(identical(other.content, content) || other.content == content)&&(identical(other.createTime, createTime) || other.createTime == createTime)&&(identical(other.updateTime, updateTime) || other.updateTime == updateTime)&&(identical(other.persistent, persistent) || other.persistent == persistent)&&(identical(other.roomName, roomName) || other.roomName == roomName)&&(identical(other.groupId, groupId) || other.groupId == groupId)&&(identical(other.userIdOne, userIdOne) || other.userIdOne == userIdOne)&&(identical(other.userIdTwo, userIdTwo) || other.userIdTwo == userIdTwo));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChannelMessage&&(identical(other.channelId, channelId) || other.channelId == channelId)&&(identical(other.messageId, messageId) || other.messageId == messageId)&&(identical(other.code, code) || other.code == code)&&(identical(other.senderId, senderId) || other.senderId == senderId)&&(identical(other.username, username) || other.username == username)&&(identical(other.content, content) || other.content == content)&&(identical(other.createTime, createTime) || other.createTime == createTime)&&(identical(other.updateTime, updateTime) || other.updateTime == updateTime)&&(identical(other.persistent, persistent) || other.persistent == persistent)&&(identical(other.roomName, roomName) || other.roomName == roomName)&&(identical(other.groupId, groupId) || other.groupId == groupId)&&(identical(other.userIdOne, userIdOne) || other.userIdOne == userIdOne)&&(identical(other.userIdTwo, userIdTwo) || other.userIdTwo == userIdTwo));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,channelId,messageId,code,senderId,username,content,createTime,updateTime,persistent,roomName,groupId,userIdOne,userIdTwo);
+int get hashCode {
+    return Object.hash(runtimeType,channelId,messageId,code,senderId,username,content,createTime,updateTime,persistent,roomName,groupId,userIdOne,userIdTwo);
+}
 
 @override
 String toString() {
-  return 'ChannelMessage(channelId: $channelId, messageId: $messageId, code: $code, senderId: $senderId, username: $username, content: $content, createTime: $createTime, updateTime: $updateTime, persistent: $persistent, roomName: $roomName, groupId: $groupId, userIdOne: $userIdOne, userIdTwo: $userIdTwo)';
+    return 'ChannelMessage(channelId: $channelId, messageId: $messageId, code: $code, senderId: $senderId, username: $username, content: $content, createTime: $createTime, updateTime: $updateTime, persistent: $persistent, roomName: $roomName, groupId: $groupId, userIdOne: $userIdOne, userIdTwo: $userIdTwo)';
 }
 
 
@@ -321,16 +329,21 @@ $ChannelMessageListCopyWith<ChannelMessageList> get copyWith => _$ChannelMessage
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChannelMessageList&&const DeepCollectionEquality().equals(other.messages, messages)&&(identical(other.nextCursor, nextCursor) || other.nextCursor == nextCursor)&&(identical(other.prevCursor, prevCursor) || other.prevCursor == prevCursor)&&(identical(other.cacheableCursor, cacheableCursor) || other.cacheableCursor == cacheableCursor));
+  final _this = this as ChannelMessageList;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChannelMessageList&&const DeepCollectionEquality().equals(other.messages, _this.messages)&&(identical(other.nextCursor, _this.nextCursor) || other.nextCursor == _this.nextCursor)&&(identical(other.prevCursor, _this.prevCursor) || other.prevCursor == _this.prevCursor)&&(identical(other.cacheableCursor, _this.cacheableCursor) || other.cacheableCursor == _this.cacheableCursor));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(messages),nextCursor,prevCursor,cacheableCursor);
+int get hashCode {
+  final _this = this as ChannelMessageList;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.messages),_this.nextCursor,_this.prevCursor,_this.cacheableCursor);
+}
 
 @override
 String toString() {
-  return 'ChannelMessageList(messages: $messages, nextCursor: $nextCursor, prevCursor: $prevCursor, cacheableCursor: $cacheableCursor)';
+  final _this = this as ChannelMessageList;
+  return 'ChannelMessageList(messages: ${_this.messages}, nextCursor: ${_this.nextCursor}, prevCursor: ${_this.prevCursor}, cacheableCursor: ${_this.cacheableCursor})';
 }
 
 
@@ -359,7 +372,7 @@ class _$ChannelMessageListCopyWithImpl<$Res>
 /// Create a copy of ChannelMessageList
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? messages = null,Object? nextCursor = freezed,Object? prevCursor = freezed,Object? cacheableCursor = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ChannelMessageList(
 messages: null == messages ? _self.messages : messages // ignore: cast_nullable_to_non_nullable
 as List<ChannelMessage>,nextCursor: freezed == nextCursor ? _self.nextCursor : nextCursor // ignore: cast_nullable_to_non_nullable
 as String?,prevCursor: freezed == prevCursor ? _self.prevCursor : prevCursor // ignore: cast_nullable_to_non_nullable
@@ -499,7 +512,7 @@ return $default(_that.messages,_that.nextCursor,_that.prevCursor,_that.cacheable
 @JsonSerializable()
 
 class _ChannelMessageList extends ChannelMessageList {
-  const _ChannelMessageList({@JsonKey(name: 'messages') final  List<ChannelMessage> messages = const <ChannelMessage>[], @JsonKey(name: 'next_cursor') required this.nextCursor, @JsonKey(name: 'prev_cursor') required this.prevCursor, @JsonKey(name: 'cacheable_cursor') required this.cacheableCursor}): _messages = messages,super._();
+  const _ChannelMessageList({@JsonKey(name: 'messages')  List<ChannelMessage> messages = const <ChannelMessage>[], @JsonKey(name: 'next_cursor') required this.nextCursor, @JsonKey(name: 'prev_cursor') required this.prevCursor, @JsonKey(name: 'cacheable_cursor') required this.cacheableCursor}): _messages = messages,super._();
   factory _ChannelMessageList.fromJson(Map<String, dynamic> json) => _$ChannelMessageListFromJson(json);
 
  final  List<ChannelMessage> _messages;
@@ -526,16 +539,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChannelMessageList&&const DeepCollectionEquality().equals(other._messages, _messages)&&(identical(other.nextCursor, nextCursor) || other.nextCursor == nextCursor)&&(identical(other.prevCursor, prevCursor) || other.prevCursor == prevCursor)&&(identical(other.cacheableCursor, cacheableCursor) || other.cacheableCursor == cacheableCursor));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChannelMessageList&&const DeepCollectionEquality().equals(other.messages, _messages)&&(identical(other.nextCursor, nextCursor) || other.nextCursor == nextCursor)&&(identical(other.prevCursor, prevCursor) || other.prevCursor == prevCursor)&&(identical(other.cacheableCursor, cacheableCursor) || other.cacheableCursor == cacheableCursor));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_messages),nextCursor,prevCursor,cacheableCursor);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_messages),nextCursor,prevCursor,cacheableCursor);
+}
 
 @override
 String toString() {
-  return 'ChannelMessageList(messages: $messages, nextCursor: $nextCursor, prevCursor: $prevCursor, cacheableCursor: $cacheableCursor)';
+    return 'ChannelMessageList(messages: $messages, nextCursor: $nextCursor, prevCursor: $prevCursor, cacheableCursor: $cacheableCursor)';
 }
 
 

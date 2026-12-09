@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'account.dart';
@@ -9,6 +9,7 @@ part of 'account.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $AccountCopyWith<Account> get copyWith => _$AccountCopyWithImpl<Account>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Account&&(identical(other.wallet, wallet) || other.wallet == wallet)&&(identical(other.email, email) || other.email == email)&&const DeepCollectionEquality().equals(other.devices, devices)&&(identical(other.customId, customId) || other.customId == customId)&&(identical(other.verifyTime, verifyTime) || other.verifyTime == verifyTime)&&(identical(other.disableTime, disableTime) || other.disableTime == disableTime)&&(identical(other.user, user) || other.user == user));
+  final _this = this as Account;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Account&&(identical(other.wallet, _this.wallet) || other.wallet == _this.wallet)&&(identical(other.email, _this.email) || other.email == _this.email)&&const DeepCollectionEquality().equals(other.devices, _this.devices)&&(identical(other.customId, _this.customId) || other.customId == _this.customId)&&(identical(other.verifyTime, _this.verifyTime) || other.verifyTime == _this.verifyTime)&&(identical(other.disableTime, _this.disableTime) || other.disableTime == _this.disableTime)&&(identical(other.user, _this.user) || other.user == _this.user));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,wallet,email,const DeepCollectionEquality().hash(devices),customId,verifyTime,disableTime,user);
+int get hashCode {
+  final _this = this as Account;
+  return Object.hash(runtimeType,_this.wallet,_this.email,const DeepCollectionEquality().hash(_this.devices),_this.customId,_this.verifyTime,_this.disableTime,_this.user);
+}
 
 @override
 String toString() {
-  return 'Account(wallet: $wallet, email: $email, devices: $devices, customId: $customId, verifyTime: $verifyTime, disableTime: $disableTime, user: $user)';
+  final _this = this as Account;
+  return 'Account(wallet: ${_this.wallet}, email: ${_this.email}, devices: ${_this.devices}, customId: ${_this.customId}, verifyTime: ${_this.verifyTime}, disableTime: ${_this.disableTime}, user: ${_this.user})';
 }
 
 
@@ -66,7 +72,7 @@ class _$AccountCopyWithImpl<$Res>
 /// Create a copy of Account
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? wallet = freezed,Object? email = freezed,Object? devices = freezed,Object? customId = freezed,Object? verifyTime = freezed,Object? disableTime = freezed,Object? user = null,}) {
-  return _then(_self.copyWith(
+  return _then(Account(
 wallet: freezed == wallet ? _self.wallet : wallet // ignore: cast_nullable_to_non_nullable
 as String?,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String?,devices: freezed == devices ? _self.devices : devices // ignore: cast_nullable_to_non_nullable
@@ -218,7 +224,7 @@ return $default(_that.wallet,_that.email,_that.devices,_that.customId,_that.veri
 @JsonSerializable()
 
 class _Account extends Account {
-  const _Account({@JsonKey(name: 'wallet') this.wallet, @JsonKey(name: 'email') this.email, @JsonKey(name: 'devices') final  List<Device>? devices, @JsonKey(name: 'custom_id') this.customId, @JsonKey(name: 'verify_time') this.verifyTime, @JsonKey(name: 'disable_time') this.disableTime, required this.user}): _devices = devices,super._();
+  const _Account({@JsonKey(name: 'wallet') this.wallet, @JsonKey(name: 'email') this.email, @JsonKey(name: 'devices')  List<Device>? devices, @JsonKey(name: 'custom_id') this.customId, @JsonKey(name: 'verify_time') this.verifyTime, @JsonKey(name: 'disable_time') this.disableTime, required this.user}): _devices = devices,super._();
   factory _Account.fromJson(Map<String, dynamic> json) => _$AccountFromJson(json);
 
 @override@JsonKey(name: 'wallet') final  String? wallet;
@@ -250,16 +256,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Account&&(identical(other.wallet, wallet) || other.wallet == wallet)&&(identical(other.email, email) || other.email == email)&&const DeepCollectionEquality().equals(other._devices, _devices)&&(identical(other.customId, customId) || other.customId == customId)&&(identical(other.verifyTime, verifyTime) || other.verifyTime == verifyTime)&&(identical(other.disableTime, disableTime) || other.disableTime == disableTime)&&(identical(other.user, user) || other.user == user));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Account&&(identical(other.wallet, wallet) || other.wallet == wallet)&&(identical(other.email, email) || other.email == email)&&const DeepCollectionEquality().equals(other.devices, _devices)&&(identical(other.customId, customId) || other.customId == customId)&&(identical(other.verifyTime, verifyTime) || other.verifyTime == verifyTime)&&(identical(other.disableTime, disableTime) || other.disableTime == disableTime)&&(identical(other.user, user) || other.user == user));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,wallet,email,const DeepCollectionEquality().hash(_devices),customId,verifyTime,disableTime,user);
+int get hashCode {
+    return Object.hash(runtimeType,wallet,email,const DeepCollectionEquality().hash(_devices),customId,verifyTime,disableTime,user);
+}
 
 @override
 String toString() {
-  return 'Account(wallet: $wallet, email: $email, devices: $devices, customId: $customId, verifyTime: $verifyTime, disableTime: $disableTime, user: $user)';
+    return 'Account(wallet: $wallet, email: $email, devices: $devices, customId: $customId, verifyTime: $verifyTime, disableTime: $disableTime, user: $user)';
 }
 
 
@@ -329,16 +337,21 @@ $DeviceCopyWith<Device> get copyWith => _$DeviceCopyWithImpl<Device>(this as Dev
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Device&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.vars, vars));
+  final _this = this as Device;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Device&&(identical(other.id, _this.id) || other.id == _this.id)&&const DeepCollectionEquality().equals(other.vars, _this.vars));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,const DeepCollectionEquality().hash(vars));
+int get hashCode {
+  final _this = this as Device;
+  return Object.hash(runtimeType,_this.id,const DeepCollectionEquality().hash(_this.vars));
+}
 
 @override
 String toString() {
-  return 'Device(id: $id, vars: $vars)';
+  final _this = this as Device;
+  return 'Device(id: ${_this.id}, vars: ${_this.vars})';
 }
 
 
@@ -367,7 +380,7 @@ class _$DeviceCopyWithImpl<$Res>
 /// Create a copy of Device
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? vars = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(Device(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,vars: freezed == vars ? _self.vars : vars // ignore: cast_nullable_to_non_nullable
 as Map<String, dynamic>?,
@@ -505,7 +518,7 @@ return $default(_that.id,_that.vars);case _:
 @JsonSerializable()
 
 class _Device extends Device {
-  const _Device({required this.id, final  Map<String, dynamic>? vars}): _vars = vars,super._();
+  const _Device({required this.id,  Map<String, dynamic>? vars}): _vars = vars,super._();
   factory _Device.fromJson(Map<String, dynamic> json) => _$DeviceFromJson(json);
 
 @override final  String id;
@@ -532,16 +545,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Device&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other._vars, _vars));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Device&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.vars, _vars));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,const DeepCollectionEquality().hash(_vars));
+int get hashCode {
+    return Object.hash(runtimeType,id,const DeepCollectionEquality().hash(_vars));
+}
 
 @override
 String toString() {
-  return 'Device(id: $id, vars: $vars)';
+    return 'Device(id: $id, vars: $vars)';
 }
 
 
@@ -597,16 +612,21 @@ $UserCopyWith<User> get copyWith => _$UserCopyWithImpl<User>(this as User, _$ide
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is User&&(identical(other.id, id) || other.id == id)&&(identical(other.username, username) || other.username == username)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.langTag, langTag) || other.langTag == langTag)&&(identical(other.location, location) || other.location == location)&&(identical(other.timezone, timezone) || other.timezone == timezone)&&(identical(other.metadata, metadata) || other.metadata == metadata)&&(identical(other.facebookId, facebookId) || other.facebookId == facebookId)&&(identical(other.googleId, googleId) || other.googleId == googleId)&&(identical(other.gamecenterId, gamecenterId) || other.gamecenterId == gamecenterId)&&(identical(other.steamId, steamId) || other.steamId == steamId)&&(identical(other.online, online) || other.online == online)&&(identical(other.edgeCount, edgeCount) || other.edgeCount == edgeCount)&&(identical(other.createTime, createTime) || other.createTime == createTime)&&(identical(other.updateTime, updateTime) || other.updateTime == updateTime)&&(identical(other.facebookInstantGameId, facebookInstantGameId) || other.facebookInstantGameId == facebookInstantGameId)&&(identical(other.appleId, appleId) || other.appleId == appleId));
+  final _this = this as User;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is User&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.username, _this.username) || other.username == _this.username)&&(identical(other.displayName, _this.displayName) || other.displayName == _this.displayName)&&(identical(other.avatarUrl, _this.avatarUrl) || other.avatarUrl == _this.avatarUrl)&&(identical(other.langTag, _this.langTag) || other.langTag == _this.langTag)&&(identical(other.location, _this.location) || other.location == _this.location)&&(identical(other.timezone, _this.timezone) || other.timezone == _this.timezone)&&(identical(other.metadata, _this.metadata) || other.metadata == _this.metadata)&&(identical(other.facebookId, _this.facebookId) || other.facebookId == _this.facebookId)&&(identical(other.googleId, _this.googleId) || other.googleId == _this.googleId)&&(identical(other.gamecenterId, _this.gamecenterId) || other.gamecenterId == _this.gamecenterId)&&(identical(other.steamId, _this.steamId) || other.steamId == _this.steamId)&&(identical(other.online, _this.online) || other.online == _this.online)&&(identical(other.edgeCount, _this.edgeCount) || other.edgeCount == _this.edgeCount)&&(identical(other.createTime, _this.createTime) || other.createTime == _this.createTime)&&(identical(other.updateTime, _this.updateTime) || other.updateTime == _this.updateTime)&&(identical(other.facebookInstantGameId, _this.facebookInstantGameId) || other.facebookInstantGameId == _this.facebookInstantGameId)&&(identical(other.appleId, _this.appleId) || other.appleId == _this.appleId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,username,displayName,avatarUrl,langTag,location,timezone,metadata,facebookId,googleId,gamecenterId,steamId,online,edgeCount,createTime,updateTime,facebookInstantGameId,appleId);
+int get hashCode {
+  final _this = this as User;
+  return Object.hash(runtimeType,_this.id,_this.username,_this.displayName,_this.avatarUrl,_this.langTag,_this.location,_this.timezone,_this.metadata,_this.facebookId,_this.googleId,_this.gamecenterId,_this.steamId,_this.online,_this.edgeCount,_this.createTime,_this.updateTime,_this.facebookInstantGameId,_this.appleId);
+}
 
 @override
 String toString() {
-  return 'User(id: $id, username: $username, displayName: $displayName, avatarUrl: $avatarUrl, langTag: $langTag, location: $location, timezone: $timezone, metadata: $metadata, facebookId: $facebookId, googleId: $googleId, gamecenterId: $gamecenterId, steamId: $steamId, online: $online, edgeCount: $edgeCount, createTime: $createTime, updateTime: $updateTime, facebookInstantGameId: $facebookInstantGameId, appleId: $appleId)';
+  final _this = this as User;
+  return 'User(id: ${_this.id}, username: ${_this.username}, displayName: ${_this.displayName}, avatarUrl: ${_this.avatarUrl}, langTag: ${_this.langTag}, location: ${_this.location}, timezone: ${_this.timezone}, metadata: ${_this.metadata}, facebookId: ${_this.facebookId}, googleId: ${_this.googleId}, gamecenterId: ${_this.gamecenterId}, steamId: ${_this.steamId}, online: ${_this.online}, edgeCount: ${_this.edgeCount}, createTime: ${_this.createTime}, updateTime: ${_this.updateTime}, facebookInstantGameId: ${_this.facebookInstantGameId}, appleId: ${_this.appleId})';
 }
 
 
@@ -635,7 +655,7 @@ class _$UserCopyWithImpl<$Res>
 /// Create a copy of User
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? username = freezed,Object? displayName = freezed,Object? avatarUrl = freezed,Object? langTag = freezed,Object? location = freezed,Object? timezone = freezed,Object? metadata = freezed,Object? facebookId = freezed,Object? googleId = freezed,Object? gamecenterId = freezed,Object? steamId = freezed,Object? online = null,Object? edgeCount = null,Object? createTime = freezed,Object? updateTime = freezed,Object? facebookInstantGameId = freezed,Object? appleId = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(User(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,username: freezed == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
 as String?,displayName: freezed == displayName ? _self.displayName : displayName // ignore: cast_nullable_to_non_nullable
@@ -824,16 +844,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _User&&(identical(other.id, id) || other.id == id)&&(identical(other.username, username) || other.username == username)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.langTag, langTag) || other.langTag == langTag)&&(identical(other.location, location) || other.location == location)&&(identical(other.timezone, timezone) || other.timezone == timezone)&&(identical(other.metadata, metadata) || other.metadata == metadata)&&(identical(other.facebookId, facebookId) || other.facebookId == facebookId)&&(identical(other.googleId, googleId) || other.googleId == googleId)&&(identical(other.gamecenterId, gamecenterId) || other.gamecenterId == gamecenterId)&&(identical(other.steamId, steamId) || other.steamId == steamId)&&(identical(other.online, online) || other.online == online)&&(identical(other.edgeCount, edgeCount) || other.edgeCount == edgeCount)&&(identical(other.createTime, createTime) || other.createTime == createTime)&&(identical(other.updateTime, updateTime) || other.updateTime == updateTime)&&(identical(other.facebookInstantGameId, facebookInstantGameId) || other.facebookInstantGameId == facebookInstantGameId)&&(identical(other.appleId, appleId) || other.appleId == appleId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _User&&(identical(other.id, id) || other.id == id)&&(identical(other.username, username) || other.username == username)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.langTag, langTag) || other.langTag == langTag)&&(identical(other.location, location) || other.location == location)&&(identical(other.timezone, timezone) || other.timezone == timezone)&&(identical(other.metadata, metadata) || other.metadata == metadata)&&(identical(other.facebookId, facebookId) || other.facebookId == facebookId)&&(identical(other.googleId, googleId) || other.googleId == googleId)&&(identical(other.gamecenterId, gamecenterId) || other.gamecenterId == gamecenterId)&&(identical(other.steamId, steamId) || other.steamId == steamId)&&(identical(other.online, online) || other.online == online)&&(identical(other.edgeCount, edgeCount) || other.edgeCount == edgeCount)&&(identical(other.createTime, createTime) || other.createTime == createTime)&&(identical(other.updateTime, updateTime) || other.updateTime == updateTime)&&(identical(other.facebookInstantGameId, facebookInstantGameId) || other.facebookInstantGameId == facebookInstantGameId)&&(identical(other.appleId, appleId) || other.appleId == appleId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,username,displayName,avatarUrl,langTag,location,timezone,metadata,facebookId,googleId,gamecenterId,steamId,online,edgeCount,createTime,updateTime,facebookInstantGameId,appleId);
+int get hashCode {
+    return Object.hash(runtimeType,id,username,displayName,avatarUrl,langTag,location,timezone,metadata,facebookId,googleId,gamecenterId,steamId,online,edgeCount,createTime,updateTime,facebookInstantGameId,appleId);
+}
 
 @override
 String toString() {
-  return 'User(id: $id, username: $username, displayName: $displayName, avatarUrl: $avatarUrl, langTag: $langTag, location: $location, timezone: $timezone, metadata: $metadata, facebookId: $facebookId, googleId: $googleId, gamecenterId: $gamecenterId, steamId: $steamId, online: $online, edgeCount: $edgeCount, createTime: $createTime, updateTime: $updateTime, facebookInstantGameId: $facebookInstantGameId, appleId: $appleId)';
+    return 'User(id: $id, username: $username, displayName: $displayName, avatarUrl: $avatarUrl, langTag: $langTag, location: $location, timezone: $timezone, metadata: $metadata, facebookId: $facebookId, googleId: $googleId, gamecenterId: $gamecenterId, steamId: $steamId, online: $online, edgeCount: $edgeCount, createTime: $createTime, updateTime: $updateTime, facebookInstantGameId: $facebookInstantGameId, appleId: $appleId)';
 }
 
 

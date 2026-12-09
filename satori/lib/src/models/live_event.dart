@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:satori/src/rest/satori_api.gen.dart';
+import 'package:satori/src/rest/satori_api.gen.dart' as api;
 
 part 'live_event.freezed.dart';
 part 'live_event.g.dart';
@@ -16,8 +16,8 @@ abstract class LiveEventList with _$LiveEventList {
   factory LiveEventList.fromJson(Map<String, dynamic> json) =>
       _$LiveEventListFromJson(json);
 
-  factory LiveEventList.fromDto(ApiLiveEventList dto) => LiveEventList(
-        liveEvents: dto.liveEvents!.map((e) => LiveEvent.fromDto(e)).toList(),
+  factory LiveEventList.fromDto(api.LiveEventList dto) => LiveEventList(
+        liveEvents: dto.liveEvents.map((e) => LiveEvent.fromDto(e)).toList(),
       );
 }
 
@@ -46,7 +46,7 @@ abstract class LiveEvent with _$LiveEvent {
   factory LiveEvent.fromJson(Map<String, dynamic> json) =>
       _$LiveEventFromJson(json);
 
-  factory LiveEvent.fromDto(ApiLiveEvent dto) => LiveEvent(
+  factory LiveEvent.fromDto(api.LiveEvent dto) => LiveEvent(
         activeEndTimeSec: dto.activeEndTimeSec,
         activeStartTimeSec: dto.activeStartTimeSec,
         description: dto.description,

@@ -8,12 +8,12 @@ import 'package:satori/src/models/live_event.dart';
 import 'package:satori/src/models/message.dart';
 import 'package:satori/src/models/properties.dart';
 import 'package:satori/src/models/session.dart';
-import 'package:satori/src/rest/satori_api.gen.dart';
+import 'package:satori/src/rest/satori_api.gen.dart' as api;
 import 'package:satori/src/satori_client/satori_client.dart';
 
 /// A REST client to interact with the API in Satori.
 class SatoriRestApiClient extends SatoriBaseClient {
-  late final SatoriApiClient _api;
+  late final api.ApiClient _api;
   late final String _host;
   late final int _port;
   late final bool _ssl;
@@ -65,7 +65,7 @@ class SatoriRestApiClient extends SatoriBaseClient {
       },
     ));
 
-    _api = SatoriApiClient(dio, baseUrl: baseUrl.toString());
+    _api = api.ApiClient(dio, baseUrl: baseUrl.toString());
   }
 
   @override
@@ -78,11 +78,11 @@ class SatoriRestApiClient extends SatoriBaseClient {
     _session = null;
 
     final response = await _api.authenticate(
-      body: ApiAuthenticateRequest(
-        id: id,
-        defaultValue: defaultProperties,
-        custom: customProperties,
-        noSession: null,
+      body: api.AuthenticateRequest(
+        id: id ?? '',
+        default_: defaultProperties ?? {},
+        custom: customProperties ?? {},
+        noSession: false,
       ),
     );
 
@@ -96,7 +96,7 @@ class SatoriRestApiClient extends SatoriBaseClient {
     _session = session;
 
     await _api.authenticateLogout(
-      body: ApiAuthenticateLogoutRequest(
+      body: api.AuthenticateLogoutRequest(
         token: session.token,
         refreshToken: session.refreshToken,
       ),
@@ -112,7 +112,7 @@ class SatoriRestApiClient extends SatoriBaseClient {
     _session = null;
 
     final response = await _api.authenticateRefresh(
-      body: ApiAuthenticateRefreshRequest(
+      body: api.AuthenticateRefreshRequest(
         refreshToken: session.refreshToken,
       ),
     );
@@ -130,7 +130,7 @@ class SatoriRestApiClient extends SatoriBaseClient {
     _session = session;
 
     await _api.event(
-      body: ApiEventRequest(
+      body: api.EventRequest(
         events: [event.toApiEvent()],
       ),
     );
@@ -144,7 +144,7 @@ class SatoriRestApiClient extends SatoriBaseClient {
     _session = session;
 
     await _api.event(
-      body: ApiEventRequest(
+      body: api.EventRequest(
         events: events.map((e) => e.toApiEvent()).toList(),
       ),
     );
@@ -163,8 +163,7 @@ class SatoriRestApiClient extends SatoriBaseClient {
     final response = await _api.getExperiments(names: []);
     return ExperimentList(
       experiments:
-          response.experiments?.map((e) => Experiment.fromDto(e)).toList() ??
-              [],
+          response.experiments.map((e) => Experiment.fromDto(e)).toList(),
     );
   }
 
@@ -178,8 +177,7 @@ class SatoriRestApiClient extends SatoriBaseClient {
     final response = await _api.getExperiments(names: names);
     return ExperimentList(
       experiments:
-          response.experiments?.map((e) => Experiment.fromDto(e)).toList() ??
-              [],
+          response.experiments.map((e) => Experiment.fromDto(e)).toList(),
     );
   }
 
@@ -192,10 +190,10 @@ class SatoriRestApiClient extends SatoriBaseClient {
     _session = session;
 
     final response = await _api.getFlags(names: [name]);
-    if (response.flags == null || response.flags!.isEmpty) {
+    if (response.flags.isEmpty) {
       return Flag(name: name, value: defaultValue);
     }
-    return Flag.fromDto(response.flags!.first);
+    return Flag.fromDto(response.flags.first);
   }
 
   @override
@@ -207,7 +205,7 @@ class SatoriRestApiClient extends SatoriBaseClient {
 
     final response = await _api.getFlags(names: names.isEmpty ? [] : names);
     return FlagList(
-      flags: response.flags?.map((e) => Flag.fromDto(e)).toList() ?? [],
+      flags: response.flags.map((e) => Flag.fromDto(e)).toList(),
     );
   }
 
@@ -232,9 +230,9 @@ class SatoriRestApiClient extends SatoriBaseClient {
     _session = session;
 
     final response = await _api.identify(
-      body: ApiIdentifyRequest(
+      body: api.IdentifyRequest(
         id: id,
-        defaultValue: defaultProperties,
+        default_: defaultProperties,
         custom: customProperties,
       ),
     );
@@ -262,8 +260,8 @@ class SatoriRestApiClient extends SatoriBaseClient {
     _session = session;
 
     await _api.updateProperties(
-      body: ApiUpdatePropertiesRequest(
-        defaultValue: defaultProperties,
+      body: api.UpdatePropertiesRequest(
+        default_: defaultProperties,
         custom: customProperties,
         recompute: recompute,
       ),
@@ -281,7 +279,7 @@ class SatoriRestApiClient extends SatoriBaseClient {
       limit: limit,
       cursor: cursor,
     );
-    return response.messages?.map((e) => Message.fromDto(e)).toList() ?? [];
+    return response.messages.map((e) => Message.fromDto(e)).toList();
   }
 
   Future<void> deleteMessage({
@@ -302,10 +300,58 @@ class SatoriRestApiClient extends SatoriBaseClient {
 
     await _api.updateMessage(
       id: id,
-      body: ApiUpdateMessageRequest(
-        consumeTime: consumeTime,
-        readTime: readTime,
+      body: api.UpdateMessageRequest(
+        id: id,
+        consumeTime: consumeTime ?? '0',
+        readTime: readTime ?? '0',
       ),
     );
+  }
+
+  @override
+  Future<void> joinLiveEvent({
+    required Session session,
+    required String id,
+  }) async {
+    _session = session;
+    await _api.joinLiveEvent(id: id);
+  }
+
+  @override
+  Future<FlagOverrideList> getFlagOverrides({
+    required Session session,
+    List<String>? names,
+    List<String>? labels,
+  }) async {
+    _session = session;
+
+    final response = await _api.getFlagOverrides(
+      names: names ?? [],
+      labels: labels ?? [],
+    );
+    return FlagOverrideList.fromDto(response);
+  }
+
+  @override
+  Future<void> serverEvents({required List<Event> events}) async {
+    _session = null;
+
+    await _api.serverEvent(
+      body: api.EventRequest(
+        events: events.map((e) => e.toApiEvent()).toList(),
+      ),
+    );
+  }
+
+  @override
+  Future<void> healthcheck() async {
+    _session = null;
+    await _api.healthcheck();
+  }
+
+  @override
+  Future<void> readycheck() async {
+    _session = null;
+    await _api.readycheck();
   }
 }

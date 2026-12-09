@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'session.dart';
@@ -9,6 +9,7 @@ part of 'session.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $SessionCopyWith<Session> get copyWith => _$SessionCopyWithImpl<Session>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Session&&(identical(other.token, token) || other.token == token)&&(identical(other.refreshToken, refreshToken) || other.refreshToken == refreshToken)&&(identical(other.created, created) || other.created == created)&&const DeepCollectionEquality().equals(other.vars, vars)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.expiresAt, expiresAt) || other.expiresAt == expiresAt)&&(identical(other.refreshExpiresAt, refreshExpiresAt) || other.refreshExpiresAt == refreshExpiresAt));
+  final _this = this as Session;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Session&&(identical(other.token, _this.token) || other.token == _this.token)&&(identical(other.refreshToken, _this.refreshToken) || other.refreshToken == _this.refreshToken)&&(identical(other.created, _this.created) || other.created == _this.created)&&const DeepCollectionEquality().equals(other.vars, _this.vars)&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.expiresAt, _this.expiresAt) || other.expiresAt == _this.expiresAt)&&(identical(other.refreshExpiresAt, _this.refreshExpiresAt) || other.refreshExpiresAt == _this.refreshExpiresAt));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,token,refreshToken,created,const DeepCollectionEquality().hash(vars),userId,expiresAt,refreshExpiresAt);
+int get hashCode {
+  final _this = this as Session;
+  return Object.hash(runtimeType,_this.token,_this.refreshToken,_this.created,const DeepCollectionEquality().hash(_this.vars),_this.userId,_this.expiresAt,_this.refreshExpiresAt);
+}
 
 @override
 String toString() {
-  return 'Session(token: $token, refreshToken: $refreshToken, created: $created, vars: $vars, userId: $userId, expiresAt: $expiresAt, refreshExpiresAt: $refreshExpiresAt)';
+  final _this = this as Session;
+  return 'Session(token: ${_this.token}, refreshToken: ${_this.refreshToken}, created: ${_this.created}, vars: ${_this.vars}, userId: ${_this.userId}, expiresAt: ${_this.expiresAt}, refreshExpiresAt: ${_this.refreshExpiresAt})';
 }
 
 
@@ -63,7 +69,7 @@ class _$SessionCopyWithImpl<$Res>
 /// Create a copy of Session
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? token = null,Object? refreshToken = freezed,Object? created = null,Object? vars = freezed,Object? userId = null,Object? expiresAt = null,Object? refreshExpiresAt = null,}) {
-  return _then(_self.copyWith(
+  return _then(Session(
 token: null == token ? _self.token : token // ignore: cast_nullable_to_non_nullable
 as String,refreshToken: freezed == refreshToken ? _self.refreshToken : refreshToken // ignore: cast_nullable_to_non_nullable
 as String?,created: null == created ? _self.created : created // ignore: cast_nullable_to_non_nullable
@@ -206,7 +212,7 @@ return $default(_that.token,_that.refreshToken,_that.created,_that.vars,_that.us
 
 
 class _Session extends Session {
-   _Session({required this.token, required this.refreshToken, required this.created, required final  Map<String, String>? vars, required this.userId, required this.expiresAt, required this.refreshExpiresAt}): _vars = vars,super._();
+   _Session({required this.token, required this.refreshToken, required this.created, required  Map<String, String>? vars, required this.userId, required this.expiresAt, required this.refreshExpiresAt}): _vars = vars,super._();
   
 
 @override final  String token;
@@ -235,16 +241,18 @@ _$SessionCopyWith<_Session> get copyWith => __$SessionCopyWithImpl<_Session>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Session&&(identical(other.token, token) || other.token == token)&&(identical(other.refreshToken, refreshToken) || other.refreshToken == refreshToken)&&(identical(other.created, created) || other.created == created)&&const DeepCollectionEquality().equals(other._vars, _vars)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.expiresAt, expiresAt) || other.expiresAt == expiresAt)&&(identical(other.refreshExpiresAt, refreshExpiresAt) || other.refreshExpiresAt == refreshExpiresAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Session&&(identical(other.token, token) || other.token == token)&&(identical(other.refreshToken, refreshToken) || other.refreshToken == refreshToken)&&(identical(other.created, created) || other.created == created)&&const DeepCollectionEquality().equals(other.vars, _vars)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.expiresAt, expiresAt) || other.expiresAt == expiresAt)&&(identical(other.refreshExpiresAt, refreshExpiresAt) || other.refreshExpiresAt == refreshExpiresAt));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,token,refreshToken,created,const DeepCollectionEquality().hash(_vars),userId,expiresAt,refreshExpiresAt);
+int get hashCode {
+    return Object.hash(runtimeType,token,refreshToken,created,const DeepCollectionEquality().hash(_vars),userId,expiresAt,refreshExpiresAt);
+}
 
 @override
 String toString() {
-  return 'Session(token: $token, refreshToken: $refreshToken, created: $created, vars: $vars, userId: $userId, expiresAt: $expiresAt, refreshExpiresAt: $refreshExpiresAt)';
+    return 'Session(token: $token, refreshToken: $refreshToken, created: $created, vars: $vars, userId: $userId, expiresAt: $expiresAt, refreshExpiresAt: $refreshExpiresAt)';
 }
 
 

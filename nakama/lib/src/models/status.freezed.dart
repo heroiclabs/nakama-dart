@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'status.dart';
@@ -9,6 +9,7 @@ part of 'status.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -35,16 +36,21 @@ $UserPresenceCopyWith<UserPresence> get copyWith => _$UserPresenceCopyWithImpl<U
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserPresence&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.username, username) || other.username == username)&&(identical(other.persistence, persistence) || other.persistence == persistence)&&(identical(other.status, status) || other.status == status));
+  final _this = this as UserPresence;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserPresence&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.sessionId, _this.sessionId) || other.sessionId == _this.sessionId)&&(identical(other.username, _this.username) || other.username == _this.username)&&(identical(other.persistence, _this.persistence) || other.persistence == _this.persistence)&&(identical(other.status, _this.status) || other.status == _this.status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,userId,sessionId,username,persistence,status);
+int get hashCode {
+  final _this = this as UserPresence;
+  return Object.hash(runtimeType,_this.userId,_this.sessionId,_this.username,_this.persistence,_this.status);
+}
 
 @override
 String toString() {
-  return 'UserPresence(userId: $userId, sessionId: $sessionId, username: $username, persistence: $persistence, status: $status)';
+  final _this = this as UserPresence;
+  return 'UserPresence(userId: ${_this.userId}, sessionId: ${_this.sessionId}, username: ${_this.username}, persistence: ${_this.persistence}, status: ${_this.status})';
 }
 
 
@@ -73,7 +79,7 @@ class _$UserPresenceCopyWithImpl<$Res>
 /// Create a copy of UserPresence
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? userId = null,Object? sessionId = null,Object? username = null,Object? persistence = null,Object? status = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(UserPresence(
 userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
 as String,sessionId: null == sessionId ? _self.sessionId : sessionId // ignore: cast_nullable_to_non_nullable
 as String,username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
@@ -243,16 +249,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserPresence&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.username, username) || other.username == username)&&(identical(other.persistence, persistence) || other.persistence == persistence)&&(identical(other.status, status) || other.status == status));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserPresence&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.username, username) || other.username == username)&&(identical(other.persistence, persistence) || other.persistence == persistence)&&(identical(other.status, status) || other.status == status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,userId,sessionId,username,persistence,status);
+int get hashCode {
+    return Object.hash(runtimeType,userId,sessionId,username,persistence,status);
+}
 
 @override
 String toString() {
-  return 'UserPresence(userId: $userId, sessionId: $sessionId, username: $username, persistence: $persistence, status: $status)';
+    return 'UserPresence(userId: $userId, sessionId: $sessionId, username: $username, persistence: $persistence, status: $status)';
 }
 
 
@@ -310,16 +318,21 @@ $StatusPresenceEventCopyWith<StatusPresenceEvent> get copyWith => _$StatusPresen
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is StatusPresenceEvent&&const DeepCollectionEquality().equals(other.joins, joins)&&const DeepCollectionEquality().equals(other.leaves, leaves));
+  final _this = this as StatusPresenceEvent;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StatusPresenceEvent&&const DeepCollectionEquality().equals(other.joins, _this.joins)&&const DeepCollectionEquality().equals(other.leaves, _this.leaves));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(joins),const DeepCollectionEquality().hash(leaves));
+int get hashCode {
+  final _this = this as StatusPresenceEvent;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.joins),const DeepCollectionEquality().hash(_this.leaves));
+}
 
 @override
 String toString() {
-  return 'StatusPresenceEvent(joins: $joins, leaves: $leaves)';
+  final _this = this as StatusPresenceEvent;
+  return 'StatusPresenceEvent(joins: ${_this.joins}, leaves: ${_this.leaves})';
 }
 
 
@@ -348,7 +361,7 @@ class _$StatusPresenceEventCopyWithImpl<$Res>
 /// Create a copy of StatusPresenceEvent
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? joins = null,Object? leaves = null,}) {
-  return _then(_self.copyWith(
+  return _then(StatusPresenceEvent(
 joins: null == joins ? _self.joins : joins // ignore: cast_nullable_to_non_nullable
 as List<UserPresence>,leaves: null == leaves ? _self.leaves : leaves // ignore: cast_nullable_to_non_nullable
 as List<UserPresence>,
@@ -486,7 +499,7 @@ return $default(_that.joins,_that.leaves);case _:
 
 
 class _StatusPresenceEvent extends StatusPresenceEvent {
-  const _StatusPresenceEvent({required final  List<UserPresence> joins, required final  List<UserPresence> leaves}): _joins = joins,_leaves = leaves,super._();
+  const _StatusPresenceEvent({required  List<UserPresence> joins, required  List<UserPresence> leaves}): _joins = joins,_leaves = leaves,super._();
   
 
 /// New statuses for the user.
@@ -518,16 +531,18 @@ _$StatusPresenceEventCopyWith<_StatusPresenceEvent> get copyWith => __$StatusPre
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StatusPresenceEvent&&const DeepCollectionEquality().equals(other._joins, _joins)&&const DeepCollectionEquality().equals(other._leaves, _leaves));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StatusPresenceEvent&&const DeepCollectionEquality().equals(other.joins, _joins)&&const DeepCollectionEquality().equals(other.leaves, _leaves));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_joins),const DeepCollectionEquality().hash(_leaves));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_joins),const DeepCollectionEquality().hash(_leaves));
+}
 
 @override
 String toString() {
-  return 'StatusPresenceEvent(joins: $joins, leaves: $leaves)';
+    return 'StatusPresenceEvent(joins: $joins, leaves: $leaves)';
 }
 
 
@@ -584,16 +599,21 @@ $RealtimeStreamCopyWith<RealtimeStream> get copyWith => _$RealtimeStreamCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RealtimeStream&&(identical(other.mode, mode) || other.mode == mode)&&(identical(other.subject, subject) || other.subject == subject)&&(identical(other.subcontext, subcontext) || other.subcontext == subcontext)&&(identical(other.label, label) || other.label == label));
+  final _this = this as RealtimeStream;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RealtimeStream&&(identical(other.mode, _this.mode) || other.mode == _this.mode)&&(identical(other.subject, _this.subject) || other.subject == _this.subject)&&(identical(other.subcontext, _this.subcontext) || other.subcontext == _this.subcontext)&&(identical(other.label, _this.label) || other.label == _this.label));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,mode,subject,subcontext,label);
+int get hashCode {
+  final _this = this as RealtimeStream;
+  return Object.hash(runtimeType,_this.mode,_this.subject,_this.subcontext,_this.label);
+}
 
 @override
 String toString() {
-  return 'RealtimeStream(mode: $mode, subject: $subject, subcontext: $subcontext, label: $label)';
+  final _this = this as RealtimeStream;
+  return 'RealtimeStream(mode: ${_this.mode}, subject: ${_this.subject}, subcontext: ${_this.subcontext}, label: ${_this.label})';
 }
 
 
@@ -622,7 +642,7 @@ class _$RealtimeStreamCopyWithImpl<$Res>
 /// Create a copy of RealtimeStream
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? mode = null,Object? subject = null,Object? subcontext = null,Object? label = null,}) {
-  return _then(_self.copyWith(
+  return _then(RealtimeStream(
 mode: null == mode ? _self.mode : mode // ignore: cast_nullable_to_non_nullable
 as int,subject: null == subject ? _self.subject : subject // ignore: cast_nullable_to_non_nullable
 as String,subcontext: null == subcontext ? _self.subcontext : subcontext // ignore: cast_nullable_to_non_nullable
@@ -784,16 +804,18 @@ _$RealtimeStreamCopyWith<_RealtimeStream> get copyWith => __$RealtimeStreamCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RealtimeStream&&(identical(other.mode, mode) || other.mode == mode)&&(identical(other.subject, subject) || other.subject == subject)&&(identical(other.subcontext, subcontext) || other.subcontext == subcontext)&&(identical(other.label, label) || other.label == label));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RealtimeStream&&(identical(other.mode, mode) || other.mode == mode)&&(identical(other.subject, subject) || other.subject == subject)&&(identical(other.subcontext, subcontext) || other.subcontext == subcontext)&&(identical(other.label, label) || other.label == label));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,mode,subject,subcontext,label);
+int get hashCode {
+    return Object.hash(runtimeType,mode,subject,subcontext,label);
+}
 
 @override
 String toString() {
-  return 'RealtimeStream(mode: $mode, subject: $subject, subcontext: $subcontext, label: $label)';
+    return 'RealtimeStream(mode: $mode, subject: $subject, subcontext: $subcontext, label: $label)';
 }
 
 
@@ -852,16 +874,21 @@ $RealtimeStreamDataCopyWith<RealtimeStreamData> get copyWith => _$RealtimeStream
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RealtimeStreamData&&(identical(other.stream, stream) || other.stream == stream)&&(identical(other.sender, sender) || other.sender == sender)&&(identical(other.data, data) || other.data == data)&&(identical(other.reliable, reliable) || other.reliable == reliable));
+  final _this = this as RealtimeStreamData;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RealtimeStreamData&&(identical(other.stream, _this.stream) || other.stream == _this.stream)&&(identical(other.sender, _this.sender) || other.sender == _this.sender)&&(identical(other.data, _this.data) || other.data == _this.data)&&(identical(other.reliable, _this.reliable) || other.reliable == _this.reliable));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,stream,sender,data,reliable);
+int get hashCode {
+  final _this = this as RealtimeStreamData;
+  return Object.hash(runtimeType,_this.stream,_this.sender,_this.data,_this.reliable);
+}
 
 @override
 String toString() {
-  return 'RealtimeStreamData(stream: $stream, sender: $sender, data: $data, reliable: $reliable)';
+  final _this = this as RealtimeStreamData;
+  return 'RealtimeStreamData(stream: ${_this.stream}, sender: ${_this.sender}, data: ${_this.data}, reliable: ${_this.reliable})';
 }
 
 
@@ -890,7 +917,7 @@ class _$RealtimeStreamDataCopyWithImpl<$Res>
 /// Create a copy of RealtimeStreamData
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? stream = null,Object? sender = null,Object? data = null,Object? reliable = null,}) {
-  return _then(_self.copyWith(
+  return _then(RealtimeStreamData(
 stream: null == stream ? _self.stream : stream // ignore: cast_nullable_to_non_nullable
 as RealtimeStream,sender: null == sender ? _self.sender : sender // ignore: cast_nullable_to_non_nullable
 as UserPresence,data: null == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
@@ -1070,16 +1097,18 @@ _$RealtimeStreamDataCopyWith<_RealtimeStreamData> get copyWith => __$RealtimeStr
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RealtimeStreamData&&(identical(other.stream, stream) || other.stream == stream)&&(identical(other.sender, sender) || other.sender == sender)&&(identical(other.data, data) || other.data == data)&&(identical(other.reliable, reliable) || other.reliable == reliable));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RealtimeStreamData&&(identical(other.stream, stream) || other.stream == stream)&&(identical(other.sender, sender) || other.sender == sender)&&(identical(other.data, data) || other.data == data)&&(identical(other.reliable, reliable) || other.reliable == reliable));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,stream,sender,data,reliable);
+int get hashCode {
+    return Object.hash(runtimeType,stream,sender,data,reliable);
+}
 
 @override
 String toString() {
-  return 'RealtimeStreamData(stream: $stream, sender: $sender, data: $data, reliable: $reliable)';
+    return 'RealtimeStreamData(stream: $stream, sender: $sender, data: $data, reliable: $reliable)';
 }
 
 
@@ -1155,16 +1184,21 @@ $StreamPresenceEventCopyWith<StreamPresenceEvent> get copyWith => _$StreamPresen
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is StreamPresenceEvent&&(identical(other.stream, stream) || other.stream == stream)&&const DeepCollectionEquality().equals(other.joins, joins)&&const DeepCollectionEquality().equals(other.leaves, leaves));
+  final _this = this as StreamPresenceEvent;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StreamPresenceEvent&&(identical(other.stream, _this.stream) || other.stream == _this.stream)&&const DeepCollectionEquality().equals(other.joins, _this.joins)&&const DeepCollectionEquality().equals(other.leaves, _this.leaves));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,stream,const DeepCollectionEquality().hash(joins),const DeepCollectionEquality().hash(leaves));
+int get hashCode {
+  final _this = this as StreamPresenceEvent;
+  return Object.hash(runtimeType,_this.stream,const DeepCollectionEquality().hash(_this.joins),const DeepCollectionEquality().hash(_this.leaves));
+}
 
 @override
 String toString() {
-  return 'StreamPresenceEvent(stream: $stream, joins: $joins, leaves: $leaves)';
+  final _this = this as StreamPresenceEvent;
+  return 'StreamPresenceEvent(stream: ${_this.stream}, joins: ${_this.joins}, leaves: ${_this.leaves})';
 }
 
 
@@ -1193,7 +1227,7 @@ class _$StreamPresenceEventCopyWithImpl<$Res>
 /// Create a copy of StreamPresenceEvent
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? stream = null,Object? joins = null,Object? leaves = null,}) {
-  return _then(_self.copyWith(
+  return _then(StreamPresenceEvent(
 stream: null == stream ? _self.stream : stream // ignore: cast_nullable_to_non_nullable
 as RealtimeStream,joins: null == joins ? _self.joins : joins // ignore: cast_nullable_to_non_nullable
 as List<UserPresence>,leaves: null == leaves ? _self.leaves : leaves // ignore: cast_nullable_to_non_nullable
@@ -1341,7 +1375,7 @@ return $default(_that.stream,_that.joins,_that.leaves);case _:
 
 
 class _StreamPresenceEvent extends StreamPresenceEvent {
-  const _StreamPresenceEvent({required this.stream, required final  List<UserPresence> joins, required final  List<UserPresence> leaves}): _joins = joins,_leaves = leaves,super._();
+  const _StreamPresenceEvent({required this.stream, required  List<UserPresence> joins, required  List<UserPresence> leaves}): _joins = joins,_leaves = leaves,super._();
   
 
 /// The stream this presence event is for.
@@ -1375,16 +1409,18 @@ _$StreamPresenceEventCopyWith<_StreamPresenceEvent> get copyWith => __$StreamPre
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StreamPresenceEvent&&(identical(other.stream, stream) || other.stream == stream)&&const DeepCollectionEquality().equals(other._joins, _joins)&&const DeepCollectionEquality().equals(other._leaves, _leaves));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StreamPresenceEvent&&(identical(other.stream, stream) || other.stream == stream)&&const DeepCollectionEquality().equals(other.joins, _joins)&&const DeepCollectionEquality().equals(other.leaves, _leaves));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,stream,const DeepCollectionEquality().hash(_joins),const DeepCollectionEquality().hash(_leaves));
+int get hashCode {
+    return Object.hash(runtimeType,stream,const DeepCollectionEquality().hash(_joins),const DeepCollectionEquality().hash(_leaves));
+}
 
 @override
 String toString() {
-  return 'StreamPresenceEvent(stream: $stream, joins: $joins, leaves: $leaves)';
+    return 'StreamPresenceEvent(stream: $stream, joins: $joins, leaves: $leaves)';
 }
 
 

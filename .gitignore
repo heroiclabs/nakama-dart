@@ -86,5 +86,4 @@ tools/nakama_server/modules
 tool/nakama_server/.cookie
 
 # Satori
-satori/lib/swaggers/satori.swagger.json
 satori/tool/satori-gen
