@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'chat.dart';
@@ -9,6 +9,7 @@ part of 'chat.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -36,16 +37,21 @@ $ChannelCopyWith<Channel> get copyWith => _$ChannelCopyWithImpl<Channel>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Channel&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.presences, presences)&&(identical(other.self, self) || other.self == self)&&(identical(other.roomName, roomName) || other.roomName == roomName)&&(identical(other.groupId, groupId) || other.groupId == groupId)&&(identical(other.userIdOne, userIdOne) || other.userIdOne == userIdOne)&&(identical(other.userIdTwo, userIdTwo) || other.userIdTwo == userIdTwo));
+  final _this = this as Channel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Channel&&(identical(other.id, _this.id) || other.id == _this.id)&&const DeepCollectionEquality().equals(other.presences, _this.presences)&&(identical(other.self, _this.self) || other.self == _this.self)&&(identical(other.roomName, _this.roomName) || other.roomName == _this.roomName)&&(identical(other.groupId, _this.groupId) || other.groupId == _this.groupId)&&(identical(other.userIdOne, _this.userIdOne) || other.userIdOne == _this.userIdOne)&&(identical(other.userIdTwo, _this.userIdTwo) || other.userIdTwo == _this.userIdTwo));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,const DeepCollectionEquality().hash(presences),self,roomName,groupId,userIdOne,userIdTwo);
+int get hashCode {
+  final _this = this as Channel;
+  return Object.hash(runtimeType,_this.id,const DeepCollectionEquality().hash(_this.presences),_this.self,_this.roomName,_this.groupId,_this.userIdOne,_this.userIdTwo);
+}
 
 @override
 String toString() {
-  return 'Channel(id: $id, presences: $presences, self: $self, roomName: $roomName, groupId: $groupId, userIdOne: $userIdOne, userIdTwo: $userIdTwo)';
+  final _this = this as Channel;
+  return 'Channel(id: ${_this.id}, presences: ${_this.presences}, self: ${_this.self}, roomName: ${_this.roomName}, groupId: ${_this.groupId}, userIdOne: ${_this.userIdOne}, userIdTwo: ${_this.userIdTwo})';
 }
 
 
@@ -74,7 +80,7 @@ class _$ChannelCopyWithImpl<$Res>
 /// Create a copy of Channel
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? presences = null,Object? self = null,Object? roomName = null,Object? groupId = null,Object? userIdOne = null,Object? userIdTwo = null,}) {
-  return _then(_self.copyWith(
+  return _then(Channel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,presences: null == presences ? _self.presences : presences // ignore: cast_nullable_to_non_nullable
 as List<UserPresence>,self: null == self ? _self.self : self // ignore: cast_nullable_to_non_nullable
@@ -226,7 +232,7 @@ return $default(_that.id,_that.presences,_that.self,_that.roomName,_that.groupId
 
 
 class _Channel extends Channel {
-  const _Channel({@JsonKey(name: 'id') required this.id, @JsonKey(name: 'presences') required final  List<UserPresence> presences, @JsonKey(name: 'self') required this.self, @JsonKey(name: 'room_name') required this.roomName, @JsonKey(name: 'group_id') required this.groupId, @JsonKey(name: 'user_id_one') required this.userIdOne, @JsonKey(name: 'user_id_two') required this.userIdTwo}): _presences = presences,super._();
+  const _Channel({@JsonKey(name: 'id') required this.id, @JsonKey(name: 'presences') required  List<UserPresence> presences, @JsonKey(name: 'self') required this.self, @JsonKey(name: 'room_name') required this.roomName, @JsonKey(name: 'group_id') required this.groupId, @JsonKey(name: 'user_id_one') required this.userIdOne, @JsonKey(name: 'user_id_two') required this.userIdTwo}): _presences = presences,super._();
   
 
 /// The ID of the channel.
@@ -265,16 +271,18 @@ _$ChannelCopyWith<_Channel> get copyWith => __$ChannelCopyWithImpl<_Channel>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Channel&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other._presences, _presences)&&(identical(other.self, self) || other.self == self)&&(identical(other.roomName, roomName) || other.roomName == roomName)&&(identical(other.groupId, groupId) || other.groupId == groupId)&&(identical(other.userIdOne, userIdOne) || other.userIdOne == userIdOne)&&(identical(other.userIdTwo, userIdTwo) || other.userIdTwo == userIdTwo));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Channel&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.presences, _presences)&&(identical(other.self, self) || other.self == self)&&(identical(other.roomName, roomName) || other.roomName == roomName)&&(identical(other.groupId, groupId) || other.groupId == groupId)&&(identical(other.userIdOne, userIdOne) || other.userIdOne == userIdOne)&&(identical(other.userIdTwo, userIdTwo) || other.userIdTwo == userIdTwo));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,const DeepCollectionEquality().hash(_presences),self,roomName,groupId,userIdOne,userIdTwo);
+int get hashCode {
+    return Object.hash(runtimeType,id,const DeepCollectionEquality().hash(_presences),self,roomName,groupId,userIdOne,userIdTwo);
+}
 
 @override
 String toString() {
-  return 'Channel(id: $id, presences: $presences, self: $self, roomName: $roomName, groupId: $groupId, userIdOne: $userIdOne, userIdTwo: $userIdTwo)';
+    return 'Channel(id: $id, presences: $presences, self: $self, roomName: $roomName, groupId: $groupId, userIdOne: $userIdOne, userIdTwo: $userIdTwo)';
 }
 
 
@@ -352,16 +360,21 @@ $ChannelMessageAckCopyWith<ChannelMessageAck> get copyWith => _$ChannelMessageAc
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChannelMessageAck&&(identical(other.channelId, channelId) || other.channelId == channelId)&&(identical(other.messageId, messageId) || other.messageId == messageId)&&(identical(other.code, code) || other.code == code)&&(identical(other.username, username) || other.username == username)&&(identical(other.created, created) || other.created == created)&&(identical(other.updated, updated) || other.updated == updated)&&(identical(other.persistent, persistent) || other.persistent == persistent)&&(identical(other.roomName, roomName) || other.roomName == roomName)&&(identical(other.groupId, groupId) || other.groupId == groupId)&&(identical(other.userIdOne, userIdOne) || other.userIdOne == userIdOne)&&(identical(other.userIdTwo, userIdTwo) || other.userIdTwo == userIdTwo));
+  final _this = this as ChannelMessageAck;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChannelMessageAck&&(identical(other.channelId, _this.channelId) || other.channelId == _this.channelId)&&(identical(other.messageId, _this.messageId) || other.messageId == _this.messageId)&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.username, _this.username) || other.username == _this.username)&&(identical(other.created, _this.created) || other.created == _this.created)&&(identical(other.updated, _this.updated) || other.updated == _this.updated)&&(identical(other.persistent, _this.persistent) || other.persistent == _this.persistent)&&(identical(other.roomName, _this.roomName) || other.roomName == _this.roomName)&&(identical(other.groupId, _this.groupId) || other.groupId == _this.groupId)&&(identical(other.userIdOne, _this.userIdOne) || other.userIdOne == _this.userIdOne)&&(identical(other.userIdTwo, _this.userIdTwo) || other.userIdTwo == _this.userIdTwo));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,channelId,messageId,code,username,created,updated,persistent,roomName,groupId,userIdOne,userIdTwo);
+int get hashCode {
+  final _this = this as ChannelMessageAck;
+  return Object.hash(runtimeType,_this.channelId,_this.messageId,_this.code,_this.username,_this.created,_this.updated,_this.persistent,_this.roomName,_this.groupId,_this.userIdOne,_this.userIdTwo);
+}
 
 @override
 String toString() {
-  return 'ChannelMessageAck(channelId: $channelId, messageId: $messageId, code: $code, username: $username, created: $created, updated: $updated, persistent: $persistent, roomName: $roomName, groupId: $groupId, userIdOne: $userIdOne, userIdTwo: $userIdTwo)';
+  final _this = this as ChannelMessageAck;
+  return 'ChannelMessageAck(channelId: ${_this.channelId}, messageId: ${_this.messageId}, code: ${_this.code}, username: ${_this.username}, created: ${_this.created}, updated: ${_this.updated}, persistent: ${_this.persistent}, roomName: ${_this.roomName}, groupId: ${_this.groupId}, userIdOne: ${_this.userIdOne}, userIdTwo: ${_this.userIdTwo})';
 }
 
 
@@ -390,7 +403,7 @@ class _$ChannelMessageAckCopyWithImpl<$Res>
 /// Create a copy of ChannelMessageAck
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? channelId = null,Object? messageId = null,Object? code = null,Object? username = null,Object? created = null,Object? updated = null,Object? persistent = null,Object? roomName = null,Object? groupId = null,Object? userIdOne = null,Object? userIdTwo = null,}) {
-  return _then(_self.copyWith(
+  return _then(ChannelMessageAck(
 channelId: null == channelId ? _self.channelId : channelId // ignore: cast_nullable_to_non_nullable
 as String,messageId: null == messageId ? _self.messageId : messageId // ignore: cast_nullable_to_non_nullable
 as String,code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
@@ -573,16 +586,18 @@ _$ChannelMessageAckCopyWith<_ChannelMessageAck> get copyWith => __$ChannelMessag
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChannelMessageAck&&(identical(other.channelId, channelId) || other.channelId == channelId)&&(identical(other.messageId, messageId) || other.messageId == messageId)&&(identical(other.code, code) || other.code == code)&&(identical(other.username, username) || other.username == username)&&(identical(other.created, created) || other.created == created)&&(identical(other.updated, updated) || other.updated == updated)&&(identical(other.persistent, persistent) || other.persistent == persistent)&&(identical(other.roomName, roomName) || other.roomName == roomName)&&(identical(other.groupId, groupId) || other.groupId == groupId)&&(identical(other.userIdOne, userIdOne) || other.userIdOne == userIdOne)&&(identical(other.userIdTwo, userIdTwo) || other.userIdTwo == userIdTwo));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChannelMessageAck&&(identical(other.channelId, channelId) || other.channelId == channelId)&&(identical(other.messageId, messageId) || other.messageId == messageId)&&(identical(other.code, code) || other.code == code)&&(identical(other.username, username) || other.username == username)&&(identical(other.created, created) || other.created == created)&&(identical(other.updated, updated) || other.updated == updated)&&(identical(other.persistent, persistent) || other.persistent == persistent)&&(identical(other.roomName, roomName) || other.roomName == roomName)&&(identical(other.groupId, groupId) || other.groupId == groupId)&&(identical(other.userIdOne, userIdOne) || other.userIdOne == userIdOne)&&(identical(other.userIdTwo, userIdTwo) || other.userIdTwo == userIdTwo));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,channelId,messageId,code,username,created,updated,persistent,roomName,groupId,userIdOne,userIdTwo);
+int get hashCode {
+    return Object.hash(runtimeType,channelId,messageId,code,username,created,updated,persistent,roomName,groupId,userIdOne,userIdTwo);
+}
 
 @override
 String toString() {
-  return 'ChannelMessageAck(channelId: $channelId, messageId: $messageId, code: $code, username: $username, created: $created, updated: $updated, persistent: $persistent, roomName: $roomName, groupId: $groupId, userIdOne: $userIdOne, userIdTwo: $userIdTwo)';
+    return 'ChannelMessageAck(channelId: $channelId, messageId: $messageId, code: $code, username: $username, created: $created, updated: $updated, persistent: $persistent, roomName: $roomName, groupId: $groupId, userIdOne: $userIdOne, userIdTwo: $userIdTwo)';
 }
 
 

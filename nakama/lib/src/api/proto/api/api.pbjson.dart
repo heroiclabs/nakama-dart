@@ -104,6 +104,14 @@ const Account$json = {
       '6': '.google.protobuf.Timestamp',
       '10': 'disableTime'
     },
+    {
+      '1': 'providers',
+      '3': 8,
+      '4': 3,
+      '5': 11,
+      '6': '.nakama.api.AccountProviderIdentity',
+      '10': 'providers'
+    },
   ],
 };
 
@@ -114,7 +122,8 @@ final $typed_data.Uint8List accountDescriptor = $convert.base64Decode(
     'GS5uYWthbWEuYXBpLkFjY291bnREZXZpY2VSB2RldmljZXMSGwoJY3VzdG9tX2lkGAUgASgJUg'
     'hjdXN0b21JZBI7Cgt2ZXJpZnlfdGltZRgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3Rh'
     'bXBSCnZlcmlmeVRpbWUSPQoMZGlzYWJsZV90aW1lGAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLl'
-    'RpbWVzdGFtcFILZGlzYWJsZVRpbWU=');
+    'RpbWVzdGFtcFILZGlzYWJsZVRpbWUSQQoJcHJvdmlkZXJzGAggAygLMiMubmFrYW1hLmFwaS5B'
+    'Y2NvdW50UHJvdmlkZXJJZGVudGl0eVIJcHJvdmlkZXJz');
 
 @$core.Deprecated('Use accountRefreshDescriptor instead')
 const AccountRefresh$json = {
@@ -436,6 +445,63 @@ final $typed_data.Uint8List accountGoogleDescriptor = $convert.base64Decode(
     'FrYW1hLmFwaS5BY2NvdW50R29vZ2xlLlZhcnNFbnRyeVIEdmFycxo3CglWYXJzRW50cnkSEAoD'
     'a2V5GAEgASgJUgNrZXkSFAoFdmFsdWUYAiABKAlSBXZhbHVlOgI4AQ==');
 
+@$core.Deprecated('Use accountProviderIdentityDescriptor instead')
+const AccountProviderIdentity$json = {
+  '1': 'AccountProviderIdentity',
+  '2': [
+    {'1': 'provider', '3': 1, '4': 1, '5': 9, '10': 'provider'},
+    {'1': 'provider_user_id', '3': 2, '4': 1, '5': 9, '10': 'providerUserId'},
+  ],
+};
+
+/// Descriptor for `AccountProviderIdentity`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List accountProviderIdentityDescriptor =
+    $convert.base64Decode(
+        'ChdBY2NvdW50UHJvdmlkZXJJZGVudGl0eRIaCghwcm92aWRlchgBIAEoCVIIcHJvdmlkZXISKA'
+        'oQcHJvdmlkZXJfdXNlcl9pZBgCIAEoCVIOcHJvdmlkZXJVc2VySWQ=');
+
+@$core.Deprecated('Use accountProviderDescriptor instead')
+const AccountProvider$json = {
+  '1': 'AccountProvider',
+  '2': [
+    {'1': 'provider', '3': 1, '4': 1, '5': 9, '10': 'provider'},
+    {
+      '1': 'payload',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Struct',
+      '10': 'payload'
+    },
+    {
+      '1': 'vars',
+      '3': 3,
+      '4': 3,
+      '5': 11,
+      '6': '.nakama.api.AccountProvider.VarsEntry',
+      '10': 'vars'
+    },
+  ],
+  '3': [AccountProvider_VarsEntry$json],
+};
+
+@$core.Deprecated('Use accountProviderDescriptor instead')
+const AccountProvider_VarsEntry$json = {
+  '1': 'VarsEntry',
+  '2': [
+    {'1': 'key', '3': 1, '4': 1, '5': 9, '10': 'key'},
+    {'1': 'value', '3': 2, '4': 1, '5': 9, '10': 'value'},
+  ],
+  '7': {'7': true},
+};
+
+/// Descriptor for `AccountProvider`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List accountProviderDescriptor = $convert.base64Decode(
+    'Cg9BY2NvdW50UHJvdmlkZXISGgoIcHJvdmlkZXIYASABKAlSCHByb3ZpZGVyEjEKB3BheWxvYW'
+    'QYAiABKAsyFy5nb29nbGUucHJvdG9idWYuU3RydWN0UgdwYXlsb2FkEjkKBHZhcnMYAyADKAsy'
+    'JS5uYWthbWEuYXBpLkFjY291bnRQcm92aWRlci5WYXJzRW50cnlSBHZhcnMaNwoJVmFyc0VudH'
+    'J5EhAKA2tleRgBIAEoCVIDa2V5EhQKBXZhbHVlGAIgASgJUgV2YWx1ZToCOAE=');
+
 @$core.Deprecated('Use accountSteamDescriptor instead')
 const AccountSteam$json = {
   '1': 'AccountSteam',
@@ -567,6 +633,14 @@ const AuthenticateAppleRequest$json = {
       '10': 'create'
     },
     {'1': 'username', '3': 3, '4': 1, '5': 9, '10': 'username'},
+    {
+      '1': 'import_email',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.BoolValue',
+      '10': 'importEmail'
+    },
   ],
 };
 
@@ -574,7 +648,8 @@ const AuthenticateAppleRequest$json = {
 final $typed_data.Uint8List authenticateAppleRequestDescriptor = $convert.base64Decode(
     'ChhBdXRoZW50aWNhdGVBcHBsZVJlcXVlc3QSMgoHYWNjb3VudBgBIAEoCzIYLm5ha2FtYS5hcG'
     'kuQWNjb3VudEFwcGxlUgdhY2NvdW50EjIKBmNyZWF0ZRgCIAEoCzIaLmdvb2dsZS5wcm90b2J1'
-    'Zi5Cb29sVmFsdWVSBmNyZWF0ZRIaCgh1c2VybmFtZRgDIAEoCVIIdXNlcm5hbWU=');
+    'Zi5Cb29sVmFsdWVSBmNyZWF0ZRIaCgh1c2VybmFtZRgDIAEoCVIIdXNlcm5hbWUSPQoMaW1wb3'
+    'J0X2VtYWlsGAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLkJvb2xWYWx1ZVILaW1wb3J0RW1haWw=');
 
 @$core.Deprecated('Use authenticateCustomRequestDescriptor instead')
 const AuthenticateCustomRequest$json = {
@@ -695,6 +770,14 @@ const AuthenticateFacebookRequest$json = {
       '6': '.google.protobuf.BoolValue',
       '10': 'sync'
     },
+    {
+      '1': 'import_email',
+      '3': 5,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.BoolValue',
+      '10': 'importEmail'
+    },
   ],
 };
 
@@ -703,7 +786,8 @@ final $typed_data.Uint8List authenticateFacebookRequestDescriptor = $convert.bas
     'ChtBdXRoZW50aWNhdGVGYWNlYm9va1JlcXVlc3QSNQoHYWNjb3VudBgBIAEoCzIbLm5ha2FtYS'
     '5hcGkuQWNjb3VudEZhY2Vib29rUgdhY2NvdW50EjIKBmNyZWF0ZRgCIAEoCzIaLmdvb2dsZS5w'
     'cm90b2J1Zi5Cb29sVmFsdWVSBmNyZWF0ZRIaCgh1c2VybmFtZRgDIAEoCVIIdXNlcm5hbWUSLg'
-    'oEc3luYxgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5Cb29sVmFsdWVSBHN5bmM=');
+    'oEc3luYxgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5Cb29sVmFsdWVSBHN5bmMSPQoMaW1wb3J0'
+    'X2VtYWlsGAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLkJvb2xWYWx1ZVILaW1wb3J0RW1haWw=');
 
 @$core
     .Deprecated('Use authenticateFacebookInstantGameRequestDescriptor instead')
@@ -790,6 +874,14 @@ const AuthenticateGoogleRequest$json = {
       '10': 'create'
     },
     {'1': 'username', '3': 3, '4': 1, '5': 9, '10': 'username'},
+    {
+      '1': 'import_email',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.BoolValue',
+      '10': 'importEmail'
+    },
   ],
 };
 
@@ -797,7 +889,39 @@ const AuthenticateGoogleRequest$json = {
 final $typed_data.Uint8List authenticateGoogleRequestDescriptor = $convert.base64Decode(
     'ChlBdXRoZW50aWNhdGVHb29nbGVSZXF1ZXN0EjMKB2FjY291bnQYASABKAsyGS5uYWthbWEuYX'
     'BpLkFjY291bnRHb29nbGVSB2FjY291bnQSMgoGY3JlYXRlGAIgASgLMhouZ29vZ2xlLnByb3Rv'
-    'YnVmLkJvb2xWYWx1ZVIGY3JlYXRlEhoKCHVzZXJuYW1lGAMgASgJUgh1c2VybmFtZQ==');
+    'YnVmLkJvb2xWYWx1ZVIGY3JlYXRlEhoKCHVzZXJuYW1lGAMgASgJUgh1c2VybmFtZRI9CgxpbX'
+    'BvcnRfZW1haWwYBCABKAsyGi5nb29nbGUucHJvdG9idWYuQm9vbFZhbHVlUgtpbXBvcnRFbWFp'
+    'bA==');
+
+@$core.Deprecated('Use authenticateRequestDescriptor instead')
+const AuthenticateRequest$json = {
+  '1': 'AuthenticateRequest',
+  '2': [
+    {
+      '1': 'account',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.nakama.api.AccountProvider',
+      '10': 'account'
+    },
+    {
+      '1': 'create',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.BoolValue',
+      '10': 'create'
+    },
+    {'1': 'username', '3': 3, '4': 1, '5': 9, '10': 'username'},
+  ],
+};
+
+/// Descriptor for `AuthenticateRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List authenticateRequestDescriptor = $convert.base64Decode(
+    'ChNBdXRoZW50aWNhdGVSZXF1ZXN0EjUKB2FjY291bnQYASABKAsyGy5uYWthbWEuYXBpLkFjY2'
+    '91bnRQcm92aWRlclIHYWNjb3VudBIyCgZjcmVhdGUYAiABKAsyGi5nb29nbGUucHJvdG9idWYu'
+    'Qm9vbFZhbHVlUgZjcmVhdGUSGgoIdXNlcm5hbWUYAyABKAlSCHVzZXJuYW1l');
 
 @$core.Deprecated('Use authenticateSteamRequestDescriptor instead')
 const AuthenticateSteamRequest$json = {
@@ -1658,6 +1782,35 @@ const LeaveGroupRequest$json = {
 final $typed_data.Uint8List leaveGroupRequestDescriptor = $convert.base64Decode(
     'ChFMZWF2ZUdyb3VwUmVxdWVzdBIZCghncm91cF9pZBgBIAEoCVIHZ3JvdXBJZA==');
 
+@$core.Deprecated('Use linkAppleRequestDescriptor instead')
+const LinkAppleRequest$json = {
+  '1': 'LinkAppleRequest',
+  '2': [
+    {
+      '1': 'account',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.nakama.api.AccountApple',
+      '10': 'account'
+    },
+    {
+      '1': 'import_email',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.BoolValue',
+      '10': 'importEmail'
+    },
+  ],
+};
+
+/// Descriptor for `LinkAppleRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List linkAppleRequestDescriptor = $convert.base64Decode(
+    'ChBMaW5rQXBwbGVSZXF1ZXN0EjIKB2FjY291bnQYASABKAsyGC5uYWthbWEuYXBpLkFjY291bn'
+    'RBcHBsZVIHYWNjb3VudBI9CgxpbXBvcnRfZW1haWwYAiABKAsyGi5nb29nbGUucHJvdG9idWYu'
+    'Qm9vbFZhbHVlUgtpbXBvcnRFbWFpbA==');
+
 @$core.Deprecated('Use linkFacebookRequestDescriptor instead')
 const LinkFacebookRequest$json = {
   '1': 'LinkFacebookRequest',
@@ -1678,6 +1831,14 @@ const LinkFacebookRequest$json = {
       '6': '.google.protobuf.BoolValue',
       '10': 'sync'
     },
+    {
+      '1': 'import_email',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.BoolValue',
+      '10': 'importEmail'
+    },
   ],
 };
 
@@ -1685,7 +1846,37 @@ const LinkFacebookRequest$json = {
 final $typed_data.Uint8List linkFacebookRequestDescriptor = $convert.base64Decode(
     'ChNMaW5rRmFjZWJvb2tSZXF1ZXN0EjUKB2FjY291bnQYASABKAsyGy5uYWthbWEuYXBpLkFjY2'
     '91bnRGYWNlYm9va1IHYWNjb3VudBIuCgRzeW5jGAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLkJv'
-    'b2xWYWx1ZVIEc3luYw==');
+    'b2xWYWx1ZVIEc3luYxI9CgxpbXBvcnRfZW1haWwYAyABKAsyGi5nb29nbGUucHJvdG9idWYuQm'
+    '9vbFZhbHVlUgtpbXBvcnRFbWFpbA==');
+
+@$core.Deprecated('Use linkGoogleRequestDescriptor instead')
+const LinkGoogleRequest$json = {
+  '1': 'LinkGoogleRequest',
+  '2': [
+    {
+      '1': 'account',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.nakama.api.AccountGoogle',
+      '10': 'account'
+    },
+    {
+      '1': 'import_email',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.BoolValue',
+      '10': 'importEmail'
+    },
+  ],
+};
+
+/// Descriptor for `LinkGoogleRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List linkGoogleRequestDescriptor = $convert.base64Decode(
+    'ChFMaW5rR29vZ2xlUmVxdWVzdBIzCgdhY2NvdW50GAEgASgLMhkubmFrYW1hLmFwaS5BY2NvdW'
+    '50R29vZ2xlUgdhY2NvdW50Ej0KDGltcG9ydF9lbWFpbBgCIAEoCzIaLmdvb2dsZS5wcm90b2J1'
+    'Zi5Cb29sVmFsdWVSC2ltcG9ydEVtYWls');
 
 @$core.Deprecated('Use linkSteamRequestDescriptor instead')
 const LinkSteamRequest$json = {
@@ -3179,6 +3370,68 @@ final $typed_data.Uint8List validatePurchaseSamsungRequestDescriptor =
         'B1cmNoYXNlSWQSNAoHcGVyc2lzdBgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5Cb29sVmFsdWVS'
         'B3BlcnNpc3Q=');
 
+@$core.Deprecated('Use validateIAPPurchaseRequestDescriptor instead')
+const ValidateIAPPurchaseRequest$json = {
+  '1': 'ValidateIAPPurchaseRequest',
+  '2': [
+    {'1': 'provider', '3': 1, '4': 1, '5': 9, '10': 'provider'},
+    {
+      '1': 'payload',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Struct',
+      '10': 'payload'
+    },
+    {
+      '1': 'persist',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.BoolValue',
+      '10': 'persist'
+    },
+  ],
+};
+
+/// Descriptor for `ValidateIAPPurchaseRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List validateIAPPurchaseRequestDescriptor =
+    $convert.base64Decode(
+        'ChpWYWxpZGF0ZUlBUFB1cmNoYXNlUmVxdWVzdBIaCghwcm92aWRlchgBIAEoCVIIcHJvdmlkZX'
+        'ISMQoHcGF5bG9hZBgCIAEoCzIXLmdvb2dsZS5wcm90b2J1Zi5TdHJ1Y3RSB3BheWxvYWQSNAoH'
+        'cGVyc2lzdBgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5Cb29sVmFsdWVSB3BlcnNpc3Q=');
+
+@$core.Deprecated('Use validateIAPSubscriptionRequestDescriptor instead')
+const ValidateIAPSubscriptionRequest$json = {
+  '1': 'ValidateIAPSubscriptionRequest',
+  '2': [
+    {'1': 'provider', '3': 1, '4': 1, '5': 9, '10': 'provider'},
+    {
+      '1': 'payload',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Struct',
+      '10': 'payload'
+    },
+    {
+      '1': 'persist',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.BoolValue',
+      '10': 'persist'
+    },
+  ],
+};
+
+/// Descriptor for `ValidateIAPSubscriptionRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List validateIAPSubscriptionRequestDescriptor =
+    $convert.base64Decode(
+        'Ch5WYWxpZGF0ZUlBUFN1YnNjcmlwdGlvblJlcXVlc3QSGgoIcHJvdmlkZXIYASABKAlSCHByb3'
+        'ZpZGVyEjEKB3BheWxvYWQYAiABKAsyFy5nb29nbGUucHJvdG9idWYuU3RydWN0UgdwYXlsb2Fk'
+        'EjQKB3BlcnNpc3QYAyABKAsyGi5nb29nbGUucHJvdG9idWYuQm9vbFZhbHVlUgdwZXJzaXN0');
+
 @$core.Deprecated('Use validatedPurchaseDescriptor instead')
 const ValidatedPurchase$json = {
   '1': 'ValidatedPurchase',
@@ -3242,6 +3495,7 @@ const ValidatedPurchase$json = {
       '10': 'environment'
     },
     {'1': 'seen_before', '3': 11, '4': 1, '5': 8, '10': 'seenBefore'},
+    {'1': 'provider', '3': 12, '4': 1, '5': 9, '10': 'provider'},
   ],
 };
 
@@ -3256,7 +3510,8 @@ final $typed_data.Uint8List validatedPurchaseDescriptor = $convert.base64Decode(
     'c3RhbXBSCnVwZGF0ZVRpbWUSOwoLcmVmdW5kX3RpbWUYCCABKAsyGi5nb29nbGUucHJvdG9idW'
     'YuVGltZXN0YW1wUgpyZWZ1bmRUaW1lEisKEXByb3ZpZGVyX3Jlc3BvbnNlGAkgASgJUhBwcm92'
     'aWRlclJlc3BvbnNlEj4KC2Vudmlyb25tZW50GAogASgOMhwubmFrYW1hLmFwaS5TdG9yZUVudm'
-    'lyb25tZW50UgtlbnZpcm9ubWVudBIfCgtzZWVuX2JlZm9yZRgLIAEoCFIKc2VlbkJlZm9yZQ==');
+    'lyb25tZW50UgtlbnZpcm9ubWVudBIfCgtzZWVuX2JlZm9yZRgLIAEoCFIKc2VlbkJlZm9yZRIa'
+    'Cghwcm92aWRlchgMIAEoCVIIcHJvdmlkZXI=');
 
 @$core.Deprecated('Use validatePurchaseResponseDescriptor instead')
 const ValidatePurchaseResponse$json = {
@@ -3300,6 +3555,48 @@ final $typed_data.Uint8List validateSubscriptionResponseDescriptor =
         'ChxWYWxpZGF0ZVN1YnNjcmlwdGlvblJlc3BvbnNlElgKFnZhbGlkYXRlZF9zdWJzY3JpcHRpb2'
         '4YASABKAsyIS5uYWthbWEuYXBpLlZhbGlkYXRlZFN1YnNjcmlwdGlvblIVdmFsaWRhdGVkU3Vi'
         'c2NyaXB0aW9u');
+
+@$core.Deprecated('Use validateIAPPurchaseResponseDescriptor instead')
+const ValidateIAPPurchaseResponse$json = {
+  '1': 'ValidateIAPPurchaseResponse',
+  '2': [
+    {
+      '1': 'purchase',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.nakama.api.ValidatedPurchase',
+      '10': 'purchase'
+    },
+  ],
+};
+
+/// Descriptor for `ValidateIAPPurchaseResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List validateIAPPurchaseResponseDescriptor =
+    $convert.base64Decode(
+        'ChtWYWxpZGF0ZUlBUFB1cmNoYXNlUmVzcG9uc2USOQoIcHVyY2hhc2UYASADKAsyHS5uYWthbW'
+        'EuYXBpLlZhbGlkYXRlZFB1cmNoYXNlUghwdXJjaGFzZQ==');
+
+@$core.Deprecated('Use validateIAPSubscriptionResponseDescriptor instead')
+const ValidateIAPSubscriptionResponse$json = {
+  '1': 'ValidateIAPSubscriptionResponse',
+  '2': [
+    {
+      '1': 'subscription',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.nakama.api.ValidatedSubscription',
+      '10': 'subscription'
+    },
+  ],
+};
+
+/// Descriptor for `ValidateIAPSubscriptionResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List validateIAPSubscriptionResponseDescriptor =
+    $convert.base64Decode(
+        'Ch9WYWxpZGF0ZUlBUFN1YnNjcmlwdGlvblJlc3BvbnNlEkUKDHN1YnNjcmlwdGlvbhgBIAMoCz'
+        'IhLm5ha2FtYS5hcGkuVmFsaWRhdGVkU3Vic2NyaXB0aW9uUgxzdWJzY3JpcHRpb24=');
 
 @$core.Deprecated('Use validatedSubscriptionDescriptor instead')
 const ValidatedSubscription$json = {
@@ -3385,6 +3682,7 @@ const ValidatedSubscription$json = {
       '10': 'providerNotification'
     },
     {'1': 'active', '3': 13, '4': 1, '5': 8, '10': 'active'},
+    {'1': 'provider', '3': 14, '4': 1, '5': 9, '10': 'provider'},
   ],
 };
 
@@ -3402,7 +3700,7 @@ final $typed_data.Uint8List validatedSubscriptionDescriptor = $convert.base64Dec
     'tyZWZ1bmRfdGltZRgKIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBSCnJlZnVuZFRp'
     'bWUSKwoRcHJvdmlkZXJfcmVzcG9uc2UYCyABKAlSEHByb3ZpZGVyUmVzcG9uc2USMwoVcHJvdm'
     'lkZXJfbm90aWZpY2F0aW9uGAwgASgJUhRwcm92aWRlck5vdGlmaWNhdGlvbhIWCgZhY3RpdmUY'
-    'DSABKAhSBmFjdGl2ZQ==');
+    'DSABKAhSBmFjdGl2ZRIaCghwcm92aWRlchgOIAEoCVIIcHJvdmlkZXI=');
 
 @$core.Deprecated('Use purchaseListDescriptor instead')
 const PurchaseList$json = {

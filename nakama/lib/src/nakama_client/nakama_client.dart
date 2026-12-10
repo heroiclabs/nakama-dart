@@ -11,6 +11,7 @@ import 'package:nakama/src/models/party.dart' as model;
 import 'package:nakama/src/models/purchase.dart' as model;
 import 'package:nakama/src/models/session.dart' as model;
 import 'package:nakama/src/models/storage.dart' as model;
+import 'package:nakama/src/models/subscription.dart' as model;
 import 'package:nakama/src/models/tournament.dart' as model;
 
 const _kDefaultAppKey = 'default';
@@ -976,4 +977,120 @@ abstract class NakamaBaseClient {
     required String id,
     String? payload,
   });
+
+  /// Authenticate with a runtime-registered provider, creating the account if
+  /// [create] is true.
+  ///
+  /// - [provider] The provider ID registered in the server runtime.
+  /// - [payload] Provider-specific credentials.
+  Future<model.Session> authenticate({
+    required String provider,
+    Map<String, dynamic>? payload,
+    bool create = true,
+    String? username,
+    Map<String, String>? vars,
+  });
+
+  /// Link a runtime-registered provider identity to the current account.
+  Future<void> link({
+    required model.Session session,
+    required String provider,
+    Map<String, dynamic>? payload,
+    Map<String, String>? vars,
+  });
+
+  /// Unlink a runtime-registered provider identity from the current account.
+  Future<void> unlink({
+    required model.Session session,
+    required String provider,
+    Map<String, dynamic>? payload,
+    Map<String, String>? vars,
+  });
+
+  /// Submit an event to the server's runtime custom events handler.
+  ///
+  /// - [external] Whether the event came from outside the server.
+  Future<void> event({
+    required model.Session session,
+    required String name,
+    Map<String, String> properties = const {},
+    bool external = true,
+    DateTime? timestamp,
+  });
+
+  /// Validate an Apple in-app purchase receipt.
+  Future<model.ValidatePurchaseResponse> validatePurchaseApple({
+    required model.Session session,
+    required String receipt,
+    bool persist = true,
+  });
+
+  /// Validate a Google in-app purchase.
+  Future<model.ValidatePurchaseResponse> validatePurchaseGoogle({
+    required model.Session session,
+    required String purchase,
+    bool persist = true,
+  });
+
+  /// Validate a Huawei in-app purchase.
+  Future<model.ValidatePurchaseResponse> validatePurchaseHuawei({
+    required model.Session session,
+    required String purchase,
+    required String signature,
+    bool persist = true,
+  });
+
+  /// Validate a Samsung in-app purchase.
+  Future<model.ValidatePurchaseResponse> validatePurchaseSamsung({
+    required model.Session session,
+    required String purchaseId,
+    bool persist = true,
+  });
+
+  /// Validate a purchase with an IAP provider registered in the server runtime.
+  Future<List<model.ValidatedPurchase>> validatePurchase({
+    required model.Session session,
+    required String provider,
+    Map<String, dynamic>? payload,
+    bool persist = true,
+  });
+
+  /// Validate an Apple subscription receipt.
+  Future<model.ValidateSubscriptionResponse> validateSubscriptionApple({
+    required model.Session session,
+    required String receipt,
+    bool persist = true,
+  });
+
+  /// Validate a Google subscription receipt.
+  Future<model.ValidateSubscriptionResponse> validateSubscriptionGoogle({
+    required model.Session session,
+    required String receipt,
+    bool persist = true,
+  });
+
+  /// Validate a subscription with an IAP provider registered in the server
+  /// runtime.
+  Future<List<model.ValidatedSubscription>> validateSubscription({
+    required model.Session session,
+    required String provider,
+    Map<String, dynamic>? payload,
+    bool persist = true,
+  });
+
+  /// Get the current user's subscription for [productId].
+  Future<model.ValidatedSubscription> getSubscription({
+    required model.Session session,
+    required String productId,
+  });
+
+  /// List the current user's validated subscriptions.
+  Future<model.SubscriptionList> listSubscriptions({
+    required model.Session session,
+    int? limit,
+    String? cursor,
+  });
+
+  /// Check that the server is up; load balancers use the same endpoint.
+  Future<void> healthcheck();
 }

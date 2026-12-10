@@ -15,8 +15,12 @@ import 'package:nakama/src/models/purchase.dart' as model;
 import 'package:nakama/src/models/response_error.dart';
 import 'package:nakama/src/models/session.dart' as model;
 import 'package:nakama/src/models/storage.dart' as model;
+import 'package:nakama/src/models/subscription.dart' as model;
 import 'package:nakama/src/models/tournament.dart' as model;
-import 'package:nakama/src/rest/api_client.gen.dart';
+import 'package:nakama/src/rest/nakama_api.gen.dart' as rest;
+import 'package:nakama/src/rest/nakama_http.gen.dart' as rest;
+import 'package:nakama/src/retry/retry.dart';
+import 'package:nakama/src/retry/retry_interceptor.dart';
 
 const _kDefaultAppKey = 'default';
 
@@ -26,7 +30,7 @@ const _kDefaultAppKey = 'default';
 class NakamaRestApiClient extends NakamaBaseClient {
   static final Map<String, NakamaRestApiClient> _clients = {};
 
-  late final ApiClient _api;
+  late final rest.ApiClient _api;
 
   /// The key used to authenticate with the server without a session.
   /// Defaults to "defaultkey".
@@ -47,6 +51,7 @@ class NakamaRestApiClient extends NakamaBaseClient {
     int port = 7350,
     String path = '',
     bool ssl = false,
+    RetryConfiguration? retryConfiguration = const RetryConfiguration(),
   }) {
     if (_clients.containsKey(key)) {
       return _clients[key]!;
@@ -66,6 +71,7 @@ class NakamaRestApiClient extends NakamaBaseClient {
       path: path,
       serverKey: serverKey,
       ssl: ssl,
+      retryConfiguration: retryConfiguration,
     );
   }
 
@@ -75,6 +81,7 @@ class NakamaRestApiClient extends NakamaBaseClient {
     required int port,
     required String path,
     required bool ssl,
+    required RetryConfiguration? retryConfiguration,
   }) {
     apiBaseUrl = Uri(
       host: host,
@@ -82,7 +89,15 @@ class NakamaRestApiClient extends NakamaBaseClient {
       port: port,
       path: path,
     );
-    final dio = Dio(BaseOptions(baseUrl: apiBaseUrl.toString()));
+    const requestTimeout = Duration(seconds: 10);
+    final dio = Dio(
+      BaseOptions(
+        baseUrl: apiBaseUrl.toString(),
+        connectTimeout: requestTimeout,
+        sendTimeout: requestTimeout,
+        receiveTimeout: requestTimeout,
+      ),
+    );
     dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) {
@@ -102,7 +117,8 @@ class NakamaRestApiClient extends NakamaBaseClient {
         },
       ),
     );
-    _api = ApiClient(dio, baseUrl: apiBaseUrl.toString());
+    dio.interceptors.add(RetryInterceptor(dio, retryConfiguration));
+    _api = rest.ApiClient(dio, baseUrl: apiBaseUrl.toString());
   }
 
   /// Handles errors and returns a [ResponseError] if the error is a [DioException] and the response data is not null.
@@ -126,9 +142,9 @@ class NakamaRestApiClient extends NakamaBaseClient {
 
     try {
       final newSession = await _api.sessionRefresh(
-        body: ApiSessionRefreshRequest(
+        body: rest.SessionRefreshRequest(
           token: session.refreshToken!,
-          vars: vars,
+          vars: vars ?? {},
         ),
       );
       return model.Session.fromApi(newSession);
@@ -142,7 +158,7 @@ class NakamaRestApiClient extends NakamaBaseClient {
     _session = session;
     try {
       await _api.sessionLogout(
-        body: ApiSessionLogoutRequest(
+        body: rest.SessionLogoutRequest(
           refreshToken: session.refreshToken!,
           token: session.token,
         ),
@@ -163,7 +179,11 @@ class NakamaRestApiClient extends NakamaBaseClient {
     _session = null;
     try {
       final session = await _api.authenticateEmail(
-        body: ApiAccountEmail(email: email, password: password, vars: vars),
+        account: rest.AccountEmail(
+          email: email ?? '',
+          password: password,
+          vars: vars ?? {},
+        ),
         username: username,
         create: create,
       );
@@ -182,7 +202,11 @@ class NakamaRestApiClient extends NakamaBaseClient {
   }) async {
     try {
       await _api.linkEmail(
-        body: ApiAccountEmail(email: email, password: password, vars: vars),
+        body: rest.AccountEmail(
+          email: email,
+          password: password,
+          vars: vars ?? {},
+        ),
       );
     } on Exception catch (e) {
       throw _handleError(e);
@@ -198,7 +222,11 @@ class NakamaRestApiClient extends NakamaBaseClient {
   }) async {
     try {
       await _api.unlinkEmail(
-        body: ApiAccountEmail(email: email, password: password, vars: vars),
+        body: rest.AccountEmail(
+          email: email,
+          password: password,
+          vars: vars ?? {},
+        ),
       );
     } on Exception catch (e) {
       throw _handleError(e);
@@ -216,7 +244,7 @@ class NakamaRestApiClient extends NakamaBaseClient {
 
     try {
       final session = await _api.authenticateDevice(
-        body: ApiAccountDevice(id: deviceId, vars: vars),
+        account: rest.AccountDevice(id: deviceId, vars: vars ?? {}),
         create: create,
         username: username,
       );
@@ -234,7 +262,7 @@ class NakamaRestApiClient extends NakamaBaseClient {
   }) async {
     try {
       await _api.linkDevice(
-        body: ApiAccountDevice(id: deviceId, vars: vars),
+        body: rest.AccountDevice(id: deviceId, vars: vars ?? {}),
       );
     } on Exception catch (e) {
       throw _handleError(e);
@@ -249,7 +277,7 @@ class NakamaRestApiClient extends NakamaBaseClient {
   }) async {
     try {
       await _api.unlinkDevice(
-        body: ApiAccountDevice(id: deviceId, vars: vars),
+        body: rest.AccountDevice(id: deviceId, vars: vars ?? {}),
       );
     } on Exception catch (e) {
       throw _handleError(e);
@@ -268,7 +296,7 @@ class NakamaRestApiClient extends NakamaBaseClient {
 
     try {
       final session = await _api.authenticateFacebook(
-        body: ApiAccountFacebook(token: token, vars: vars),
+        account: rest.AccountFacebook(token: token, vars: vars ?? {}),
         sync: import,
         create: create,
         username: username,
@@ -288,7 +316,7 @@ class NakamaRestApiClient extends NakamaBaseClient {
   }) async {
     try {
       await _api.linkFacebook(
-        body: ApiAccountFacebook(token: token, vars: vars),
+        account: rest.AccountFacebook(token: token, vars: vars ?? {}),
         sync: import,
       );
     } on Exception catch (e) {
@@ -304,7 +332,7 @@ class NakamaRestApiClient extends NakamaBaseClient {
   }) async {
     try {
       await _api.unlinkFacebook(
-        body: ApiAccountFacebook(token: token, vars: vars),
+        body: rest.AccountFacebook(token: token, vars: vars ?? {}),
       );
     } on Exception catch (e) {
       throw _handleError(e);
@@ -322,7 +350,7 @@ class NakamaRestApiClient extends NakamaBaseClient {
 
     try {
       final session = await _api.authenticateGoogle(
-        body: ApiAccountGoogle(token: token, vars: vars),
+        account: rest.AccountGoogle(token: token, vars: vars ?? {}),
         create: create,
         username: username,
       );
@@ -340,7 +368,7 @@ class NakamaRestApiClient extends NakamaBaseClient {
   }) async {
     try {
       await _api.linkGoogle(
-        body: ApiAccountGoogle(token: token, vars: vars),
+        account: rest.AccountGoogle(token: token, vars: vars ?? {}),
       );
     } on Exception catch (e) {
       throw _handleError(e);
@@ -355,7 +383,7 @@ class NakamaRestApiClient extends NakamaBaseClient {
   }) async {
     try {
       await _api.unlinkGoogle(
-        body: ApiAccountGoogle(token: token, vars: vars),
+        body: rest.AccountGoogle(token: token, vars: vars ?? {}),
       );
     } on Exception catch (e) {
       throw _handleError(e);
@@ -373,7 +401,7 @@ class NakamaRestApiClient extends NakamaBaseClient {
 
     try {
       final session = await _api.authenticateApple(
-        body: ApiAccountApple(token: token, vars: vars),
+        account: rest.AccountApple(token: token, vars: vars ?? {}),
         create: create,
         username: username,
       );
@@ -391,7 +419,7 @@ class NakamaRestApiClient extends NakamaBaseClient {
   }) async {
     try {
       await _api.linkApple(
-        body: ApiAccountApple(token: token, vars: vars),
+        account: rest.AccountApple(token: token, vars: vars ?? {}),
       );
     } on Exception catch (e) {
       throw _handleError(e);
@@ -406,7 +434,7 @@ class NakamaRestApiClient extends NakamaBaseClient {
   }) async {
     try {
       await _api.unlinkApple(
-        body: ApiAccountApple(token: token, vars: vars),
+        body: rest.AccountApple(token: token, vars: vars ?? {}),
       );
     } on Exception catch (e) {
       throw _handleError(e);
@@ -424,9 +452,9 @@ class NakamaRestApiClient extends NakamaBaseClient {
 
     try {
       final session = await _api.authenticateFacebookInstantGame(
-        body: ApiAccountFacebookInstantGame(
+        account: rest.AccountFacebookInstantGame(
           signedPlayerInfo: signedPlayerInfo,
-          vars: vars,
+          vars: vars ?? {},
         ),
         create: create,
         username: username,
@@ -445,9 +473,9 @@ class NakamaRestApiClient extends NakamaBaseClient {
   }) async {
     try {
       await _api.linkFacebookInstantGame(
-        body: ApiAccountFacebookInstantGame(
+        body: rest.AccountFacebookInstantGame(
           signedPlayerInfo: signedPlayerInfo,
-          vars: vars,
+          vars: vars ?? {},
         ),
       );
     } on Exception catch (e) {
@@ -463,9 +491,9 @@ class NakamaRestApiClient extends NakamaBaseClient {
   }) async {
     try {
       await _api.unlinkFacebookInstantGame(
-        body: ApiAccountFacebookInstantGame(
+        body: rest.AccountFacebookInstantGame(
           signedPlayerInfo: signedPlayerInfo,
-          vars: vars,
+          vars: vars ?? {},
         ),
       );
     } on Exception catch (e) {
@@ -489,14 +517,14 @@ class NakamaRestApiClient extends NakamaBaseClient {
 
     try {
       final session = await _api.authenticateGameCenter(
-        body: ApiAccountGameCenter(
+        account: rest.AccountGameCenter(
           playerId: playerId,
           bundleId: bundleId,
           timestampSeconds: timestampSeconds.toString(),
           salt: salt,
           signature: signature,
           publicKeyUrl: publicKeyUrl,
-          vars: vars,
+          vars: vars ?? {},
         ),
         create: create,
         username: username,
@@ -520,14 +548,14 @@ class NakamaRestApiClient extends NakamaBaseClient {
   }) async {
     try {
       await _api.linkGameCenter(
-        body: ApiAccountGameCenter(
+        body: rest.AccountGameCenter(
           playerId: playerId,
           bundleId: bundleId,
           timestampSeconds: timestampSeconds.toString(),
           salt: salt,
           signature: signature,
           publicKeyUrl: publicKeyUrl,
-          vars: vars,
+          vars: vars ?? {},
         ),
       );
     } on Exception catch (e) {
@@ -548,14 +576,14 @@ class NakamaRestApiClient extends NakamaBaseClient {
   }) async {
     try {
       await _api.unlinkGameCenter(
-        body: ApiAccountGameCenter(
+        body: rest.AccountGameCenter(
           playerId: playerId,
           bundleId: bundleId,
           timestampSeconds: timestampSeconds.toString(),
           salt: salt,
           signature: signature,
           publicKeyUrl: publicKeyUrl,
-          vars: vars,
+          vars: vars ?? {},
         ),
       );
     } on Exception catch (e) {
@@ -575,7 +603,7 @@ class NakamaRestApiClient extends NakamaBaseClient {
 
     try {
       final session = await _api.authenticateSteam(
-        body: ApiAccountSteam(token: token, vars: vars),
+        account: rest.AccountSteam(token: token, vars: vars ?? {}),
         create: create,
         username: username,
         sync: import,
@@ -595,8 +623,8 @@ class NakamaRestApiClient extends NakamaBaseClient {
   }) async {
     try {
       await _api.linkSteam(
-        body: ApiLinkSteamRequest(
-          account: ApiAccountSteam(token: token, vars: vars),
+        body: rest.LinkSteamRequest(
+          account: rest.AccountSteam(token: token, vars: vars ?? {}),
           sync: import,
         ),
       );
@@ -614,7 +642,7 @@ class NakamaRestApiClient extends NakamaBaseClient {
   }) async {
     try {
       await _api.unlinkSteam(
-        body: ApiAccountSteam(token: token, vars: vars),
+        body: rest.AccountSteam(token: token, vars: vars ?? {}),
       );
     } on Exception catch (e) {
       throw _handleError(e);
@@ -631,7 +659,7 @@ class NakamaRestApiClient extends NakamaBaseClient {
     _session = null;
     try {
       final session = await _api.authenticateCustom(
-        body: ApiAccountCustom(id: id, vars: vars),
+        account: rest.AccountCustom(id: id, vars: vars ?? {}),
         create: create,
         username: username,
       );
@@ -649,7 +677,7 @@ class NakamaRestApiClient extends NakamaBaseClient {
   }) async {
     try {
       await _api.linkCustom(
-        body: ApiAccountCustom(id: id, vars: vars),
+        body: rest.AccountCustom(id: id, vars: vars ?? {}),
       );
     } on Exception catch (e) {
       throw _handleError(e);
@@ -664,7 +692,7 @@ class NakamaRestApiClient extends NakamaBaseClient {
   }) async {
     try {
       await _api.unlinkCustom(
-        body: ApiAccountCustom(id: id, vars: vars),
+        body: rest.AccountCustom(id: id, vars: vars ?? {}),
       );
     } on Exception catch (e) {
       throw _handleError(e);
@@ -682,7 +710,7 @@ class NakamaRestApiClient extends NakamaBaseClient {
 
     try {
       await _api.importFacebookFriends(
-        body: ApiAccountFacebook(token: token, vars: vars),
+        account: rest.AccountFacebook(token: token, vars: vars ?? {}),
         reset: reset,
       );
     } on Exception catch (e) {
@@ -701,7 +729,7 @@ class NakamaRestApiClient extends NakamaBaseClient {
 
     try {
       await _api.importSteamFriends(
-        body: ApiAccountSteam(token: token, vars: vars),
+        account: rest.AccountSteam(token: token, vars: vars ?? {}),
         reset: reset,
       );
     } on Exception catch (e) {
@@ -736,7 +764,7 @@ class NakamaRestApiClient extends NakamaBaseClient {
 
     try {
       await _api.updateAccount(
-        body: ApiUpdateAccountRequest(
+        body: rest.UpdateAccountRequest(
           username: username,
           displayName: displayName,
           avatarUrl: avatarUrl,
@@ -777,9 +805,8 @@ class NakamaRestApiClient extends NakamaBaseClient {
       );
 
       return users.users
-              ?.map((e) => model.User.fromJson(e.toJson()))
-              .toList(growable: false) ??
-          [];
+          .map((e) => model.User.fromJson(e.toJson()))
+          .toList(growable: false);
     } on Exception catch (e) {
       throw _handleError(e);
     }
@@ -794,16 +821,16 @@ class NakamaRestApiClient extends NakamaBaseClient {
 
     try {
       await _api.writeStorageObjects(
-        body: ApiWriteStorageObjectsRequest(
+        body: rest.WriteStorageObjectsRequest(
           objects: objects
               .map(
-                (e) => ApiWriteStorageObject(
+                (e) => rest.WriteStorageObject(
                   collection: e.collection,
                   key: e.key,
                   permissionRead: e.permissionRead?.index ?? 1,
                   permissionWrite: e.permissionWrite?.index ?? 1,
                   value: e.value,
-                  version: e.version,
+                  version: e.version ?? '',
                 ),
               )
               .toList(growable: false),
@@ -847,13 +874,13 @@ class NakamaRestApiClient extends NakamaBaseClient {
 
     try {
       final objects = await _api.readStorageObjects(
-        body: ApiReadStorageObjectsRequest(
+        body: rest.ReadStorageObjectsRequest(
           objectIds: objectIds
               .map(
-                (e) => ApiReadStorageObjectId(
+                (e) => rest.ReadStorageObjectId(
                   collection: e.collection,
                   key: e.key,
-                  userId: e.userId,
+                  userId: e.userId ?? '',
                 ),
               )
               .toList(growable: false),
@@ -861,9 +888,8 @@ class NakamaRestApiClient extends NakamaBaseClient {
       );
 
       return objects.objects
-              ?.map((e) => model.StorageObject.fromJson(e.toJson()))
-              .toList(growable: false) ??
-          [];
+          .map((e) => model.StorageObject.fromJson(e.toJson()))
+          .toList(growable: false);
     } on Exception catch (e) {
       throw _handleError(e);
     }
@@ -878,13 +904,13 @@ class NakamaRestApiClient extends NakamaBaseClient {
 
     try {
       await _api.deleteStorageObjects(
-        body: ApiDeleteStorageObjectsRequest(
+        body: rest.DeleteStorageObjectsRequest(
           objectIds: objectIds
               .map(
-                (e) => ApiDeleteStorageObjectId(
+                (e) => rest.DeleteStorageObjectId(
                   collection: e.collection,
                   key: e.key,
-                  version: e.version,
+                  version: e.version ?? '',
                 ),
               )
               .toList(growable: false),
@@ -987,11 +1013,11 @@ class NakamaRestApiClient extends NakamaBaseClient {
     try {
       final res = await _api.writeLeaderboardRecord(
         leaderboardId: leaderboardName,
-        body: WriteLeaderboardRecordRequestLeaderboardRecordWrite(
+        record: rest.WriteLeaderboardRecordRequestLeaderboardRecordWrite(
           score: score.toString(),
           subscore: (subscore ?? 0).toString(),
-          metadata: metadata,
-          operator: ApiOperator.values[operator?.index ?? 0],
+          metadata: metadata ?? '',
+          operator_: rest.Operator.values[operator?.index ?? 0],
         ),
       );
 
@@ -1113,13 +1139,13 @@ class NakamaRestApiClient extends NakamaBaseClient {
 
     try {
       final res = await _api.createGroup(
-        body: ApiCreateGroupRequest(
+        body: rest.CreateGroupRequest(
           name: name,
-          avatarUrl: avatarUrl,
-          description: description,
-          langTag: langTag,
+          avatarUrl: avatarUrl ?? '',
+          description: description ?? '',
+          langTag: langTag ?? '',
           maxCount: maxCount ?? 100,
-          open: open,
+          open: open ?? false,
         ),
       );
 
@@ -1144,7 +1170,8 @@ class NakamaRestApiClient extends NakamaBaseClient {
     try {
       await _api.updateGroup(
         groupId: groupId,
-        body: ApiUpdateGroupRequest(
+        body: rest.UpdateGroupRequest(
+          groupId: groupId,
           name: name,
           open: open,
           avatarUrl: avatarUrl,
@@ -1424,17 +1451,15 @@ class NakamaRestApiClient extends NakamaBaseClient {
       );
 
       return res.matches
-              ?.map((e) {
-                final json = e.toJson();
-                json['runtimeType'] = 'default';
-                // Handle null values that are required fields in the domain model
-                json['authoritative'] ??= false;
-                json['label'] ??= '';
-                json['presences'] ??= <Map<String, dynamic>>[];
-                return model.Match.fromJson(json);
-              })
-              .toList(growable: false) ??
-          [];
+          .map((e) {
+            final json = e.toJson();
+            json['runtimeType'] = 'default';
+            // The REST Match has a nullable label and no presences, both required in the domain model.
+            json['label'] ??= '';
+            json['presences'] ??= <Map<String, dynamic>>[];
+            return model.Match.fromJson(json);
+          })
+          .toList(growable: false);
     } on Exception catch (e) {
       throw _handleError(e);
     }
@@ -1550,11 +1575,11 @@ class NakamaRestApiClient extends NakamaBaseClient {
     try {
       final res = await _api.writeTournamentRecord(
         tournamentId: tournamentId,
-        body: WriteTournamentRecordRequestTournamentRecordWrite(
-          metadata: metadata,
+        record: rest.WriteTournamentRecordRequestTournamentRecordWrite(
+          metadata: metadata ?? '',
           score: score.toString(),
           subscore: (subscore ?? 0).toString(),
-          operator: ApiOperator.values[operator?.index ?? 0],
+          operator_: rest.Operator.values[operator?.index ?? 0],
         ),
       );
 
@@ -1627,7 +1652,7 @@ class NakamaRestApiClient extends NakamaBaseClient {
 
     try {
       final res = await _api.validatePurchaseFacebookInstant(
-        body: ApiValidatePurchaseFacebookInstantRequest(
+        body: rest.ValidatePurchaseFacebookInstantRequest(
           signedRequest: signedRequest,
           persist: persist,
         ),
@@ -1648,12 +1673,12 @@ class NakamaRestApiClient extends NakamaBaseClient {
     _session = session;
 
     try {
-      ApiRpc res;
+      rest.Rpc res;
 
       if (payload == null) {
-        res = await _api.rpcFunc2(id: id);
+        res = await _api.rpcFunc(id: id, payload: jsonEncode(''));
       } else {
-        res = await _api.rpcFunc(id: id, body: jsonEncode(payload));
+        res = await _api.rpcFunc(id: id, payload: jsonEncode(payload));
       }
 
       return res.payload;
@@ -1671,15 +1696,339 @@ class NakamaRestApiClient extends NakamaBaseClient {
     _session = null;
 
     try {
-      ApiRpc res;
+      rest.Rpc res;
 
       if (payload == null) {
-        res = await _api.rpcFunc2(id: id, httpKey: httpKey);
+        res = await _api.rpcFunc(
+          id: id,
+          payload: jsonEncode(''),
+          httpKey: httpKey,
+        );
       } else {
-        res = await _api.rpcFunc(id: id, body: jsonEncode(payload), httpKey: httpKey);
+        res = await _api.rpcFunc(
+          id: id,
+          payload: jsonEncode(payload),
+          httpKey: httpKey,
+        );
       }
 
       return res.payload;
+    } on Exception catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  @override
+  Future<model.Session> authenticate({
+    required String provider,
+    Map<String, dynamic>? payload,
+    bool create = true,
+    String? username,
+    Map<String, String>? vars,
+  }) async {
+    _session = null;
+
+    try {
+      final session = await _api.authenticate(
+        account: rest.AccountProvider(
+          provider: provider,
+          payload: payload,
+          vars: vars ?? {},
+        ),
+        create: create,
+        username: username,
+      );
+      return model.Session.fromApi(session);
+    } on Exception catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  @override
+  Future<void> link({
+    required model.Session session,
+    required String provider,
+    Map<String, dynamic>? payload,
+    Map<String, String>? vars,
+  }) async {
+    _session = session;
+
+    try {
+      await _api.link(
+        body: rest.AccountProvider(
+          provider: provider,
+          payload: payload,
+          vars: vars ?? {},
+        ),
+      );
+    } on Exception catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  @override
+  Future<void> unlink({
+    required model.Session session,
+    required String provider,
+    Map<String, dynamic>? payload,
+    Map<String, String>? vars,
+  }) async {
+    _session = session;
+
+    try {
+      await _api.unlink(
+        body: rest.AccountProvider(
+          provider: provider,
+          payload: payload,
+          vars: vars ?? {},
+        ),
+      );
+    } on Exception catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  @override
+  Future<void> event({
+    required model.Session session,
+    required String name,
+    Map<String, String> properties = const {},
+    bool external = true,
+    DateTime? timestamp,
+  }) async {
+    _session = session;
+
+    try {
+      await _api.event(
+        body: rest.Event(
+          name: name,
+          properties: properties,
+          external_: external,
+          timestamp: timestamp?.toUtc(),
+        ),
+      );
+    } on Exception catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  @override
+  Future<model.ValidatePurchaseResponse> validatePurchaseApple({
+    required model.Session session,
+    required String receipt,
+    bool persist = true,
+  }) async {
+    _session = session;
+
+    try {
+      final res = await _api.validatePurchaseApple(
+        body: rest.ValidatePurchaseAppleRequest(
+          receipt: receipt,
+          persist: persist,
+        ),
+      );
+      return model.ValidatePurchaseResponse.fromJson(res.toJson());
+    } on Exception catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  @override
+  Future<model.ValidatePurchaseResponse> validatePurchaseGoogle({
+    required model.Session session,
+    required String purchase,
+    bool persist = true,
+  }) async {
+    _session = session;
+
+    try {
+      final res = await _api.validatePurchaseGoogle(
+        body: rest.ValidatePurchaseGoogleRequest(
+          purchase: purchase,
+          persist: persist,
+        ),
+      );
+      return model.ValidatePurchaseResponse.fromJson(res.toJson());
+    } on Exception catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  @override
+  Future<model.ValidatePurchaseResponse> validatePurchaseHuawei({
+    required model.Session session,
+    required String purchase,
+    required String signature,
+    bool persist = true,
+  }) async {
+    _session = session;
+
+    try {
+      final res = await _api.validatePurchaseHuawei(
+        body: rest.ValidatePurchaseHuaweiRequest(
+          purchase: purchase,
+          signature: signature,
+          persist: persist,
+        ),
+      );
+      return model.ValidatePurchaseResponse.fromJson(res.toJson());
+    } on Exception catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  @override
+  Future<model.ValidatePurchaseResponse> validatePurchaseSamsung({
+    required model.Session session,
+    required String purchaseId,
+    bool persist = true,
+  }) async {
+    _session = session;
+
+    try {
+      final res = await _api.validatePurchaseSamsung(
+        body: rest.ValidatePurchaseSamsungRequest(
+          purchaseId: purchaseId,
+          persist: persist,
+        ),
+      );
+      return model.ValidatePurchaseResponse.fromJson(res.toJson());
+    } on Exception catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  @override
+  Future<List<model.ValidatedPurchase>> validatePurchase({
+    required model.Session session,
+    required String provider,
+    Map<String, dynamic>? payload,
+    bool persist = true,
+  }) async {
+    _session = session;
+
+    try {
+      final res = await _api.validatePurchase(
+        provider: provider,
+        body: rest.ValidateIAPPurchaseRequest(
+          provider: provider,
+          payload: payload,
+          persist: persist,
+        ),
+      );
+      return res.purchase
+          .map((e) => model.ValidatedPurchase.fromJson(e.toJson()))
+          .toList(growable: false);
+    } on Exception catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  @override
+  Future<model.ValidateSubscriptionResponse> validateSubscriptionApple({
+    required model.Session session,
+    required String receipt,
+    bool persist = true,
+  }) async {
+    _session = session;
+
+    try {
+      final res = await _api.validateSubscriptionApple(
+        body: rest.ValidateSubscriptionAppleRequest(
+          receipt: receipt,
+          persist: persist,
+        ),
+      );
+      return model.ValidateSubscriptionResponse.fromJson(res.toJson());
+    } on Exception catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  @override
+  Future<model.ValidateSubscriptionResponse> validateSubscriptionGoogle({
+    required model.Session session,
+    required String receipt,
+    bool persist = true,
+  }) async {
+    _session = session;
+
+    try {
+      final res = await _api.validateSubscriptionGoogle(
+        body: rest.ValidateSubscriptionGoogleRequest(
+          receipt: receipt,
+          persist: persist,
+        ),
+      );
+      return model.ValidateSubscriptionResponse.fromJson(res.toJson());
+    } on Exception catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  @override
+  Future<List<model.ValidatedSubscription>> validateSubscription({
+    required model.Session session,
+    required String provider,
+    Map<String, dynamic>? payload,
+    bool persist = true,
+  }) async {
+    _session = session;
+
+    try {
+      final res = await _api.validateSubscription(
+        provider: provider,
+        body: rest.ValidateIAPSubscriptionRequest(
+          provider: provider,
+          payload: payload,
+          persist: persist,
+        ),
+      );
+      return res.subscription
+          .map((e) => model.ValidatedSubscription.fromJson(e.toJson()))
+          .toList(growable: false);
+    } on Exception catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  @override
+  Future<model.ValidatedSubscription> getSubscription({
+    required model.Session session,
+    required String productId,
+  }) async {
+    _session = session;
+
+    try {
+      final res = await _api.getSubscription(productId: productId);
+      return model.ValidatedSubscription.fromJson(res.toJson());
+    } on Exception catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  @override
+  Future<model.SubscriptionList> listSubscriptions({
+    required model.Session session,
+    int? limit,
+    String? cursor,
+  }) async {
+    _session = session;
+
+    try {
+      final res = await _api.listSubscriptions(
+        body: rest.ListSubscriptionsRequest(limit: limit, cursor: cursor ?? ''),
+      );
+      return model.SubscriptionList.fromJson(res.toJson());
+    } on Exception catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  @override
+  Future<void> healthcheck() async {
+    try {
+      await _api.healthcheck();
     } on Exception catch (e) {
       throw _handleError(e);
     }

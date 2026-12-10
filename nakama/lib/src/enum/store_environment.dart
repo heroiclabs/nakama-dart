@@ -3,14 +3,14 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 /// Environment where a purchase/subscription took place.
 enum StoreEnvironment {
   /// Unknown environment.
-  @JsonValue('UNKNOWN')
+  @JsonValue(0)
   unknown,
 
   /// Sandbox/test environment.
-  @JsonValue('SANDBOX')
+  @JsonValue(1)
   sandbox,
 
   /// Production environment.
-  @JsonValue('PRODUCTION')
+  @JsonValue(2)
   production,
 }

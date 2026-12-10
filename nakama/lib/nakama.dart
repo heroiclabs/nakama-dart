@@ -23,6 +23,7 @@ export 'src/models/rpc.dart';
 export 'src/models/session.dart';
 export 'src/models/status.dart';
 export 'src/models/storage.dart';
+export 'src/models/subscription.dart';
 export 'src/models/tournament.dart';
 // Clients
 export 'src/nakama_client/nakama_api_client.dart';
@@ -32,3 +33,4 @@ export 'src/nakama_client/stub/nakama_client_stub.dart'
     if (dart.library.io) './src/nakama_client/stub/grpc_client.dart'
     if (dart.library.js_interop) './src/nakama_client/stub/api_client.dart';
 export 'src/nakama_websocket_client.dart';
+export 'src/retry/retry.dart';

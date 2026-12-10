@@ -5,9 +5,8 @@ analyzer:
     - lib/src/**/*.g.dart
     - lib/src/**/*.freezed.dart
     - lib/src/api/proto/**/*.dart
-    - lib/**/*.swagger*dart
   errors:
-      invalid_annotation_target: false
+      invalid_annotation_target: ignore
 
 linter:
   rules:

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'storage.dart';
@@ -9,6 +9,7 @@ part of 'storage.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $StorageObjectCopyWith<StorageObject> get copyWith => _$StorageObjectCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is StorageObject&&(identical(other.collection, collection) || other.collection == collection)&&(identical(other.key, key) || other.key == key)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.value, value) || other.value == value)&&(identical(other.version, version) || other.version == version)&&(identical(other.permissionRead, permissionRead) || other.permissionRead == permissionRead)&&(identical(other.permissionWrite, permissionWrite) || other.permissionWrite == permissionWrite)&&(identical(other.createTime, createTime) || other.createTime == createTime)&&(identical(other.updateTime, updateTime) || other.updateTime == updateTime));
+  final _this = this as StorageObject;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StorageObject&&(identical(other.collection, _this.collection) || other.collection == _this.collection)&&(identical(other.key, _this.key) || other.key == _this.key)&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.value, _this.value) || other.value == _this.value)&&(identical(other.version, _this.version) || other.version == _this.version)&&(identical(other.permissionRead, _this.permissionRead) || other.permissionRead == _this.permissionRead)&&(identical(other.permissionWrite, _this.permissionWrite) || other.permissionWrite == _this.permissionWrite)&&(identical(other.createTime, _this.createTime) || other.createTime == _this.createTime)&&(identical(other.updateTime, _this.updateTime) || other.updateTime == _this.updateTime));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,collection,key,userId,value,version,permissionRead,permissionWrite,createTime,updateTime);
+int get hashCode {
+  final _this = this as StorageObject;
+  return Object.hash(runtimeType,_this.collection,_this.key,_this.userId,_this.value,_this.version,_this.permissionRead,_this.permissionWrite,_this.createTime,_this.updateTime);
+}
 
 @override
 String toString() {
-  return 'StorageObject(collection: $collection, key: $key, userId: $userId, value: $value, version: $version, permissionRead: $permissionRead, permissionWrite: $permissionWrite, createTime: $createTime, updateTime: $updateTime)';
+  final _this = this as StorageObject;
+  return 'StorageObject(collection: ${_this.collection}, key: ${_this.key}, userId: ${_this.userId}, value: ${_this.value}, version: ${_this.version}, permissionRead: ${_this.permissionRead}, permissionWrite: ${_this.permissionWrite}, createTime: ${_this.createTime}, updateTime: ${_this.updateTime})';
 }
 
 
@@ -66,7 +72,7 @@ class _$StorageObjectCopyWithImpl<$Res>
 /// Create a copy of StorageObject
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? collection = null,Object? key = null,Object? userId = freezed,Object? value = null,Object? version = null,Object? permissionRead = freezed,Object? permissionWrite = freezed,Object? createTime = freezed,Object? updateTime = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(StorageObject(
 collection: null == collection ? _self.collection : collection // ignore: cast_nullable_to_non_nullable
 as String,key: null == key ? _self.key : key // ignore: cast_nullable_to_non_nullable
 as String,userId: freezed == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
@@ -237,16 +243,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StorageObject&&(identical(other.collection, collection) || other.collection == collection)&&(identical(other.key, key) || other.key == key)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.value, value) || other.value == value)&&(identical(other.version, version) || other.version == version)&&(identical(other.permissionRead, permissionRead) || other.permissionRead == permissionRead)&&(identical(other.permissionWrite, permissionWrite) || other.permissionWrite == permissionWrite)&&(identical(other.createTime, createTime) || other.createTime == createTime)&&(identical(other.updateTime, updateTime) || other.updateTime == updateTime));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StorageObject&&(identical(other.collection, collection) || other.collection == collection)&&(identical(other.key, key) || other.key == key)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.value, value) || other.value == value)&&(identical(other.version, version) || other.version == version)&&(identical(other.permissionRead, permissionRead) || other.permissionRead == permissionRead)&&(identical(other.permissionWrite, permissionWrite) || other.permissionWrite == permissionWrite)&&(identical(other.createTime, createTime) || other.createTime == createTime)&&(identical(other.updateTime, updateTime) || other.updateTime == updateTime));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,collection,key,userId,value,version,permissionRead,permissionWrite,createTime,updateTime);
+int get hashCode {
+    return Object.hash(runtimeType,collection,key,userId,value,version,permissionRead,permissionWrite,createTime,updateTime);
+}
 
 @override
 String toString() {
-  return 'StorageObject(collection: $collection, key: $key, userId: $userId, value: $value, version: $version, permissionRead: $permissionRead, permissionWrite: $permissionWrite, createTime: $createTime, updateTime: $updateTime)';
+    return 'StorageObject(collection: $collection, key: $key, userId: $userId, value: $value, version: $version, permissionRead: $permissionRead, permissionWrite: $permissionWrite, createTime: $createTime, updateTime: $updateTime)';
 }
 
 
@@ -309,16 +317,21 @@ $StorageObjectListCopyWith<StorageObjectList> get copyWith => _$StorageObjectLis
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is StorageObjectList&&(identical(other.cursor, cursor) || other.cursor == cursor)&&const DeepCollectionEquality().equals(other.objects, objects));
+  final _this = this as StorageObjectList;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StorageObjectList&&(identical(other.cursor, _this.cursor) || other.cursor == _this.cursor)&&const DeepCollectionEquality().equals(other.objects, _this.objects));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,cursor,const DeepCollectionEquality().hash(objects));
+int get hashCode {
+  final _this = this as StorageObjectList;
+  return Object.hash(runtimeType,_this.cursor,const DeepCollectionEquality().hash(_this.objects));
+}
 
 @override
 String toString() {
-  return 'StorageObjectList(cursor: $cursor, objects: $objects)';
+  final _this = this as StorageObjectList;
+  return 'StorageObjectList(cursor: ${_this.cursor}, objects: ${_this.objects})';
 }
 
 
@@ -347,7 +360,7 @@ class _$StorageObjectListCopyWithImpl<$Res>
 /// Create a copy of StorageObjectList
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? cursor = freezed,Object? objects = null,}) {
-  return _then(_self.copyWith(
+  return _then(StorageObjectList(
 cursor: freezed == cursor ? _self.cursor : cursor // ignore: cast_nullable_to_non_nullable
 as String?,objects: null == objects ? _self.objects : objects // ignore: cast_nullable_to_non_nullable
 as List<StorageObject>,
@@ -485,7 +498,7 @@ return $default(_that.cursor,_that.objects);case _:
 @JsonSerializable()
 
 class _StorageObjectList extends StorageObjectList {
-  const _StorageObjectList({this.cursor, final  List<StorageObject> objects = const <StorageObject>[]}): _objects = objects,super._();
+  const _StorageObjectList({this.cursor,  List<StorageObject> objects = const <StorageObject>[]}): _objects = objects,super._();
   factory _StorageObjectList.fromJson(Map<String, dynamic> json) => _$StorageObjectListFromJson(json);
 
 @override final  String? cursor;
@@ -510,16 +523,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StorageObjectList&&(identical(other.cursor, cursor) || other.cursor == cursor)&&const DeepCollectionEquality().equals(other._objects, _objects));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StorageObjectList&&(identical(other.cursor, cursor) || other.cursor == cursor)&&const DeepCollectionEquality().equals(other.objects, _objects));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,cursor,const DeepCollectionEquality().hash(_objects));
+int get hashCode {
+    return Object.hash(runtimeType,cursor,const DeepCollectionEquality().hash(_objects));
+}
 
 @override
 String toString() {
-  return 'StorageObjectList(cursor: $cursor, objects: $objects)';
+    return 'StorageObjectList(cursor: $cursor, objects: $objects)';
 }
 
 
@@ -575,16 +590,21 @@ $StorageObjectIdCopyWith<StorageObjectId> get copyWith => _$StorageObjectIdCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is StorageObjectId&&(identical(other.collection, collection) || other.collection == collection)&&(identical(other.key, key) || other.key == key)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.version, version) || other.version == version));
+  final _this = this as StorageObjectId;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StorageObjectId&&(identical(other.collection, _this.collection) || other.collection == _this.collection)&&(identical(other.key, _this.key) || other.key == _this.key)&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.version, _this.version) || other.version == _this.version));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,collection,key,userId,version);
+int get hashCode {
+  final _this = this as StorageObjectId;
+  return Object.hash(runtimeType,_this.collection,_this.key,_this.userId,_this.version);
+}
 
 @override
 String toString() {
-  return 'StorageObjectId(collection: $collection, key: $key, userId: $userId, version: $version)';
+  final _this = this as StorageObjectId;
+  return 'StorageObjectId(collection: ${_this.collection}, key: ${_this.key}, userId: ${_this.userId}, version: ${_this.version})';
 }
 
 
@@ -613,7 +633,7 @@ class _$StorageObjectIdCopyWithImpl<$Res>
 /// Create a copy of StorageObjectId
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? collection = null,Object? key = null,Object? userId = freezed,Object? version = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(StorageObjectId(
 collection: null == collection ? _self.collection : collection // ignore: cast_nullable_to_non_nullable
 as String,key: null == key ? _self.key : key // ignore: cast_nullable_to_non_nullable
 as String,userId: freezed == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
@@ -774,16 +794,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StorageObjectId&&(identical(other.collection, collection) || other.collection == collection)&&(identical(other.key, key) || other.key == key)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.version, version) || other.version == version));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StorageObjectId&&(identical(other.collection, collection) || other.collection == collection)&&(identical(other.key, key) || other.key == key)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.version, version) || other.version == version));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,collection,key,userId,version);
+int get hashCode {
+    return Object.hash(runtimeType,collection,key,userId,version);
+}
 
 @override
 String toString() {
-  return 'StorageObjectId(collection: $collection, key: $key, userId: $userId, version: $version)';
+    return 'StorageObjectId(collection: $collection, key: $key, userId: $userId, version: $version)';
 }
 
 
@@ -841,16 +863,21 @@ $StorageObjectWriteCopyWith<StorageObjectWrite> get copyWith => _$StorageObjectW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is StorageObjectWrite&&(identical(other.collection, collection) || other.collection == collection)&&(identical(other.key, key) || other.key == key)&&(identical(other.value, value) || other.value == value)&&(identical(other.version, version) || other.version == version)&&(identical(other.permissionRead, permissionRead) || other.permissionRead == permissionRead)&&(identical(other.permissionWrite, permissionWrite) || other.permissionWrite == permissionWrite));
+  final _this = this as StorageObjectWrite;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StorageObjectWrite&&(identical(other.collection, _this.collection) || other.collection == _this.collection)&&(identical(other.key, _this.key) || other.key == _this.key)&&(identical(other.value, _this.value) || other.value == _this.value)&&(identical(other.version, _this.version) || other.version == _this.version)&&(identical(other.permissionRead, _this.permissionRead) || other.permissionRead == _this.permissionRead)&&(identical(other.permissionWrite, _this.permissionWrite) || other.permissionWrite == _this.permissionWrite));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,collection,key,value,version,permissionRead,permissionWrite);
+int get hashCode {
+  final _this = this as StorageObjectWrite;
+  return Object.hash(runtimeType,_this.collection,_this.key,_this.value,_this.version,_this.permissionRead,_this.permissionWrite);
+}
 
 @override
 String toString() {
-  return 'StorageObjectWrite(collection: $collection, key: $key, value: $value, version: $version, permissionRead: $permissionRead, permissionWrite: $permissionWrite)';
+  final _this = this as StorageObjectWrite;
+  return 'StorageObjectWrite(collection: ${_this.collection}, key: ${_this.key}, value: ${_this.value}, version: ${_this.version}, permissionRead: ${_this.permissionRead}, permissionWrite: ${_this.permissionWrite})';
 }
 
 
@@ -879,7 +906,7 @@ class _$StorageObjectWriteCopyWithImpl<$Res>
 /// Create a copy of StorageObjectWrite
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? collection = null,Object? key = null,Object? value = null,Object? version = freezed,Object? permissionRead = freezed,Object? permissionWrite = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(StorageObjectWrite(
 collection: null == collection ? _self.collection : collection // ignore: cast_nullable_to_non_nullable
 as String,key: null == key ? _self.key : key // ignore: cast_nullable_to_non_nullable
 as String,value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
@@ -1044,16 +1071,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StorageObjectWrite&&(identical(other.collection, collection) || other.collection == collection)&&(identical(other.key, key) || other.key == key)&&(identical(other.value, value) || other.value == value)&&(identical(other.version, version) || other.version == version)&&(identical(other.permissionRead, permissionRead) || other.permissionRead == permissionRead)&&(identical(other.permissionWrite, permissionWrite) || other.permissionWrite == permissionWrite));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StorageObjectWrite&&(identical(other.collection, collection) || other.collection == collection)&&(identical(other.key, key) || other.key == key)&&(identical(other.value, value) || other.value == value)&&(identical(other.version, version) || other.version == version)&&(identical(other.permissionRead, permissionRead) || other.permissionRead == permissionRead)&&(identical(other.permissionWrite, permissionWrite) || other.permissionWrite == permissionWrite));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,collection,key,value,version,permissionRead,permissionWrite);
+int get hashCode {
+    return Object.hash(runtimeType,collection,key,value,version,permissionRead,permissionWrite);
+}
 
 @override
 String toString() {
-  return 'StorageObjectWrite(collection: $collection, key: $key, value: $value, version: $version, permissionRead: $permissionRead, permissionWrite: $permissionWrite)';
+    return 'StorageObjectWrite(collection: $collection, key: $key, value: $value, version: $version, permissionRead: $permissionRead, permissionWrite: $permissionWrite)';
 }
 
 

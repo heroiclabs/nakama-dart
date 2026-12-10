@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'match.dart';
@@ -9,6 +9,7 @@ part of 'match.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $MatchCopyWith<Match> get copyWith => _$MatchCopyWithImpl<Match>(this as Match, 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Match&&(identical(other.matchId, matchId) || other.matchId == matchId)&&(identical(other.authoritative, authoritative) || other.authoritative == authoritative)&&(identical(other.label, label) || other.label == label)&&(identical(other.size, size) || other.size == size)&&(identical(other.tickRate, tickRate) || other.tickRate == tickRate)&&(identical(other.handlerName, handlerName) || other.handlerName == handlerName)&&const DeepCollectionEquality().equals(other.presences, presences));
+  final _this = this as Match;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Match&&(identical(other.matchId, _this.matchId) || other.matchId == _this.matchId)&&(identical(other.authoritative, _this.authoritative) || other.authoritative == _this.authoritative)&&(identical(other.label, _this.label) || other.label == _this.label)&&(identical(other.size, _this.size) || other.size == _this.size)&&(identical(other.tickRate, _this.tickRate) || other.tickRate == _this.tickRate)&&(identical(other.handlerName, _this.handlerName) || other.handlerName == _this.handlerName)&&const DeepCollectionEquality().equals(other.presences, _this.presences));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,matchId,authoritative,label,size,tickRate,handlerName,const DeepCollectionEquality().hash(presences));
+int get hashCode {
+  final _this = this as Match;
+  return Object.hash(runtimeType,_this.matchId,_this.authoritative,_this.label,_this.size,_this.tickRate,_this.handlerName,const DeepCollectionEquality().hash(_this.presences));
+}
 
 @override
 String toString() {
-  return 'Match(matchId: $matchId, authoritative: $authoritative, label: $label, size: $size, tickRate: $tickRate, handlerName: $handlerName, presences: $presences)';
+  final _this = this as Match;
+  return 'Match(matchId: ${_this.matchId}, authoritative: ${_this.authoritative}, label: ${_this.label}, size: ${_this.size}, tickRate: ${_this.tickRate}, handlerName: ${_this.handlerName}, presences: ${_this.presences})';
 }
 
 
@@ -66,7 +72,7 @@ class _$MatchCopyWithImpl<$Res>
 /// Create a copy of Match
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? matchId = null,Object? authoritative = null,Object? label = null,Object? size = null,Object? tickRate = freezed,Object? handlerName = freezed,Object? presences = null,}) {
-  return _then(_self.copyWith(
+  return _then(Match(
 matchId: null == matchId ? _self.matchId : matchId // ignore: cast_nullable_to_non_nullable
 as String,authoritative: null == authoritative ? _self.authoritative : authoritative // ignore: cast_nullable_to_non_nullable
 as bool,label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
@@ -209,7 +215,7 @@ return $default(_that.matchId,_that.authoritative,_that.label,_that.size,_that.t
 @JsonSerializable()
 
 class _Match extends Match {
-  const _Match({@JsonKey(name: 'match_id') required this.matchId, @JsonKey(name: 'authoritative') required this.authoritative, @JsonKey(name: 'label') required this.label, @JsonKey(name: 'size') required this.size, @JsonKey(name: 'tick_rate') this.tickRate, @JsonKey(name: 'handler_name') this.handlerName, @JsonKey(name: 'presences') required final  List<UserPresence> presences}): _presences = presences,super._();
+  const _Match({@JsonKey(name: 'match_id') required this.matchId, @JsonKey(name: 'authoritative') required this.authoritative, @JsonKey(name: 'label') required this.label, @JsonKey(name: 'size') required this.size, @JsonKey(name: 'tick_rate') this.tickRate, @JsonKey(name: 'handler_name') this.handlerName, @JsonKey(name: 'presences') required  List<UserPresence> presences}): _presences = presences,super._();
   factory _Match.fromJson(Map<String, dynamic> json) => _$MatchFromJson(json);
 
 @override@JsonKey(name: 'match_id') final  String matchId;
@@ -239,16 +245,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Match&&(identical(other.matchId, matchId) || other.matchId == matchId)&&(identical(other.authoritative, authoritative) || other.authoritative == authoritative)&&(identical(other.label, label) || other.label == label)&&(identical(other.size, size) || other.size == size)&&(identical(other.tickRate, tickRate) || other.tickRate == tickRate)&&(identical(other.handlerName, handlerName) || other.handlerName == handlerName)&&const DeepCollectionEquality().equals(other._presences, _presences));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Match&&(identical(other.matchId, matchId) || other.matchId == matchId)&&(identical(other.authoritative, authoritative) || other.authoritative == authoritative)&&(identical(other.label, label) || other.label == label)&&(identical(other.size, size) || other.size == size)&&(identical(other.tickRate, tickRate) || other.tickRate == tickRate)&&(identical(other.handlerName, handlerName) || other.handlerName == handlerName)&&const DeepCollectionEquality().equals(other.presences, _presences));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,matchId,authoritative,label,size,tickRate,handlerName,const DeepCollectionEquality().hash(_presences));
+int get hashCode {
+    return Object.hash(runtimeType,matchId,authoritative,label,size,tickRate,handlerName,const DeepCollectionEquality().hash(_presences));
+}
 
 @override
 String toString() {
-  return 'Match(matchId: $matchId, authoritative: $authoritative, label: $label, size: $size, tickRate: $tickRate, handlerName: $handlerName, presences: $presences)';
+    return 'Match(matchId: $matchId, authoritative: $authoritative, label: $label, size: $size, tickRate: $tickRate, handlerName: $handlerName, presences: $presences)';
 }
 
 
@@ -312,16 +320,21 @@ $PartyCopyWith<Party> get copyWith => _$PartyCopyWithImpl<Party>(this as Party, 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Party&&(identical(other.partyId, partyId) || other.partyId == partyId)&&(identical(other.open, open) || other.open == open)&&(identical(other.maxSize, maxSize) || other.maxSize == maxSize)&&(identical(other.self, self) || other.self == self)&&(identical(other.leader, leader) || other.leader == leader)&&const DeepCollectionEquality().equals(other.presences, presences));
+  final _this = this as Party;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Party&&(identical(other.partyId, _this.partyId) || other.partyId == _this.partyId)&&(identical(other.open, _this.open) || other.open == _this.open)&&(identical(other.maxSize, _this.maxSize) || other.maxSize == _this.maxSize)&&(identical(other.self, _this.self) || other.self == _this.self)&&(identical(other.leader, _this.leader) || other.leader == _this.leader)&&const DeepCollectionEquality().equals(other.presences, _this.presences));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,partyId,open,maxSize,self,leader,const DeepCollectionEquality().hash(presences));
+int get hashCode {
+  final _this = this as Party;
+  return Object.hash(runtimeType,_this.partyId,_this.open,_this.maxSize,_this.self,_this.leader,const DeepCollectionEquality().hash(_this.presences));
+}
 
 @override
 String toString() {
-  return 'Party(partyId: $partyId, open: $open, maxSize: $maxSize, self: $self, leader: $leader, presences: $presences)';
+  final _this = this as Party;
+  return 'Party(partyId: ${_this.partyId}, open: ${_this.open}, maxSize: ${_this.maxSize}, self: ${_this.self}, leader: ${_this.leader}, presences: ${_this.presences})';
 }
 
 
@@ -350,7 +363,7 @@ class _$PartyCopyWithImpl<$Res>
 /// Create a copy of Party
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? partyId = null,Object? open = null,Object? maxSize = null,Object? self = null,Object? leader = null,Object? presences = null,}) {
-  return _then(_self.copyWith(
+  return _then(Party(
 partyId: null == partyId ? _self.partyId : partyId // ignore: cast_nullable_to_non_nullable
 as String,open: null == open ? _self.open : open // ignore: cast_nullable_to_non_nullable
 as bool,maxSize: null == maxSize ? _self.maxSize : maxSize // ignore: cast_nullable_to_non_nullable
@@ -510,7 +523,7 @@ return $default(_that.partyId,_that.open,_that.maxSize,_that.self,_that.leader,_
 
 
 class _Party extends Party {
-  const _Party({@JsonKey(name: 'party_id') required this.partyId, @JsonKey(name: 'open') required this.open, @JsonKey(name: 'max_size') required this.maxSize, @JsonKey(name: 'self') required this.self, @JsonKey(name: 'leader') required this.leader, @JsonKey(name: 'presences') required final  List<UserPresence> presences}): _presences = presences,super._();
+  const _Party({@JsonKey(name: 'party_id') required this.partyId, @JsonKey(name: 'open') required this.open, @JsonKey(name: 'max_size') required this.maxSize, @JsonKey(name: 'self') required this.self, @JsonKey(name: 'leader') required this.leader, @JsonKey(name: 'presences') required  List<UserPresence> presences}): _presences = presences,super._();
   
 
 /// Unique party identifier.
@@ -543,16 +556,18 @@ _$PartyCopyWith<_Party> get copyWith => __$PartyCopyWithImpl<_Party>(this, _$ide
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Party&&(identical(other.partyId, partyId) || other.partyId == partyId)&&(identical(other.open, open) || other.open == open)&&(identical(other.maxSize, maxSize) || other.maxSize == maxSize)&&(identical(other.self, self) || other.self == self)&&(identical(other.leader, leader) || other.leader == leader)&&const DeepCollectionEquality().equals(other._presences, _presences));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Party&&(identical(other.partyId, partyId) || other.partyId == partyId)&&(identical(other.open, open) || other.open == open)&&(identical(other.maxSize, maxSize) || other.maxSize == maxSize)&&(identical(other.self, self) || other.self == self)&&(identical(other.leader, leader) || other.leader == leader)&&const DeepCollectionEquality().equals(other.presences, _presences));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,partyId,open,maxSize,self,leader,const DeepCollectionEquality().hash(_presences));
+int get hashCode {
+    return Object.hash(runtimeType,partyId,open,maxSize,self,leader,const DeepCollectionEquality().hash(_presences));
+}
 
 @override
 String toString() {
-  return 'Party(partyId: $partyId, open: $open, maxSize: $maxSize, self: $self, leader: $leader, presences: $presences)';
+    return 'Party(partyId: $partyId, open: $open, maxSize: $maxSize, self: $self, leader: $leader, presences: $presences)';
 }
 
 

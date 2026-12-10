@@ -62,14 +62,15 @@ Map<String, dynamic> _$ValidatedPurchaseToJson(_ValidatedPurchase instance) =>
     };
 
 const _$StoreProviderEnumMap = {
-  StoreProvider.appleAppStore: 'APPLE_APP_STORE',
-  StoreProvider.googlePlayStore: 'GOOGLE_PLAY_STORE',
-  StoreProvider.huaweiAppGallery: 'HUAWEI_APP_GALLERY',
-  StoreProvider.facebookInstantStore: 'FACEBOOK_INSTANT_STORE',
+  StoreProvider.appleAppStore: 0,
+  StoreProvider.googlePlayStore: 1,
+  StoreProvider.huaweiAppGallery: 2,
+  StoreProvider.facebookInstantStore: 3,
+  StoreProvider.samsungGalaxyStore: 4,
 };
 
 const _$StoreEnvironmentEnumMap = {
-  StoreEnvironment.unknown: 'UNKNOWN',
-  StoreEnvironment.sandbox: 'SANDBOX',
-  StoreEnvironment.production: 'PRODUCTION',
+  StoreEnvironment.unknown: 0,
+  StoreEnvironment.sandbox: 1,
+  StoreEnvironment.production: 2,
 };

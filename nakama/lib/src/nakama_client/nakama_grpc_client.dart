@@ -19,6 +19,7 @@ import 'package:nakama/src/models/party.dart' as model;
 import 'package:nakama/src/models/purchase.dart' as model;
 import 'package:nakama/src/models/session.dart' as model;
 import 'package:nakama/src/models/storage.dart' as model;
+import 'package:nakama/src/models/subscription.dart' as model;
 import 'package:nakama/src/models/tournament.dart' as model;
 
 const _kDefaultAppKey = 'default';
@@ -343,7 +344,10 @@ class NakamaGrpcClient extends NakamaBaseClient {
       ..token = token
       ..vars.addAll(vars ?? {});
 
-    await _client.linkApple(request, options: _getSessionCallOptions(session));
+    await _client.linkApple(
+      api.LinkAppleRequest(account: request),
+      options: _getSessionCallOptions(session),
+    );
   }
 
   @override
@@ -448,7 +452,10 @@ class NakamaGrpcClient extends NakamaBaseClient {
       ..token = token
       ..vars.addAll(vars ?? {});
 
-    await _client.linkGoogle(request, options: _getSessionCallOptions(session));
+    await _client.linkGoogle(
+      api.LinkGoogleRequest(account: request),
+      options: _getSessionCallOptions(session),
+    );
   }
 
   @override
@@ -1389,11 +1396,7 @@ class NakamaGrpcClient extends NakamaBaseClient {
     String? payload,
   }) async {
     final res = await _clientNoAuth.rpcFunc(
-      api.Rpc(
-        id: id,
-        payload: payload,
-        httpKey: httpKey,
-      ),
+      api.Rpc(id: id, payload: payload, httpKey: httpKey),
     );
 
     return res.payload;
@@ -1488,5 +1491,254 @@ class NakamaGrpcClient extends NakamaBaseClient {
       ),
       options: _getSessionCallOptions(session),
     );
+  }
+
+  api.Struct? _struct(Map<String, dynamic>? payload) =>
+      payload == null ? null : (api.Struct()..mergeFromProto3Json(payload));
+
+  api.AccountProvider _accountProvider(
+    String provider,
+    Map<String, dynamic>? payload,
+    Map<String, String>? vars,
+  ) => api.AccountProvider(
+    provider: provider,
+    payload: _struct(payload),
+    vars: vars?.entries,
+  );
+
+  @override
+  Future<model.Session> authenticate({
+    required String provider,
+    Map<String, dynamic>? payload,
+    bool create = true,
+    String? username,
+    Map<String, String>? vars,
+  }) async {
+    final res = await _client.authenticate(
+      api.AuthenticateRequest(
+        account: _accountProvider(provider, payload, vars),
+        create_2: api.BoolValue(value: create),
+        username: username,
+      ),
+    );
+    return model.Session.fromDto(res);
+  }
+
+  @override
+  Future<void> link({
+    required model.Session session,
+    required String provider,
+    Map<String, dynamic>? payload,
+    Map<String, String>? vars,
+  }) async {
+    await _client.link(
+      _accountProvider(provider, payload, vars),
+      options: _getSessionCallOptions(session),
+    );
+  }
+
+  @override
+  Future<void> unlink({
+    required model.Session session,
+    required String provider,
+    Map<String, dynamic>? payload,
+    Map<String, String>? vars,
+  }) async {
+    await _client.unlink(
+      _accountProvider(provider, payload, vars),
+      options: _getSessionCallOptions(session),
+    );
+  }
+
+  @override
+  Future<void> event({
+    required model.Session session,
+    required String name,
+    Map<String, String> properties = const {},
+    bool external = true,
+    DateTime? timestamp,
+  }) async {
+    await _client.event(
+      api.Event(
+        name: name,
+        properties: properties.entries,
+        external: external,
+        timestamp: timestamp == null
+            ? null
+            : api.Timestamp.fromDateTime(timestamp.toUtc()),
+      ),
+      options: _getSessionCallOptions(session),
+    );
+  }
+
+  @override
+  Future<model.ValidatePurchaseResponse> validatePurchaseApple({
+    required model.Session session,
+    required String receipt,
+    bool persist = true,
+  }) async {
+    final res = await _client.validatePurchaseApple(
+      api.ValidatePurchaseAppleRequest(
+        receipt: receipt,
+        persist: api.BoolValue(value: persist),
+      ),
+      options: _getSessionCallOptions(session),
+    );
+    return model.ValidatePurchaseResponse.fromDto(res);
+  }
+
+  @override
+  Future<model.ValidatePurchaseResponse> validatePurchaseGoogle({
+    required model.Session session,
+    required String purchase,
+    bool persist = true,
+  }) async {
+    final res = await _client.validatePurchaseGoogle(
+      api.ValidatePurchaseGoogleRequest(
+        purchase: purchase,
+        persist: api.BoolValue(value: persist),
+      ),
+      options: _getSessionCallOptions(session),
+    );
+    return model.ValidatePurchaseResponse.fromDto(res);
+  }
+
+  @override
+  Future<model.ValidatePurchaseResponse> validatePurchaseHuawei({
+    required model.Session session,
+    required String purchase,
+    required String signature,
+    bool persist = true,
+  }) async {
+    final res = await _client.validatePurchaseHuawei(
+      api.ValidatePurchaseHuaweiRequest(
+        purchase: purchase,
+        signature: signature,
+        persist: api.BoolValue(value: persist),
+      ),
+      options: _getSessionCallOptions(session),
+    );
+    return model.ValidatePurchaseResponse.fromDto(res);
+  }
+
+  @override
+  Future<model.ValidatePurchaseResponse> validatePurchaseSamsung({
+    required model.Session session,
+    required String purchaseId,
+    bool persist = true,
+  }) async {
+    final res = await _client.validatePurchaseSamsung(
+      api.ValidatePurchaseSamsungRequest(
+        purchaseId: purchaseId,
+        persist: api.BoolValue(value: persist),
+      ),
+      options: _getSessionCallOptions(session),
+    );
+    return model.ValidatePurchaseResponse.fromDto(res);
+  }
+
+  @override
+  Future<List<model.ValidatedPurchase>> validatePurchase({
+    required model.Session session,
+    required String provider,
+    Map<String, dynamic>? payload,
+    bool persist = true,
+  }) async {
+    final res = await _client.validatePurchase(
+      api.ValidateIAPPurchaseRequest(
+        provider: provider,
+        payload: _struct(payload),
+        persist: api.BoolValue(value: persist),
+      ),
+      options: _getSessionCallOptions(session),
+    );
+    return res.purchase
+        .map(model.ValidatedPurchase.fromDto)
+        .toList(growable: false);
+  }
+
+  @override
+  Future<model.ValidateSubscriptionResponse> validateSubscriptionApple({
+    required model.Session session,
+    required String receipt,
+    bool persist = true,
+  }) async {
+    final res = await _client.validateSubscriptionApple(
+      api.ValidateSubscriptionAppleRequest(
+        receipt: receipt,
+        persist: api.BoolValue(value: persist),
+      ),
+      options: _getSessionCallOptions(session),
+    );
+    return model.ValidateSubscriptionResponse.fromDto(res);
+  }
+
+  @override
+  Future<model.ValidateSubscriptionResponse> validateSubscriptionGoogle({
+    required model.Session session,
+    required String receipt,
+    bool persist = true,
+  }) async {
+    final res = await _client.validateSubscriptionGoogle(
+      api.ValidateSubscriptionGoogleRequest(
+        receipt: receipt,
+        persist: api.BoolValue(value: persist),
+      ),
+      options: _getSessionCallOptions(session),
+    );
+    return model.ValidateSubscriptionResponse.fromDto(res);
+  }
+
+  @override
+  Future<List<model.ValidatedSubscription>> validateSubscription({
+    required model.Session session,
+    required String provider,
+    Map<String, dynamic>? payload,
+    bool persist = true,
+  }) async {
+    final res = await _client.validateSubscription(
+      api.ValidateIAPSubscriptionRequest(
+        provider: provider,
+        payload: _struct(payload),
+        persist: api.BoolValue(value: persist),
+      ),
+      options: _getSessionCallOptions(session),
+    );
+    return res.subscription
+        .map(model.ValidatedSubscription.fromDto)
+        .toList(growable: false);
+  }
+
+  @override
+  Future<model.ValidatedSubscription> getSubscription({
+    required model.Session session,
+    required String productId,
+  }) async {
+    final res = await _client.getSubscription(
+      api.GetSubscriptionRequest(productId: productId),
+      options: _getSessionCallOptions(session),
+    );
+    return model.ValidatedSubscription.fromDto(res);
+  }
+
+  @override
+  Future<model.SubscriptionList> listSubscriptions({
+    required model.Session session,
+    int? limit,
+    String? cursor,
+  }) async {
+    final res = await _client.listSubscriptions(
+      api.ListSubscriptionsRequest(
+        limit: limit == null ? null : api.Int32Value(value: limit),
+        cursor: cursor,
+      ),
+      options: _getSessionCallOptions(session),
+    );
+    return model.SubscriptionList.fromDto(res);
+  }
+
+  @override
+  Future<void> healthcheck() async {
+    await _client.healthcheck(api.Empty());
   }
 }

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'tournament.dart';
@@ -9,6 +9,7 @@ part of 'tournament.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $TournamentCopyWith<Tournament> get copyWith => _$TournamentCopyWithImpl<Tournam
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Tournament&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.category, category) || other.category == category)&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder)&&(identical(other.size, size) || other.size == size)&&(identical(other.maxSize, maxSize) || other.maxSize == maxSize)&&(identical(other.maxNumScore, maxNumScore) || other.maxNumScore == maxNumScore)&&(identical(other.canEnter, canEnter) || other.canEnter == canEnter)&&(identical(other.endActive, endActive) || other.endActive == endActive)&&(identical(other.nextReset, nextReset) || other.nextReset == nextReset)&&(identical(other.metadata, metadata) || other.metadata == metadata)&&(identical(other.createTime, createTime) || other.createTime == createTime)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.endTime, endTime) || other.endTime == endTime)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.startActive, startActive) || other.startActive == startActive)&&(identical(other.prevReset, prevReset) || other.prevReset == prevReset));
+  final _this = this as Tournament;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Tournament&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.sortOrder, _this.sortOrder) || other.sortOrder == _this.sortOrder)&&(identical(other.size, _this.size) || other.size == _this.size)&&(identical(other.maxSize, _this.maxSize) || other.maxSize == _this.maxSize)&&(identical(other.maxNumScore, _this.maxNumScore) || other.maxNumScore == _this.maxNumScore)&&(identical(other.canEnter, _this.canEnter) || other.canEnter == _this.canEnter)&&(identical(other.endActive, _this.endActive) || other.endActive == _this.endActive)&&(identical(other.nextReset, _this.nextReset) || other.nextReset == _this.nextReset)&&(identical(other.metadata, _this.metadata) || other.metadata == _this.metadata)&&(identical(other.createTime, _this.createTime) || other.createTime == _this.createTime)&&(identical(other.startTime, _this.startTime) || other.startTime == _this.startTime)&&(identical(other.endTime, _this.endTime) || other.endTime == _this.endTime)&&(identical(other.duration, _this.duration) || other.duration == _this.duration)&&(identical(other.startActive, _this.startActive) || other.startActive == _this.startActive)&&(identical(other.prevReset, _this.prevReset) || other.prevReset == _this.prevReset));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,description,category,sortOrder,size,maxSize,maxNumScore,canEnter,endActive,nextReset,metadata,createTime,startTime,endTime,duration,startActive,prevReset);
+int get hashCode {
+  final _this = this as Tournament;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.description,_this.category,_this.sortOrder,_this.size,_this.maxSize,_this.maxNumScore,_this.canEnter,_this.endActive,_this.nextReset,_this.metadata,_this.createTime,_this.startTime,_this.endTime,_this.duration,_this.startActive,_this.prevReset);
+}
 
 @override
 String toString() {
-  return 'Tournament(id: $id, title: $title, description: $description, category: $category, sortOrder: $sortOrder, size: $size, maxSize: $maxSize, maxNumScore: $maxNumScore, canEnter: $canEnter, endActive: $endActive, nextReset: $nextReset, metadata: $metadata, createTime: $createTime, startTime: $startTime, endTime: $endTime, duration: $duration, startActive: $startActive, prevReset: $prevReset)';
+  final _this = this as Tournament;
+  return 'Tournament(id: ${_this.id}, title: ${_this.title}, description: ${_this.description}, category: ${_this.category}, sortOrder: ${_this.sortOrder}, size: ${_this.size}, maxSize: ${_this.maxSize}, maxNumScore: ${_this.maxNumScore}, canEnter: ${_this.canEnter}, endActive: ${_this.endActive}, nextReset: ${_this.nextReset}, metadata: ${_this.metadata}, createTime: ${_this.createTime}, startTime: ${_this.startTime}, endTime: ${_this.endTime}, duration: ${_this.duration}, startActive: ${_this.startActive}, prevReset: ${_this.prevReset})';
 }
 
 
@@ -66,7 +72,7 @@ class _$TournamentCopyWithImpl<$Res>
 /// Create a copy of Tournament
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = freezed,Object? description = freezed,Object? category = freezed,Object? sortOrder = freezed,Object? size = freezed,Object? maxSize = freezed,Object? maxNumScore = freezed,Object? canEnter = freezed,Object? endActive = freezed,Object? nextReset = freezed,Object? metadata = freezed,Object? createTime = freezed,Object? startTime = freezed,Object? endTime = freezed,Object? duration = freezed,Object? startActive = freezed,Object? prevReset = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(Tournament(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: freezed == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
@@ -255,16 +261,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Tournament&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.category, category) || other.category == category)&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder)&&(identical(other.size, size) || other.size == size)&&(identical(other.maxSize, maxSize) || other.maxSize == maxSize)&&(identical(other.maxNumScore, maxNumScore) || other.maxNumScore == maxNumScore)&&(identical(other.canEnter, canEnter) || other.canEnter == canEnter)&&(identical(other.endActive, endActive) || other.endActive == endActive)&&(identical(other.nextReset, nextReset) || other.nextReset == nextReset)&&(identical(other.metadata, metadata) || other.metadata == metadata)&&(identical(other.createTime, createTime) || other.createTime == createTime)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.endTime, endTime) || other.endTime == endTime)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.startActive, startActive) || other.startActive == startActive)&&(identical(other.prevReset, prevReset) || other.prevReset == prevReset));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Tournament&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.category, category) || other.category == category)&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder)&&(identical(other.size, size) || other.size == size)&&(identical(other.maxSize, maxSize) || other.maxSize == maxSize)&&(identical(other.maxNumScore, maxNumScore) || other.maxNumScore == maxNumScore)&&(identical(other.canEnter, canEnter) || other.canEnter == canEnter)&&(identical(other.endActive, endActive) || other.endActive == endActive)&&(identical(other.nextReset, nextReset) || other.nextReset == nextReset)&&(identical(other.metadata, metadata) || other.metadata == metadata)&&(identical(other.createTime, createTime) || other.createTime == createTime)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.endTime, endTime) || other.endTime == endTime)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.startActive, startActive) || other.startActive == startActive)&&(identical(other.prevReset, prevReset) || other.prevReset == prevReset));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,description,category,sortOrder,size,maxSize,maxNumScore,canEnter,endActive,nextReset,metadata,createTime,startTime,endTime,duration,startActive,prevReset);
+int get hashCode {
+    return Object.hash(runtimeType,id,title,description,category,sortOrder,size,maxSize,maxNumScore,canEnter,endActive,nextReset,metadata,createTime,startTime,endTime,duration,startActive,prevReset);
+}
 
 @override
 String toString() {
-  return 'Tournament(id: $id, title: $title, description: $description, category: $category, sortOrder: $sortOrder, size: $size, maxSize: $maxSize, maxNumScore: $maxNumScore, canEnter: $canEnter, endActive: $endActive, nextReset: $nextReset, metadata: $metadata, createTime: $createTime, startTime: $startTime, endTime: $endTime, duration: $duration, startActive: $startActive, prevReset: $prevReset)';
+    return 'Tournament(id: $id, title: $title, description: $description, category: $category, sortOrder: $sortOrder, size: $size, maxSize: $maxSize, maxNumScore: $maxNumScore, canEnter: $canEnter, endActive: $endActive, nextReset: $nextReset, metadata: $metadata, createTime: $createTime, startTime: $startTime, endTime: $endTime, duration: $duration, startActive: $startActive, prevReset: $prevReset)';
 }
 
 
@@ -336,16 +344,21 @@ $TournamentListCopyWith<TournamentList> get copyWith => _$TournamentListCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TournamentList&&(identical(other.cursor, cursor) || other.cursor == cursor)&&const DeepCollectionEquality().equals(other.tournaments, tournaments));
+  final _this = this as TournamentList;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TournamentList&&(identical(other.cursor, _this.cursor) || other.cursor == _this.cursor)&&const DeepCollectionEquality().equals(other.tournaments, _this.tournaments));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,cursor,const DeepCollectionEquality().hash(tournaments));
+int get hashCode {
+  final _this = this as TournamentList;
+  return Object.hash(runtimeType,_this.cursor,const DeepCollectionEquality().hash(_this.tournaments));
+}
 
 @override
 String toString() {
-  return 'TournamentList(cursor: $cursor, tournaments: $tournaments)';
+  final _this = this as TournamentList;
+  return 'TournamentList(cursor: ${_this.cursor}, tournaments: ${_this.tournaments})';
 }
 
 
@@ -374,7 +387,7 @@ class _$TournamentListCopyWithImpl<$Res>
 /// Create a copy of TournamentList
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? cursor = freezed,Object? tournaments = null,}) {
-  return _then(_self.copyWith(
+  return _then(TournamentList(
 cursor: freezed == cursor ? _self.cursor : cursor // ignore: cast_nullable_to_non_nullable
 as String?,tournaments: null == tournaments ? _self.tournaments : tournaments // ignore: cast_nullable_to_non_nullable
 as List<Tournament>,
@@ -512,7 +525,7 @@ return $default(_that.cursor,_that.tournaments);case _:
 @JsonSerializable()
 
 class _TournamentList extends TournamentList {
-  const _TournamentList({this.cursor, final  List<Tournament> tournaments = const <Tournament>[]}): _tournaments = tournaments,super._();
+  const _TournamentList({this.cursor,  List<Tournament> tournaments = const <Tournament>[]}): _tournaments = tournaments,super._();
   factory _TournamentList.fromJson(Map<String, dynamic> json) => _$TournamentListFromJson(json);
 
 @override final  String? cursor;
@@ -537,16 +550,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TournamentList&&(identical(other.cursor, cursor) || other.cursor == cursor)&&const DeepCollectionEquality().equals(other._tournaments, _tournaments));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TournamentList&&(identical(other.cursor, cursor) || other.cursor == cursor)&&const DeepCollectionEquality().equals(other.tournaments, _tournaments));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,cursor,const DeepCollectionEquality().hash(_tournaments));
+int get hashCode {
+    return Object.hash(runtimeType,cursor,const DeepCollectionEquality().hash(_tournaments));
+}
 
 @override
 String toString() {
-  return 'TournamentList(cursor: $cursor, tournaments: $tournaments)';
+    return 'TournamentList(cursor: $cursor, tournaments: $tournaments)';
 }
 
 
@@ -602,16 +617,21 @@ $TournamentRecordListCopyWith<TournamentRecordList> get copyWith => _$Tournament
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TournamentRecordList&&const DeepCollectionEquality().equals(other.records, records)&&const DeepCollectionEquality().equals(other.ownerRecords, ownerRecords)&&(identical(other.nextCursor, nextCursor) || other.nextCursor == nextCursor)&&(identical(other.previousCursor, previousCursor) || other.previousCursor == previousCursor));
+  final _this = this as TournamentRecordList;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TournamentRecordList&&const DeepCollectionEquality().equals(other.records, _this.records)&&const DeepCollectionEquality().equals(other.ownerRecords, _this.ownerRecords)&&(identical(other.nextCursor, _this.nextCursor) || other.nextCursor == _this.nextCursor)&&(identical(other.previousCursor, _this.previousCursor) || other.previousCursor == _this.previousCursor));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(records),const DeepCollectionEquality().hash(ownerRecords),nextCursor,previousCursor);
+int get hashCode {
+  final _this = this as TournamentRecordList;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.records),const DeepCollectionEquality().hash(_this.ownerRecords),_this.nextCursor,_this.previousCursor);
+}
 
 @override
 String toString() {
-  return 'TournamentRecordList(records: $records, ownerRecords: $ownerRecords, nextCursor: $nextCursor, previousCursor: $previousCursor)';
+  final _this = this as TournamentRecordList;
+  return 'TournamentRecordList(records: ${_this.records}, ownerRecords: ${_this.ownerRecords}, nextCursor: ${_this.nextCursor}, previousCursor: ${_this.previousCursor})';
 }
 
 
@@ -640,7 +660,7 @@ class _$TournamentRecordListCopyWithImpl<$Res>
 /// Create a copy of TournamentRecordList
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? records = null,Object? ownerRecords = null,Object? nextCursor = freezed,Object? previousCursor = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(TournamentRecordList(
 records: null == records ? _self.records : records // ignore: cast_nullable_to_non_nullable
 as List<LeaderboardRecord>,ownerRecords: null == ownerRecords ? _self.ownerRecords : ownerRecords // ignore: cast_nullable_to_non_nullable
 as List<LeaderboardRecord>,nextCursor: freezed == nextCursor ? _self.nextCursor : nextCursor // ignore: cast_nullable_to_non_nullable
@@ -780,7 +800,7 @@ return $default(_that.records,_that.ownerRecords,_that.nextCursor,_that.previous
 @JsonSerializable()
 
 class _TournamentRecordList extends TournamentRecordList {
-  const _TournamentRecordList({@JsonKey(name: 'records') final  List<LeaderboardRecord> records = const <LeaderboardRecord>[], @JsonKey(name: 'owner_records') final  List<LeaderboardRecord> ownerRecords = const <LeaderboardRecord>[], @JsonKey(name: 'next_cursor') this.nextCursor, @JsonKey(name: 'previous_cursor') this.previousCursor}): _records = records,_ownerRecords = ownerRecords,super._();
+  const _TournamentRecordList({@JsonKey(name: 'records')  List<LeaderboardRecord> records = const <LeaderboardRecord>[], @JsonKey(name: 'owner_records')  List<LeaderboardRecord> ownerRecords = const <LeaderboardRecord>[], @JsonKey(name: 'next_cursor') this.nextCursor, @JsonKey(name: 'previous_cursor') this.previousCursor}): _records = records,_ownerRecords = ownerRecords,super._();
   factory _TournamentRecordList.fromJson(Map<String, dynamic> json) => _$TournamentRecordListFromJson(json);
 
  final  List<LeaderboardRecord> _records;
@@ -813,16 +833,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TournamentRecordList&&const DeepCollectionEquality().equals(other._records, _records)&&const DeepCollectionEquality().equals(other._ownerRecords, _ownerRecords)&&(identical(other.nextCursor, nextCursor) || other.nextCursor == nextCursor)&&(identical(other.previousCursor, previousCursor) || other.previousCursor == previousCursor));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TournamentRecordList&&const DeepCollectionEquality().equals(other.records, _records)&&const DeepCollectionEquality().equals(other.ownerRecords, _ownerRecords)&&(identical(other.nextCursor, nextCursor) || other.nextCursor == nextCursor)&&(identical(other.previousCursor, previousCursor) || other.previousCursor == previousCursor));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_records),const DeepCollectionEquality().hash(_ownerRecords),nextCursor,previousCursor);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_records),const DeepCollectionEquality().hash(_ownerRecords),nextCursor,previousCursor);
+}
 
 @override
 String toString() {
-  return 'TournamentRecordList(records: $records, ownerRecords: $ownerRecords, nextCursor: $nextCursor, previousCursor: $previousCursor)';
+    return 'TournamentRecordList(records: $records, ownerRecords: $ownerRecords, nextCursor: $nextCursor, previousCursor: $previousCursor)';
 }
 
 

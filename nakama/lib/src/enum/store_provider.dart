@@ -3,18 +3,22 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 /// Validation Provider used to validate an in-app purchase.
 enum StoreProvider {
   /// Apple App Store
-  @JsonValue('APPLE_APP_STORE')
+  @JsonValue(0)
   appleAppStore,
 
   /// Google Play Store
-  @JsonValue('GOOGLE_PLAY_STORE')
+  @JsonValue(1)
   googlePlayStore,
 
   /// Huawei App Gallery
-  @JsonValue('HUAWEI_APP_GALLERY')
+  @JsonValue(2)
   huaweiAppGallery,
 
   /// Facebook Instant Store
-  @JsonValue('FACEBOOK_INSTANT_STORE')
+  @JsonValue(3)
   facebookInstantStore,
+
+  /// Samsung Galaxy Store
+  @JsonValue(4)
+  samsungGalaxyStore,
 }

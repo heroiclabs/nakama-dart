@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'matchmaker.dart';
@@ -9,6 +9,7 @@ part of 'matchmaker.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -26,16 +27,21 @@ $MatchmakerTicketCopyWith<MatchmakerTicket> get copyWith => _$MatchmakerTicketCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MatchmakerTicket&&(identical(other.ticket, ticket) || other.ticket == ticket));
+  final _this = this as MatchmakerTicket;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MatchmakerTicket&&(identical(other.ticket, _this.ticket) || other.ticket == _this.ticket));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,ticket);
+int get hashCode {
+  final _this = this as MatchmakerTicket;
+  return Object.hash(runtimeType,_this.ticket);
+}
 
 @override
 String toString() {
-  return 'MatchmakerTicket(ticket: $ticket)';
+  final _this = this as MatchmakerTicket;
+  return 'MatchmakerTicket(ticket: ${_this.ticket})';
 }
 
 
@@ -64,7 +70,7 @@ class _$MatchmakerTicketCopyWithImpl<$Res>
 /// Create a copy of MatchmakerTicket
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? ticket = null,}) {
-  return _then(_self.copyWith(
+  return _then(MatchmakerTicket(
 ticket: null == ticket ? _self.ticket : ticket // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -217,16 +223,18 @@ _$MatchmakerTicketCopyWith<_MatchmakerTicket> get copyWith => __$MatchmakerTicke
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MatchmakerTicket&&(identical(other.ticket, ticket) || other.ticket == ticket));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MatchmakerTicket&&(identical(other.ticket, ticket) || other.ticket == ticket));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,ticket);
+int get hashCode {
+    return Object.hash(runtimeType,ticket);
+}
 
 @override
 String toString() {
-  return 'MatchmakerTicket(ticket: $ticket)';
+    return 'MatchmakerTicket(ticket: $ticket)';
 }
 
 
@@ -280,16 +288,21 @@ $PartyMatchmakerTicketCopyWith<PartyMatchmakerTicket> get copyWith => _$PartyMat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PartyMatchmakerTicket&&(identical(other.partyId, partyId) || other.partyId == partyId)&&(identical(other.ticket, ticket) || other.ticket == ticket));
+  final _this = this as PartyMatchmakerTicket;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PartyMatchmakerTicket&&(identical(other.partyId, _this.partyId) || other.partyId == _this.partyId)&&(identical(other.ticket, _this.ticket) || other.ticket == _this.ticket));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,partyId,ticket);
+int get hashCode {
+  final _this = this as PartyMatchmakerTicket;
+  return Object.hash(runtimeType,_this.partyId,_this.ticket);
+}
 
 @override
 String toString() {
-  return 'PartyMatchmakerTicket(partyId: $partyId, ticket: $ticket)';
+  final _this = this as PartyMatchmakerTicket;
+  return 'PartyMatchmakerTicket(partyId: ${_this.partyId}, ticket: ${_this.ticket})';
 }
 
 
@@ -318,7 +331,7 @@ class _$PartyMatchmakerTicketCopyWithImpl<$Res>
 /// Create a copy of PartyMatchmakerTicket
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? partyId = null,Object? ticket = null,}) {
-  return _then(_self.copyWith(
+  return _then(PartyMatchmakerTicket(
 partyId: null == partyId ? _self.partyId : partyId // ignore: cast_nullable_to_non_nullable
 as String,ticket: null == ticket ? _self.ticket : ticket // ignore: cast_nullable_to_non_nullable
 as String,
@@ -474,16 +487,18 @@ _$PartyMatchmakerTicketCopyWith<_PartyMatchmakerTicket> get copyWith => __$Party
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PartyMatchmakerTicket&&(identical(other.partyId, partyId) || other.partyId == partyId)&&(identical(other.ticket, ticket) || other.ticket == ticket));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PartyMatchmakerTicket&&(identical(other.partyId, partyId) || other.partyId == partyId)&&(identical(other.ticket, ticket) || other.ticket == ticket));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,partyId,ticket);
+int get hashCode {
+    return Object.hash(runtimeType,partyId,ticket);
+}
 
 @override
 String toString() {
-  return 'PartyMatchmakerTicket(partyId: $partyId, ticket: $ticket)';
+    return 'PartyMatchmakerTicket(partyId: $partyId, ticket: $ticket)';
 }
 
 
@@ -547,16 +562,21 @@ $ChannelPresenceEventCopyWith<ChannelPresenceEvent> get copyWith => _$ChannelPre
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChannelPresenceEvent&&(identical(other.channelId, channelId) || other.channelId == channelId)&&(identical(other.roomName, roomName) || other.roomName == roomName)&&(identical(other.groupId, groupId) || other.groupId == groupId)&&const DeepCollectionEquality().equals(other.joins, joins)&&const DeepCollectionEquality().equals(other.leaves, leaves)&&(identical(other.userIdOne, userIdOne) || other.userIdOne == userIdOne)&&(identical(other.userIdTwo, userIdTwo) || other.userIdTwo == userIdTwo));
+  final _this = this as ChannelPresenceEvent;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChannelPresenceEvent&&(identical(other.channelId, _this.channelId) || other.channelId == _this.channelId)&&(identical(other.roomName, _this.roomName) || other.roomName == _this.roomName)&&(identical(other.groupId, _this.groupId) || other.groupId == _this.groupId)&&const DeepCollectionEquality().equals(other.joins, _this.joins)&&const DeepCollectionEquality().equals(other.leaves, _this.leaves)&&(identical(other.userIdOne, _this.userIdOne) || other.userIdOne == _this.userIdOne)&&(identical(other.userIdTwo, _this.userIdTwo) || other.userIdTwo == _this.userIdTwo));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,channelId,roomName,groupId,const DeepCollectionEquality().hash(joins),const DeepCollectionEquality().hash(leaves),userIdOne,userIdTwo);
+int get hashCode {
+  final _this = this as ChannelPresenceEvent;
+  return Object.hash(runtimeType,_this.channelId,_this.roomName,_this.groupId,const DeepCollectionEquality().hash(_this.joins),const DeepCollectionEquality().hash(_this.leaves),_this.userIdOne,_this.userIdTwo);
+}
 
 @override
 String toString() {
-  return 'ChannelPresenceEvent(channelId: $channelId, roomName: $roomName, groupId: $groupId, joins: $joins, leaves: $leaves, userIdOne: $userIdOne, userIdTwo: $userIdTwo)';
+  final _this = this as ChannelPresenceEvent;
+  return 'ChannelPresenceEvent(channelId: ${_this.channelId}, roomName: ${_this.roomName}, groupId: ${_this.groupId}, joins: ${_this.joins}, leaves: ${_this.leaves}, userIdOne: ${_this.userIdOne}, userIdTwo: ${_this.userIdTwo})';
 }
 
 
@@ -585,7 +605,7 @@ class _$ChannelPresenceEventCopyWithImpl<$Res>
 /// Create a copy of ChannelPresenceEvent
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? channelId = null,Object? roomName = freezed,Object? groupId = freezed,Object? joins = freezed,Object? leaves = freezed,Object? userIdOne = freezed,Object? userIdTwo = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ChannelPresenceEvent(
 channelId: null == channelId ? _self.channelId : channelId // ignore: cast_nullable_to_non_nullable
 as String,roomName: freezed == roomName ? _self.roomName : roomName // ignore: cast_nullable_to_non_nullable
 as String?,groupId: freezed == groupId ? _self.groupId : groupId // ignore: cast_nullable_to_non_nullable
@@ -760,16 +780,18 @@ _$ChannelPresenceEventCopyWith<_ChannelPresenceEvent> get copyWith => __$Channel
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChannelPresenceEvent&&(identical(other.channelId, channelId) || other.channelId == channelId)&&(identical(other.roomName, roomName) || other.roomName == roomName)&&(identical(other.groupId, groupId) || other.groupId == groupId)&&const DeepCollectionEquality().equals(other.joins, joins)&&const DeepCollectionEquality().equals(other.leaves, leaves)&&(identical(other.userIdOne, userIdOne) || other.userIdOne == userIdOne)&&(identical(other.userIdTwo, userIdTwo) || other.userIdTwo == userIdTwo));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChannelPresenceEvent&&(identical(other.channelId, channelId) || other.channelId == channelId)&&(identical(other.roomName, roomName) || other.roomName == roomName)&&(identical(other.groupId, groupId) || other.groupId == groupId)&&const DeepCollectionEquality().equals(other.joins, joins)&&const DeepCollectionEquality().equals(other.leaves, leaves)&&(identical(other.userIdOne, userIdOne) || other.userIdOne == userIdOne)&&(identical(other.userIdTwo, userIdTwo) || other.userIdTwo == userIdTwo));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,channelId,roomName,groupId,const DeepCollectionEquality().hash(joins),const DeepCollectionEquality().hash(leaves),userIdOne,userIdTwo);
+int get hashCode {
+    return Object.hash(runtimeType,channelId,roomName,groupId,const DeepCollectionEquality().hash(joins),const DeepCollectionEquality().hash(leaves),userIdOne,userIdTwo);
+}
 
 @override
 String toString() {
-  return 'ChannelPresenceEvent(channelId: $channelId, roomName: $roomName, groupId: $groupId, joins: $joins, leaves: $leaves, userIdOne: $userIdOne, userIdTwo: $userIdTwo)';
+    return 'ChannelPresenceEvent(channelId: $channelId, roomName: $roomName, groupId: $groupId, joins: $joins, leaves: $leaves, userIdOne: $userIdOne, userIdTwo: $userIdTwo)';
 }
 
 
@@ -831,16 +853,21 @@ $MatchmakerUserCopyWith<MatchmakerUser> get copyWith => _$MatchmakerUserCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MatchmakerUser&&(identical(other.presence, presence) || other.presence == presence)&&(identical(other.partyId, partyId) || other.partyId == partyId)&&const DeepCollectionEquality().equals(other.stringProperties, stringProperties)&&const DeepCollectionEquality().equals(other.numericProperties, numericProperties));
+  final _this = this as MatchmakerUser;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MatchmakerUser&&(identical(other.presence, _this.presence) || other.presence == _this.presence)&&(identical(other.partyId, _this.partyId) || other.partyId == _this.partyId)&&const DeepCollectionEquality().equals(other.stringProperties, _this.stringProperties)&&const DeepCollectionEquality().equals(other.numericProperties, _this.numericProperties));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,presence,partyId,const DeepCollectionEquality().hash(stringProperties),const DeepCollectionEquality().hash(numericProperties));
+int get hashCode {
+  final _this = this as MatchmakerUser;
+  return Object.hash(runtimeType,_this.presence,_this.partyId,const DeepCollectionEquality().hash(_this.stringProperties),const DeepCollectionEquality().hash(_this.numericProperties));
+}
 
 @override
 String toString() {
-  return 'MatchmakerUser(presence: $presence, partyId: $partyId, stringProperties: $stringProperties, numericProperties: $numericProperties)';
+  final _this = this as MatchmakerUser;
+  return 'MatchmakerUser(presence: ${_this.presence}, partyId: ${_this.partyId}, stringProperties: ${_this.stringProperties}, numericProperties: ${_this.numericProperties})';
 }
 
 
@@ -869,7 +896,7 @@ class _$MatchmakerUserCopyWithImpl<$Res>
 /// Create a copy of MatchmakerUser
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? presence = null,Object? partyId = null,Object? stringProperties = null,Object? numericProperties = null,}) {
-  return _then(_self.copyWith(
+  return _then(MatchmakerUser(
 presence: null == presence ? _self.presence : presence // ignore: cast_nullable_to_non_nullable
 as UserPresence,partyId: null == partyId ? _self.partyId : partyId // ignore: cast_nullable_to_non_nullable
 as String,stringProperties: null == stringProperties ? _self.stringProperties : stringProperties // ignore: cast_nullable_to_non_nullable
@@ -1018,7 +1045,7 @@ return $default(_that.presence,_that.partyId,_that.stringProperties,_that.numeri
 
 
 class _MatchmakerUser extends MatchmakerUser {
-  const _MatchmakerUser({@JsonKey(name: 'presence') required this.presence, @JsonKey(name: 'party_id') required this.partyId, @JsonKey(name: 'string_properties') required final  Map<String, String> stringProperties, @JsonKey(name: 'numeric_properties') required final  Map<String, double> numericProperties}): _stringProperties = stringProperties,_numericProperties = numericProperties,super._();
+  const _MatchmakerUser({@JsonKey(name: 'presence') required this.presence, @JsonKey(name: 'party_id') required this.partyId, @JsonKey(name: 'string_properties') required  Map<String, String> stringProperties, @JsonKey(name: 'numeric_properties') required  Map<String, double> numericProperties}): _stringProperties = stringProperties,_numericProperties = numericProperties,super._();
   
 
 /// User info.
@@ -1054,16 +1081,18 @@ _$MatchmakerUserCopyWith<_MatchmakerUser> get copyWith => __$MatchmakerUserCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MatchmakerUser&&(identical(other.presence, presence) || other.presence == presence)&&(identical(other.partyId, partyId) || other.partyId == partyId)&&const DeepCollectionEquality().equals(other._stringProperties, _stringProperties)&&const DeepCollectionEquality().equals(other._numericProperties, _numericProperties));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MatchmakerUser&&(identical(other.presence, presence) || other.presence == presence)&&(identical(other.partyId, partyId) || other.partyId == partyId)&&const DeepCollectionEquality().equals(other.stringProperties, _stringProperties)&&const DeepCollectionEquality().equals(other.numericProperties, _numericProperties));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,presence,partyId,const DeepCollectionEquality().hash(_stringProperties),const DeepCollectionEquality().hash(_numericProperties));
+int get hashCode {
+    return Object.hash(runtimeType,presence,partyId,const DeepCollectionEquality().hash(_stringProperties),const DeepCollectionEquality().hash(_numericProperties));
+}
 
 @override
 String toString() {
-  return 'MatchmakerUser(presence: $presence, partyId: $partyId, stringProperties: $stringProperties, numericProperties: $numericProperties)';
+    return 'MatchmakerUser(presence: $presence, partyId: $partyId, stringProperties: $stringProperties, numericProperties: $numericProperties)';
 }
 
 
@@ -1132,16 +1161,21 @@ $MatchmakerMatchedCopyWith<MatchmakerMatched> get copyWith => _$MatchmakerMatche
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MatchmakerMatched&&(identical(other.ticket, ticket) || other.ticket == ticket)&&(identical(other.matchId, matchId) || other.matchId == matchId)&&(identical(other.token, token) || other.token == token)&&const DeepCollectionEquality().equals(other.users, users)&&(identical(other.self, self) || other.self == self));
+  final _this = this as MatchmakerMatched;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MatchmakerMatched&&(identical(other.ticket, _this.ticket) || other.ticket == _this.ticket)&&(identical(other.matchId, _this.matchId) || other.matchId == _this.matchId)&&(identical(other.token, _this.token) || other.token == _this.token)&&const DeepCollectionEquality().equals(other.users, _this.users)&&(identical(other.self, _this.self) || other.self == _this.self));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,ticket,matchId,token,const DeepCollectionEquality().hash(users),self);
+int get hashCode {
+  final _this = this as MatchmakerMatched;
+  return Object.hash(runtimeType,_this.ticket,_this.matchId,_this.token,const DeepCollectionEquality().hash(_this.users),_this.self);
+}
 
 @override
 String toString() {
-  return 'MatchmakerMatched(ticket: $ticket, matchId: $matchId, token: $token, users: $users, self: $self)';
+  final _this = this as MatchmakerMatched;
+  return 'MatchmakerMatched(ticket: ${_this.ticket}, matchId: ${_this.matchId}, token: ${_this.token}, users: ${_this.users}, self: ${_this.self})';
 }
 
 
@@ -1170,7 +1204,7 @@ class _$MatchmakerMatchedCopyWithImpl<$Res>
 /// Create a copy of MatchmakerMatched
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? ticket = null,Object? matchId = freezed,Object? token = freezed,Object? users = null,Object? self = null,}) {
-  return _then(_self.copyWith(
+  return _then(MatchmakerMatched(
 ticket: null == ticket ? _self.ticket : ticket // ignore: cast_nullable_to_non_nullable
 as String,matchId: freezed == matchId ? _self.matchId : matchId // ignore: cast_nullable_to_non_nullable
 as String?,token: freezed == token ? _self.token : token // ignore: cast_nullable_to_non_nullable
@@ -1344,16 +1378,18 @@ _$MatchmakerMatchedCopyWith<_MatchmakerMatched> get copyWith => __$MatchmakerMat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MatchmakerMatched&&(identical(other.ticket, ticket) || other.ticket == ticket)&&(identical(other.matchId, matchId) || other.matchId == matchId)&&(identical(other.token, token) || other.token == token)&&const DeepCollectionEquality().equals(other.users, users)&&(identical(other.self, self) || other.self == self));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MatchmakerMatched&&(identical(other.ticket, ticket) || other.ticket == ticket)&&(identical(other.matchId, matchId) || other.matchId == matchId)&&(identical(other.token, token) || other.token == token)&&const DeepCollectionEquality().equals(other.users, users)&&(identical(other.self, self) || other.self == self));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,ticket,matchId,token,const DeepCollectionEquality().hash(users),self);
+int get hashCode {
+    return Object.hash(runtimeType,ticket,matchId,token,const DeepCollectionEquality().hash(users),self);
+}
 
 @override
 String toString() {
-  return 'MatchmakerMatched(ticket: $ticket, matchId: $matchId, token: $token, users: $users, self: $self)';
+    return 'MatchmakerMatched(ticket: $ticket, matchId: $matchId, token: $token, users: $users, self: $self)';
 }
 
 
@@ -1423,16 +1459,21 @@ $MatchDataCopyWith<MatchData> get copyWith => _$MatchDataCopyWithImpl<MatchData>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MatchData&&(identical(other.matchId, matchId) || other.matchId == matchId)&&(identical(other.presence, presence) || other.presence == presence)&&(identical(other.opCode, opCode) || other.opCode == opCode)&&const DeepCollectionEquality().equals(other.data, data)&&(identical(other.reliable, reliable) || other.reliable == reliable));
+  final _this = this as MatchData;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MatchData&&(identical(other.matchId, _this.matchId) || other.matchId == _this.matchId)&&(identical(other.presence, _this.presence) || other.presence == _this.presence)&&(identical(other.opCode, _this.opCode) || other.opCode == _this.opCode)&&const DeepCollectionEquality().equals(other.data, _this.data)&&(identical(other.reliable, _this.reliable) || other.reliable == _this.reliable));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,matchId,presence,opCode,const DeepCollectionEquality().hash(data),reliable);
+int get hashCode {
+  final _this = this as MatchData;
+  return Object.hash(runtimeType,_this.matchId,_this.presence,_this.opCode,const DeepCollectionEquality().hash(_this.data),_this.reliable);
+}
 
 @override
 String toString() {
-  return 'MatchData(matchId: $matchId, presence: $presence, opCode: $opCode, data: $data, reliable: $reliable)';
+  final _this = this as MatchData;
+  return 'MatchData(matchId: ${_this.matchId}, presence: ${_this.presence}, opCode: ${_this.opCode}, data: ${_this.data}, reliable: ${_this.reliable})';
 }
 
 
@@ -1461,7 +1502,7 @@ class _$MatchDataCopyWithImpl<$Res>
 /// Create a copy of MatchData
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? matchId = null,Object? presence = freezed,Object? opCode = null,Object? data = freezed,Object? reliable = null,}) {
-  return _then(_self.copyWith(
+  return _then(MatchData(
 matchId: null == matchId ? _self.matchId : matchId // ignore: cast_nullable_to_non_nullable
 as String,presence: freezed == presence ? _self.presence : presence // ignore: cast_nullable_to_non_nullable
 as UserPresence?,opCode: null == opCode ? _self.opCode : opCode // ignore: cast_nullable_to_non_nullable
@@ -1614,7 +1655,7 @@ return $default(_that.matchId,_that.presence,_that.opCode,_that.data,_that.relia
 
 
 class _MatchData extends MatchData {
-  const _MatchData({@JsonKey(name: 'match_id') required this.matchId, @JsonKey(name: 'presence') this.presence, @JsonKey(name: 'op_code') required this.opCode, @JsonKey(name: 'data') final  List<int>? data, @JsonKey(name: 'reliable') required this.reliable}): _data = data,super._();
+  const _MatchData({@JsonKey(name: 'match_id') required this.matchId, @JsonKey(name: 'presence') this.presence, @JsonKey(name: 'op_code') required this.opCode, @JsonKey(name: 'data')  List<int>? data, @JsonKey(name: 'reliable') required this.reliable}): _data = data,super._();
   
 
 /// The match unique ID.
@@ -1647,16 +1688,18 @@ _$MatchDataCopyWith<_MatchData> get copyWith => __$MatchDataCopyWithImpl<_MatchD
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MatchData&&(identical(other.matchId, matchId) || other.matchId == matchId)&&(identical(other.presence, presence) || other.presence == presence)&&(identical(other.opCode, opCode) || other.opCode == opCode)&&const DeepCollectionEquality().equals(other._data, _data)&&(identical(other.reliable, reliable) || other.reliable == reliable));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MatchData&&(identical(other.matchId, matchId) || other.matchId == matchId)&&(identical(other.presence, presence) || other.presence == presence)&&(identical(other.opCode, opCode) || other.opCode == opCode)&&const DeepCollectionEquality().equals(other.data, _data)&&(identical(other.reliable, reliable) || other.reliable == reliable));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,matchId,presence,opCode,const DeepCollectionEquality().hash(_data),reliable);
+int get hashCode {
+    return Object.hash(runtimeType,matchId,presence,opCode,const DeepCollectionEquality().hash(_data),reliable);
+}
 
 @override
 String toString() {
-  return 'MatchData(matchId: $matchId, presence: $presence, opCode: $opCode, data: $data, reliable: $reliable)';
+    return 'MatchData(matchId: $matchId, presence: $presence, opCode: $opCode, data: $data, reliable: $reliable)';
 }
 
 
@@ -1727,16 +1770,21 @@ $MatchPresenceEventCopyWith<MatchPresenceEvent> get copyWith => _$MatchPresenceE
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MatchPresenceEvent&&(identical(other.matchId, matchId) || other.matchId == matchId)&&const DeepCollectionEquality().equals(other.joins, joins)&&const DeepCollectionEquality().equals(other.leaves, leaves));
+  final _this = this as MatchPresenceEvent;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MatchPresenceEvent&&(identical(other.matchId, _this.matchId) || other.matchId == _this.matchId)&&const DeepCollectionEquality().equals(other.joins, _this.joins)&&const DeepCollectionEquality().equals(other.leaves, _this.leaves));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,matchId,const DeepCollectionEquality().hash(joins),const DeepCollectionEquality().hash(leaves));
+int get hashCode {
+  final _this = this as MatchPresenceEvent;
+  return Object.hash(runtimeType,_this.matchId,const DeepCollectionEquality().hash(_this.joins),const DeepCollectionEquality().hash(_this.leaves));
+}
 
 @override
 String toString() {
-  return 'MatchPresenceEvent(matchId: $matchId, joins: $joins, leaves: $leaves)';
+  final _this = this as MatchPresenceEvent;
+  return 'MatchPresenceEvent(matchId: ${_this.matchId}, joins: ${_this.joins}, leaves: ${_this.leaves})';
 }
 
 
@@ -1765,7 +1813,7 @@ class _$MatchPresenceEventCopyWithImpl<$Res>
 /// Create a copy of MatchPresenceEvent
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? matchId = null,Object? joins = null,Object? leaves = null,}) {
-  return _then(_self.copyWith(
+  return _then(MatchPresenceEvent(
 matchId: null == matchId ? _self.matchId : matchId // ignore: cast_nullable_to_non_nullable
 as String,joins: null == joins ? _self.joins : joins // ignore: cast_nullable_to_non_nullable
 as List<UserPresence>,leaves: null == leaves ? _self.leaves : leaves // ignore: cast_nullable_to_non_nullable
@@ -1904,7 +1952,7 @@ return $default(_that.matchId,_that.joins,_that.leaves);case _:
 
 
 class _MatchPresenceEvent extends MatchPresenceEvent {
-  const _MatchPresenceEvent({@JsonKey(name: 'match_id') required this.matchId, @JsonKey(name: 'joins') required final  List<UserPresence> joins, @JsonKey(name: 'leaves') required final  List<UserPresence> leaves}): _joins = joins,_leaves = leaves,super._();
+  const _MatchPresenceEvent({@JsonKey(name: 'match_id') required this.matchId, @JsonKey(name: 'joins') required  List<UserPresence> joins, @JsonKey(name: 'leaves') required  List<UserPresence> leaves}): _joins = joins,_leaves = leaves,super._();
   
 
 /// The match unique ID.
@@ -1938,16 +1986,18 @@ _$MatchPresenceEventCopyWith<_MatchPresenceEvent> get copyWith => __$MatchPresen
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MatchPresenceEvent&&(identical(other.matchId, matchId) || other.matchId == matchId)&&const DeepCollectionEquality().equals(other._joins, _joins)&&const DeepCollectionEquality().equals(other._leaves, _leaves));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MatchPresenceEvent&&(identical(other.matchId, matchId) || other.matchId == matchId)&&const DeepCollectionEquality().equals(other.joins, _joins)&&const DeepCollectionEquality().equals(other.leaves, _leaves));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,matchId,const DeepCollectionEquality().hash(_joins),const DeepCollectionEquality().hash(_leaves));
+int get hashCode {
+    return Object.hash(runtimeType,matchId,const DeepCollectionEquality().hash(_joins),const DeepCollectionEquality().hash(_leaves));
+}
 
 @override
 String toString() {
-  return 'MatchPresenceEvent(matchId: $matchId, joins: $joins, leaves: $leaves)';
+    return 'MatchPresenceEvent(matchId: $matchId, joins: $joins, leaves: $leaves)';
 }
 
 
@@ -2007,16 +2057,21 @@ $MatchmakerStatsCopyWith<MatchmakerStats> get copyWith => _$MatchmakerStatsCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MatchmakerStats&&(identical(other.ticketCount, ticketCount) || other.ticketCount == ticketCount)&&(identical(other.oldestTicketCreateTime, oldestTicketCreateTime) || other.oldestTicketCreateTime == oldestTicketCreateTime)&&const DeepCollectionEquality().equals(other.completions, completions));
+  final _this = this as MatchmakerStats;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MatchmakerStats&&(identical(other.ticketCount, _this.ticketCount) || other.ticketCount == _this.ticketCount)&&(identical(other.oldestTicketCreateTime, _this.oldestTicketCreateTime) || other.oldestTicketCreateTime == _this.oldestTicketCreateTime)&&const DeepCollectionEquality().equals(other.completions, _this.completions));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,ticketCount,oldestTicketCreateTime,const DeepCollectionEquality().hash(completions));
+int get hashCode {
+  final _this = this as MatchmakerStats;
+  return Object.hash(runtimeType,_this.ticketCount,_this.oldestTicketCreateTime,const DeepCollectionEquality().hash(_this.completions));
+}
 
 @override
 String toString() {
-  return 'MatchmakerStats(ticketCount: $ticketCount, oldestTicketCreateTime: $oldestTicketCreateTime, completions: $completions)';
+  final _this = this as MatchmakerStats;
+  return 'MatchmakerStats(ticketCount: ${_this.ticketCount}, oldestTicketCreateTime: ${_this.oldestTicketCreateTime}, completions: ${_this.completions})';
 }
 
 
@@ -2045,7 +2100,7 @@ class _$MatchmakerStatsCopyWithImpl<$Res>
 /// Create a copy of MatchmakerStats
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? ticketCount = null,Object? oldestTicketCreateTime = freezed,Object? completions = null,}) {
-  return _then(_self.copyWith(
+  return _then(MatchmakerStats(
 ticketCount: null == ticketCount ? _self.ticketCount : ticketCount // ignore: cast_nullable_to_non_nullable
 as int,oldestTicketCreateTime: freezed == oldestTicketCreateTime ? _self.oldestTicketCreateTime : oldestTicketCreateTime // ignore: cast_nullable_to_non_nullable
 as DateTime?,completions: null == completions ? _self.completions : completions // ignore: cast_nullable_to_non_nullable
@@ -2184,7 +2239,7 @@ return $default(_that.ticketCount,_that.oldestTicketCreateTime,_that.completions
 @JsonSerializable()
 
 class _MatchmakerStats extends MatchmakerStats {
-  const _MatchmakerStats({@JsonKey(name: 'ticket_count') this.ticketCount = 0, @JsonKey(name: 'oldest_ticket_create_time') this.oldestTicketCreateTime, @JsonKey(name: 'completions') final  List<MatchmakerCompletionStats> completions = const <MatchmakerCompletionStats>[]}): _completions = completions,super._();
+  const _MatchmakerStats({@JsonKey(name: 'ticket_count') this.ticketCount = 0, @JsonKey(name: 'oldest_ticket_create_time') this.oldestTicketCreateTime, @JsonKey(name: 'completions')  List<MatchmakerCompletionStats> completions = const <MatchmakerCompletionStats>[]}): _completions = completions,super._();
   factory _MatchmakerStats.fromJson(Map<String, dynamic> json) => _$MatchmakerStatsFromJson(json);
 
 /// The number of currently active matchmaker tickets.
@@ -2214,16 +2269,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MatchmakerStats&&(identical(other.ticketCount, ticketCount) || other.ticketCount == ticketCount)&&(identical(other.oldestTicketCreateTime, oldestTicketCreateTime) || other.oldestTicketCreateTime == oldestTicketCreateTime)&&const DeepCollectionEquality().equals(other._completions, _completions));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MatchmakerStats&&(identical(other.ticketCount, ticketCount) || other.ticketCount == ticketCount)&&(identical(other.oldestTicketCreateTime, oldestTicketCreateTime) || other.oldestTicketCreateTime == oldestTicketCreateTime)&&const DeepCollectionEquality().equals(other.completions, _completions));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,ticketCount,oldestTicketCreateTime,const DeepCollectionEquality().hash(_completions));
+int get hashCode {
+    return Object.hash(runtimeType,ticketCount,oldestTicketCreateTime,const DeepCollectionEquality().hash(_completions));
+}
 
 @override
 String toString() {
-  return 'MatchmakerStats(ticketCount: $ticketCount, oldestTicketCreateTime: $oldestTicketCreateTime, completions: $completions)';
+    return 'MatchmakerStats(ticketCount: $ticketCount, oldestTicketCreateTime: $oldestTicketCreateTime, completions: $completions)';
 }
 
 
@@ -2282,16 +2339,21 @@ $MatchmakerCompletionStatsCopyWith<MatchmakerCompletionStats> get copyWith => _$
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MatchmakerCompletionStats&&(identical(other.createTime, createTime) || other.createTime == createTime)&&(identical(other.completeTime, completeTime) || other.completeTime == completeTime));
+  final _this = this as MatchmakerCompletionStats;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MatchmakerCompletionStats&&(identical(other.createTime, _this.createTime) || other.createTime == _this.createTime)&&(identical(other.completeTime, _this.completeTime) || other.completeTime == _this.completeTime));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,createTime,completeTime);
+int get hashCode {
+  final _this = this as MatchmakerCompletionStats;
+  return Object.hash(runtimeType,_this.createTime,_this.completeTime);
+}
 
 @override
 String toString() {
-  return 'MatchmakerCompletionStats(createTime: $createTime, completeTime: $completeTime)';
+  final _this = this as MatchmakerCompletionStats;
+  return 'MatchmakerCompletionStats(createTime: ${_this.createTime}, completeTime: ${_this.completeTime})';
 }
 
 
@@ -2320,7 +2382,7 @@ class _$MatchmakerCompletionStatsCopyWithImpl<$Res>
 /// Create a copy of MatchmakerCompletionStats
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? createTime = freezed,Object? completeTime = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(MatchmakerCompletionStats(
 createTime: freezed == createTime ? _self.createTime : createTime // ignore: cast_nullable_to_non_nullable
 as DateTime?,completeTime: freezed == completeTime ? _self.completeTime : completeTime // ignore: cast_nullable_to_non_nullable
 as DateTime?,
@@ -2479,16 +2541,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MatchmakerCompletionStats&&(identical(other.createTime, createTime) || other.createTime == createTime)&&(identical(other.completeTime, completeTime) || other.completeTime == completeTime));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MatchmakerCompletionStats&&(identical(other.createTime, createTime) || other.createTime == createTime)&&(identical(other.completeTime, completeTime) || other.completeTime == completeTime));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,createTime,completeTime);
+int get hashCode {
+    return Object.hash(runtimeType,createTime,completeTime);
+}
 
 @override
 String toString() {
-  return 'MatchmakerCompletionStats(createTime: $createTime, completeTime: $completeTime)';
+    return 'MatchmakerCompletionStats(createTime: $createTime, completeTime: $completeTime)';
 }
 
 

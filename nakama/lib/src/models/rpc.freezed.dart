@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'rpc.dart';
@@ -9,6 +9,7 @@ part of 'rpc.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $RpcCopyWith<Rpc> get copyWith => _$RpcCopyWithImpl<Rpc>(this as Rpc, _$identity
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Rpc&&(identical(other.payload, payload) || other.payload == payload));
+  final _this = this as Rpc;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Rpc&&(identical(other.payload, _this.payload) || other.payload == _this.payload));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,payload);
+int get hashCode {
+  final _this = this as Rpc;
+  return Object.hash(runtimeType,_this.payload);
+}
 
 @override
 String toString() {
-  return 'Rpc(payload: $payload)';
+  final _this = this as Rpc;
+  return 'Rpc(payload: ${_this.payload})';
 }
 
 
@@ -63,7 +69,7 @@ class _$RpcCopyWithImpl<$Res>
 /// Create a copy of Rpc
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? payload = null,}) {
-  return _then(_self.copyWith(
+  return _then(Rpc(
 payload: null == payload ? _self.payload : payload // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -215,16 +221,18 @@ _$RpcCopyWith<_Rpc> get copyWith => __$RpcCopyWithImpl<_Rpc>(this, _$identity);
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Rpc&&(identical(other.payload, payload) || other.payload == payload));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Rpc&&(identical(other.payload, payload) || other.payload == payload));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,payload);
+int get hashCode {
+    return Object.hash(runtimeType,payload);
+}
 
 @override
 String toString() {
-  return 'Rpc(payload: $payload)';
+    return 'Rpc(payload: $payload)';
 }
 
 

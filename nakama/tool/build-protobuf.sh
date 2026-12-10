@@ -51,7 +51,8 @@ cd build
 protoc --dart_out="grpc:../dist" \
     google/protobuf/timestamp.proto \
     google/protobuf/wrappers.proto \
-    google/protobuf/empty.proto
+    google/protobuf/empty.proto \
+    google/protobuf/struct.proto
 
 # RT + API
 protoc --dart_out="grpc:../dist" \

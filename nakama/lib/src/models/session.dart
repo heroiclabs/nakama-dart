@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
 import 'package:nakama/src/api/api.dart' as dto;
-import 'package:nakama/src/rest/api_client.gen.dart';
+import 'package:nakama/src/rest/nakama_api.gen.dart' as rest;
 
 part 'session.freezed.dart';
 
@@ -42,16 +42,16 @@ sealed class Session with _$Session {
     );
   }
 
-  factory Session.fromApi(ApiSession session) {
-    final token = JwtDecoder.decode(session.token!);
+  factory Session.fromApi(rest.Session session) {
+    final token = JwtDecoder.decode(session.token);
     assert(token.containsKey('uid'));
 
-    final refreshToken = JwtDecoder.decode(session.refreshToken ?? '');
+    final refreshToken = JwtDecoder.decode(session.refreshToken);
 
     return Session(
-      token: session.token!,
+      token: session.token,
       refreshToken: session.refreshToken,
-      created: session.created ?? false,
+      created: session.created,
       vars: token.containsKey('vars')
           ? token['vars'] as Map<String, String>?
           : {},

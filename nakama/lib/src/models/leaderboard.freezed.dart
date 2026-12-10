@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'leaderboard.dart';
@@ -9,6 +9,7 @@ part of 'leaderboard.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $LeaderboardRecordListCopyWith<LeaderboardRecordList> get copyWith => _$Leaderbo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LeaderboardRecordList&&const DeepCollectionEquality().equals(other.records, records)&&const DeepCollectionEquality().equals(other.ownerRecords, ownerRecords)&&(identical(other.nextCursor, nextCursor) || other.nextCursor == nextCursor)&&(identical(other.prevCursor, prevCursor) || other.prevCursor == prevCursor));
+  final _this = this as LeaderboardRecordList;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LeaderboardRecordList&&const DeepCollectionEquality().equals(other.records, _this.records)&&const DeepCollectionEquality().equals(other.ownerRecords, _this.ownerRecords)&&(identical(other.nextCursor, _this.nextCursor) || other.nextCursor == _this.nextCursor)&&(identical(other.prevCursor, _this.prevCursor) || other.prevCursor == _this.prevCursor));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(records),const DeepCollectionEquality().hash(ownerRecords),nextCursor,prevCursor);
+int get hashCode {
+  final _this = this as LeaderboardRecordList;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.records),const DeepCollectionEquality().hash(_this.ownerRecords),_this.nextCursor,_this.prevCursor);
+}
 
 @override
 String toString() {
-  return 'LeaderboardRecordList(records: $records, ownerRecords: $ownerRecords, nextCursor: $nextCursor, prevCursor: $prevCursor)';
+  final _this = this as LeaderboardRecordList;
+  return 'LeaderboardRecordList(records: ${_this.records}, ownerRecords: ${_this.ownerRecords}, nextCursor: ${_this.nextCursor}, prevCursor: ${_this.prevCursor})';
 }
 
 
@@ -66,7 +72,7 @@ class _$LeaderboardRecordListCopyWithImpl<$Res>
 /// Create a copy of LeaderboardRecordList
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? records = null,Object? ownerRecords = null,Object? nextCursor = freezed,Object? prevCursor = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(LeaderboardRecordList(
 records: null == records ? _self.records : records // ignore: cast_nullable_to_non_nullable
 as List<LeaderboardRecord>,ownerRecords: null == ownerRecords ? _self.ownerRecords : ownerRecords // ignore: cast_nullable_to_non_nullable
 as List<LeaderboardRecord>,nextCursor: freezed == nextCursor ? _self.nextCursor : nextCursor // ignore: cast_nullable_to_non_nullable
@@ -206,7 +212,7 @@ return $default(_that.records,_that.ownerRecords,_that.nextCursor,_that.prevCurs
 @JsonSerializable()
 
 class _LeaderboardRecordList extends LeaderboardRecordList {
-  const _LeaderboardRecordList({@JsonKey(name: 'records') final  List<LeaderboardRecord> records = const <LeaderboardRecord>[], @JsonKey(name: 'owner_records') final  List<LeaderboardRecord> ownerRecords = const <LeaderboardRecord>[], @JsonKey(name: 'next_cursor') this.nextCursor, @JsonKey(name: 'prev_cursor') this.prevCursor}): _records = records,_ownerRecords = ownerRecords,super._();
+  const _LeaderboardRecordList({@JsonKey(name: 'records')  List<LeaderboardRecord> records = const <LeaderboardRecord>[], @JsonKey(name: 'owner_records')  List<LeaderboardRecord> ownerRecords = const <LeaderboardRecord>[], @JsonKey(name: 'next_cursor') this.nextCursor, @JsonKey(name: 'prev_cursor') this.prevCursor}): _records = records,_ownerRecords = ownerRecords,super._();
   factory _LeaderboardRecordList.fromJson(Map<String, dynamic> json) => _$LeaderboardRecordListFromJson(json);
 
  final  List<LeaderboardRecord> _records;
@@ -239,16 +245,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LeaderboardRecordList&&const DeepCollectionEquality().equals(other._records, _records)&&const DeepCollectionEquality().equals(other._ownerRecords, _ownerRecords)&&(identical(other.nextCursor, nextCursor) || other.nextCursor == nextCursor)&&(identical(other.prevCursor, prevCursor) || other.prevCursor == prevCursor));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LeaderboardRecordList&&const DeepCollectionEquality().equals(other.records, _records)&&const DeepCollectionEquality().equals(other.ownerRecords, _ownerRecords)&&(identical(other.nextCursor, nextCursor) || other.nextCursor == nextCursor)&&(identical(other.prevCursor, prevCursor) || other.prevCursor == prevCursor));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_records),const DeepCollectionEquality().hash(_ownerRecords),nextCursor,prevCursor);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_records),const DeepCollectionEquality().hash(_ownerRecords),nextCursor,prevCursor);
+}
 
 @override
 String toString() {
-  return 'LeaderboardRecordList(records: $records, ownerRecords: $ownerRecords, nextCursor: $nextCursor, prevCursor: $prevCursor)';
+    return 'LeaderboardRecordList(records: $records, ownerRecords: $ownerRecords, nextCursor: $nextCursor, prevCursor: $prevCursor)';
 }
 
 
@@ -306,16 +314,21 @@ $LeaderboardRecordCopyWith<LeaderboardRecord> get copyWith => _$LeaderboardRecor
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LeaderboardRecord&&(identical(other.leaderboardId, leaderboardId) || other.leaderboardId == leaderboardId)&&(identical(other.ownerId, ownerId) || other.ownerId == ownerId)&&(identical(other.username, username) || other.username == username)&&(identical(other.score, score) || other.score == score)&&(identical(other.subscore, subscore) || other.subscore == subscore)&&(identical(other.numScore, numScore) || other.numScore == numScore)&&(identical(other.metadata, metadata) || other.metadata == metadata)&&(identical(other.createTime, createTime) || other.createTime == createTime)&&(identical(other.updateTime, updateTime) || other.updateTime == updateTime)&&(identical(other.expiryTime, expiryTime) || other.expiryTime == expiryTime)&&(identical(other.rank, rank) || other.rank == rank)&&(identical(other.maxNumScore, maxNumScore) || other.maxNumScore == maxNumScore));
+  final _this = this as LeaderboardRecord;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LeaderboardRecord&&(identical(other.leaderboardId, _this.leaderboardId) || other.leaderboardId == _this.leaderboardId)&&(identical(other.ownerId, _this.ownerId) || other.ownerId == _this.ownerId)&&(identical(other.username, _this.username) || other.username == _this.username)&&(identical(other.score, _this.score) || other.score == _this.score)&&(identical(other.subscore, _this.subscore) || other.subscore == _this.subscore)&&(identical(other.numScore, _this.numScore) || other.numScore == _this.numScore)&&(identical(other.metadata, _this.metadata) || other.metadata == _this.metadata)&&(identical(other.createTime, _this.createTime) || other.createTime == _this.createTime)&&(identical(other.updateTime, _this.updateTime) || other.updateTime == _this.updateTime)&&(identical(other.expiryTime, _this.expiryTime) || other.expiryTime == _this.expiryTime)&&(identical(other.rank, _this.rank) || other.rank == _this.rank)&&(identical(other.maxNumScore, _this.maxNumScore) || other.maxNumScore == _this.maxNumScore));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,leaderboardId,ownerId,username,score,subscore,numScore,metadata,createTime,updateTime,expiryTime,rank,maxNumScore);
+int get hashCode {
+  final _this = this as LeaderboardRecord;
+  return Object.hash(runtimeType,_this.leaderboardId,_this.ownerId,_this.username,_this.score,_this.subscore,_this.numScore,_this.metadata,_this.createTime,_this.updateTime,_this.expiryTime,_this.rank,_this.maxNumScore);
+}
 
 @override
 String toString() {
-  return 'LeaderboardRecord(leaderboardId: $leaderboardId, ownerId: $ownerId, username: $username, score: $score, subscore: $subscore, numScore: $numScore, metadata: $metadata, createTime: $createTime, updateTime: $updateTime, expiryTime: $expiryTime, rank: $rank, maxNumScore: $maxNumScore)';
+  final _this = this as LeaderboardRecord;
+  return 'LeaderboardRecord(leaderboardId: ${_this.leaderboardId}, ownerId: ${_this.ownerId}, username: ${_this.username}, score: ${_this.score}, subscore: ${_this.subscore}, numScore: ${_this.numScore}, metadata: ${_this.metadata}, createTime: ${_this.createTime}, updateTime: ${_this.updateTime}, expiryTime: ${_this.expiryTime}, rank: ${_this.rank}, maxNumScore: ${_this.maxNumScore})';
 }
 
 
@@ -344,7 +357,7 @@ class _$LeaderboardRecordCopyWithImpl<$Res>
 /// Create a copy of LeaderboardRecord
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? leaderboardId = freezed,Object? ownerId = freezed,Object? username = freezed,Object? score = null,Object? subscore = null,Object? numScore = null,Object? metadata = freezed,Object? createTime = freezed,Object? updateTime = freezed,Object? expiryTime = freezed,Object? rank = null,Object? maxNumScore = null,}) {
-  return _then(_self.copyWith(
+  return _then(LeaderboardRecord(
 leaderboardId: freezed == leaderboardId ? _self.leaderboardId : leaderboardId // ignore: cast_nullable_to_non_nullable
 as String?,ownerId: freezed == ownerId ? _self.ownerId : ownerId // ignore: cast_nullable_to_non_nullable
 as String?,username: freezed == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
@@ -521,16 +534,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LeaderboardRecord&&(identical(other.leaderboardId, leaderboardId) || other.leaderboardId == leaderboardId)&&(identical(other.ownerId, ownerId) || other.ownerId == ownerId)&&(identical(other.username, username) || other.username == username)&&(identical(other.score, score) || other.score == score)&&(identical(other.subscore, subscore) || other.subscore == subscore)&&(identical(other.numScore, numScore) || other.numScore == numScore)&&(identical(other.metadata, metadata) || other.metadata == metadata)&&(identical(other.createTime, createTime) || other.createTime == createTime)&&(identical(other.updateTime, updateTime) || other.updateTime == updateTime)&&(identical(other.expiryTime, expiryTime) || other.expiryTime == expiryTime)&&(identical(other.rank, rank) || other.rank == rank)&&(identical(other.maxNumScore, maxNumScore) || other.maxNumScore == maxNumScore));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LeaderboardRecord&&(identical(other.leaderboardId, leaderboardId) || other.leaderboardId == leaderboardId)&&(identical(other.ownerId, ownerId) || other.ownerId == ownerId)&&(identical(other.username, username) || other.username == username)&&(identical(other.score, score) || other.score == score)&&(identical(other.subscore, subscore) || other.subscore == subscore)&&(identical(other.numScore, numScore) || other.numScore == numScore)&&(identical(other.metadata, metadata) || other.metadata == metadata)&&(identical(other.createTime, createTime) || other.createTime == createTime)&&(identical(other.updateTime, updateTime) || other.updateTime == updateTime)&&(identical(other.expiryTime, expiryTime) || other.expiryTime == expiryTime)&&(identical(other.rank, rank) || other.rank == rank)&&(identical(other.maxNumScore, maxNumScore) || other.maxNumScore == maxNumScore));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,leaderboardId,ownerId,username,score,subscore,numScore,metadata,createTime,updateTime,expiryTime,rank,maxNumScore);
+int get hashCode {
+    return Object.hash(runtimeType,leaderboardId,ownerId,username,score,subscore,numScore,metadata,createTime,updateTime,expiryTime,rank,maxNumScore);
+}
 
 @override
 String toString() {
-  return 'LeaderboardRecord(leaderboardId: $leaderboardId, ownerId: $ownerId, username: $username, score: $score, subscore: $subscore, numScore: $numScore, metadata: $metadata, createTime: $createTime, updateTime: $updateTime, expiryTime: $expiryTime, rank: $rank, maxNumScore: $maxNumScore)';
+    return 'LeaderboardRecord(leaderboardId: $leaderboardId, ownerId: $ownerId, username: $username, score: $score, subscore: $subscore, numScore: $numScore, metadata: $metadata, createTime: $createTime, updateTime: $updateTime, expiryTime: $expiryTime, rank: $rank, maxNumScore: $maxNumScore)';
 }
 
 

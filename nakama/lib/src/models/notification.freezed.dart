@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'notification.dart';
@@ -9,6 +9,7 @@ part of 'notification.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $NotificationCopyWith<Notification> get copyWith => _$NotificationCopyWithImpl<N
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Notification&&(identical(other.id, id) || other.id == id)&&(identical(other.subject, subject) || other.subject == subject)&&(identical(other.content, content) || other.content == content)&&(identical(other.code, code) || other.code == code)&&(identical(other.senderId, senderId) || other.senderId == senderId)&&(identical(other.createTime, createTime) || other.createTime == createTime)&&(identical(other.persistent, persistent) || other.persistent == persistent));
+  final _this = this as Notification;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Notification&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.subject, _this.subject) || other.subject == _this.subject)&&(identical(other.content, _this.content) || other.content == _this.content)&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.senderId, _this.senderId) || other.senderId == _this.senderId)&&(identical(other.createTime, _this.createTime) || other.createTime == _this.createTime)&&(identical(other.persistent, _this.persistent) || other.persistent == _this.persistent));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,subject,content,code,senderId,createTime,persistent);
+int get hashCode {
+  final _this = this as Notification;
+  return Object.hash(runtimeType,_this.id,_this.subject,_this.content,_this.code,_this.senderId,_this.createTime,_this.persistent);
+}
 
 @override
 String toString() {
-  return 'Notification(id: $id, subject: $subject, content: $content, code: $code, senderId: $senderId, createTime: $createTime, persistent: $persistent)';
+  final _this = this as Notification;
+  return 'Notification(id: ${_this.id}, subject: ${_this.subject}, content: ${_this.content}, code: ${_this.code}, senderId: ${_this.senderId}, createTime: ${_this.createTime}, persistent: ${_this.persistent})';
 }
 
 
@@ -66,7 +72,7 @@ class _$NotificationCopyWithImpl<$Res>
 /// Create a copy of Notification
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? subject = freezed,Object? content = freezed,Object? code = null,Object? senderId = null,Object? createTime = null,Object? persistent = null,}) {
-  return _then(_self.copyWith(
+  return _then(Notification(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,subject: freezed == subject ? _self.subject : subject // ignore: cast_nullable_to_non_nullable
 as String?,content: freezed == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
@@ -233,16 +239,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Notification&&(identical(other.id, id) || other.id == id)&&(identical(other.subject, subject) || other.subject == subject)&&(identical(other.content, content) || other.content == content)&&(identical(other.code, code) || other.code == code)&&(identical(other.senderId, senderId) || other.senderId == senderId)&&(identical(other.createTime, createTime) || other.createTime == createTime)&&(identical(other.persistent, persistent) || other.persistent == persistent));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Notification&&(identical(other.id, id) || other.id == id)&&(identical(other.subject, subject) || other.subject == subject)&&(identical(other.content, content) || other.content == content)&&(identical(other.code, code) || other.code == code)&&(identical(other.senderId, senderId) || other.senderId == senderId)&&(identical(other.createTime, createTime) || other.createTime == createTime)&&(identical(other.persistent, persistent) || other.persistent == persistent));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,subject,content,code,senderId,createTime,persistent);
+int get hashCode {
+    return Object.hash(runtimeType,id,subject,content,code,senderId,createTime,persistent);
+}
 
 @override
 String toString() {
-  return 'Notification(id: $id, subject: $subject, content: $content, code: $code, senderId: $senderId, createTime: $createTime, persistent: $persistent)';
+    return 'Notification(id: $id, subject: $subject, content: $content, code: $code, senderId: $senderId, createTime: $createTime, persistent: $persistent)';
 }
 
 
@@ -303,16 +311,21 @@ $NotificationListCopyWith<NotificationList> get copyWith => _$NotificationListCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationList&&(identical(other.cursor, cursor) || other.cursor == cursor)&&const DeepCollectionEquality().equals(other.notifications, notifications));
+  final _this = this as NotificationList;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationList&&(identical(other.cursor, _this.cursor) || other.cursor == _this.cursor)&&const DeepCollectionEquality().equals(other.notifications, _this.notifications));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,cursor,const DeepCollectionEquality().hash(notifications));
+int get hashCode {
+  final _this = this as NotificationList;
+  return Object.hash(runtimeType,_this.cursor,const DeepCollectionEquality().hash(_this.notifications));
+}
 
 @override
 String toString() {
-  return 'NotificationList(cursor: $cursor, notifications: $notifications)';
+  final _this = this as NotificationList;
+  return 'NotificationList(cursor: ${_this.cursor}, notifications: ${_this.notifications})';
 }
 
 
@@ -341,7 +354,7 @@ class _$NotificationListCopyWithImpl<$Res>
 /// Create a copy of NotificationList
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? cursor = freezed,Object? notifications = null,}) {
-  return _then(_self.copyWith(
+  return _then(NotificationList(
 cursor: freezed == cursor ? _self.cursor : cursor // ignore: cast_nullable_to_non_nullable
 as String?,notifications: null == notifications ? _self.notifications : notifications // ignore: cast_nullable_to_non_nullable
 as List<Notification>,
@@ -479,7 +492,7 @@ return $default(_that.cursor,_that.notifications);case _:
 @JsonSerializable()
 
 class _NotificationList extends NotificationList {
-  const _NotificationList({@JsonKey(name: 'cacheable_cursor') this.cursor, @JsonKey(name: 'notifications') final  List<Notification> notifications = const <Notification>[]}): _notifications = notifications,super._();
+  const _NotificationList({@JsonKey(name: 'cacheable_cursor') this.cursor, @JsonKey(name: 'notifications')  List<Notification> notifications = const <Notification>[]}): _notifications = notifications,super._();
   factory _NotificationList.fromJson(Map<String, dynamic> json) => _$NotificationListFromJson(json);
 
 @override@JsonKey(name: 'cacheable_cursor') final  String? cursor;
@@ -504,16 +517,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NotificationList&&(identical(other.cursor, cursor) || other.cursor == cursor)&&const DeepCollectionEquality().equals(other._notifications, _notifications));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NotificationList&&(identical(other.cursor, cursor) || other.cursor == cursor)&&const DeepCollectionEquality().equals(other.notifications, _notifications));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,cursor,const DeepCollectionEquality().hash(_notifications));
+int get hashCode {
+    return Object.hash(runtimeType,cursor,const DeepCollectionEquality().hash(_notifications));
+}
 
 @override
 String toString() {
-  return 'NotificationList(cursor: $cursor, notifications: $notifications)';
+    return 'NotificationList(cursor: $cursor, notifications: $notifications)';
 }
 
 
